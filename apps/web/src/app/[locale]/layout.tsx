@@ -4,6 +4,11 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { brandCssVariables, fontClassNames } from '@/brand.config';
+import { CookieBanner } from '@/components/layout/CookieBanner';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { localeDirection, routing } from '@/i18n/routing';
 import { env } from '@/lib/env';
 import '@/styles/globals.scss';
@@ -33,7 +38,9 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
 
 /**
  * Root layout for every page: language and direction on <html>, brand variables, fonts
- * (Arabic families only on /ar) and the translations used by client components.
+ * (Arabic families only on /ar), the translations used by client components, and the site
+ * frame: skip link, header, <main id="main"> (pages render inside it), footer, the floating
+ * WhatsApp button and the cookie notice.
  */
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
@@ -46,7 +53,17 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <style dangerouslySetInnerHTML={{ __html: brandCssVariables() }} />
       </head>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SkipLink />
+          <Header />
+          {/* tabIndex lets the skip link move focus here in every browser. */}
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <CookieBanner />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

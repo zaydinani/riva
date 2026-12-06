@@ -19,6 +19,9 @@ describe('Shoreline', () => {
     expect(mainPath(render(<Shoreline variant="divider" />).container)).toBe(
       brand.identity.logoLine.path,
     );
+    const wide = render(<Shoreline variant="wide" />).container;
+    expect(mainPath(wide)).toBe(brand.identity.shoreline.wide.path);
+    expect(wide.querySelector('svg')).toHaveAttribute('viewBox', '0 0 1440 72');
   });
 
   it('cuts the broken line at 60 %', () => {

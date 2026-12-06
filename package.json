@@ -1,6 +1,6 @@
 {
   "name": "riva",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Riva — multilingual real estate website for a small agency in Tangier, Marrakech and Casablanca (front end in apps/web, backend later in apps/api).",
   "workspaces": [
@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test -w @riva/web",
-    "e2e": "npm run e2e -w @riva/web"
+    "e2e": "npm run e2e -w @riva/web",
+    "lighthouse": "npm run lighthouse -w @riva/web"
   },
   "devDependencies": {
     "jsdom": "29.1.1",

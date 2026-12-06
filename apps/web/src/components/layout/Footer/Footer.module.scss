@@ -1,0 +1,182 @@
+@use 'abstracts' as *;
+
+.footer {
+  // Room under the last row for the floating WhatsApp button (56px + its distance from the edge).
+  padding-block-end: calc(#{rem(56px)} + #{space(10)} * 2);
+}
+
+.footerShoreline {
+  max-inline-size: var(--container-page);
+  margin-inline: auto;
+  padding-block-start: space(16);
+}
+
+.footerGrid {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+  padding-block: space(12) space(14);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2fr));
+    gap: space(12);
+    padding-block: space(16) space(16);
+  }
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+
+  @include mq(sm) {
+    grid-column: 1 / -1;
+  }
+
+  @include mq(lg) {
+    grid-column: auto;
+  }
+}
+
+.footerLogo {
+  align-self: flex-start;
+  color: color(text);
+  text-decoration: none;
+  @include focus-ring;
+}
+
+.footerPromise {
+  max-inline-size: rem(260px);
+  font-family: font(display);
+  font-size: text-size(xl);
+  line-height: 1.4;
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.footerHeading {
+  @include eyebrow;
+  margin-block-end: space(2);
+  font-size: rem(11px);
+}
+
+// Link rows are 33px apart as in the design, and 44px tall on touch screens.
+.footerList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerHours {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  font-size: rem(14px);
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.footerHours {
+  gap: 0;
+  color: color(muted);
+  @include numbers;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-block-size: rem(33px);
+  color: color(text);
+  font-size: rem(14px);
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+  @include numbers;
+  @include focus-ring;
+
+  @media (pointer: coarse) {
+    min-block-size: var(--touch-target);
+  }
+
+  @include on-hover {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.footerBottom {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(5);
+  font-size: text-size(sm);
+  color: color(muted);
+
+  // The rule sits inside the page column, not across the screen.
+  &::before {
+    content: '';
+    flex-basis: 100%;
+    border-block-start: line(border);
+    margin-block-end: space(2);
+  }
+}
+
+.footerCopyright {
+  @include numbers;
+}
+
+.footerLegal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLegalLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: color(muted);
+  text-decoration: none;
+  @include focus-ring;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+      text-decoration: underline;
+    }
+  }
+}
+
+.footerSocial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 space(5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

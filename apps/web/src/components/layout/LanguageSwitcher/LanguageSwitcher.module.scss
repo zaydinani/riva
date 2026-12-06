@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+.languageSwitcher {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  font-size: text-size(sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: color(muted);
+  // EN · FR · ع reads the same way in every language.
+  direction: ltr;
+}
+
+.languageSwitcherLink {
+  display: inline-flex;
+  align-items: center;
+  color: color(muted);
+  text-decoration: none;
+  @include touch-target;
+  @include focus-ring;
+
+  &[aria-current='true'] {
+    color: color(accent);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(accent);
+    }
+  }
+}
+
+.languageSwitcherLinkArabic {
+  font-size: text-size(base);
+  letter-spacing: 0;
+}
+
+.languageSwitcherFullName {
+  @include visually-hidden;
+}
+
+.languageSwitcherLg {
+  gap: space(4);
+  font-size: text-size(base);
+
+  .languageSwitcherLinkArabic {
+    font-size: text-size(lg);
+  }
+}
+
+.languageSwitcherInverse {
+  color: color(on-accent, 0.75);
+
+  .languageSwitcherLink {
+    color: color(on-accent, 0.75);
+    @include focus-ring(on-accent);
+
+    &[aria-current='true'] {
+      color: color(on-accent);
+    }
+
+    @include on-hover {
+      &:hover {
+        color: color(on-accent);
+      }
+    }
+  }
+}

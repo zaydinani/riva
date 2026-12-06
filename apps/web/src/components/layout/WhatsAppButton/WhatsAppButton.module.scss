@@ -1,0 +1,62 @@
+@use 'abstracts' as *;
+
+.whatsAppButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  @include focus-ring;
+}
+
+.whatsAppButtonIcon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--shoreline-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Fixed in the bottom corner on the end side (right in English and French, left in Arabic).
+.whatsAppButtonFloating {
+  position: fixed;
+  inset-block-end: space(5);
+  inset-inline-end: space(5);
+  z-index: z(sticky);
+  inline-size: rem(56px);
+  block-size: rem(56px);
+  background: color(accent);
+  color: color(on-accent);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  .whatsAppButtonIcon {
+    inline-size: rem(26px);
+    block-size: rem(26px);
+  }
+
+  @include on-hover {
+    &:hover {
+      background: color(accent-hover);
+    }
+  }
+
+  @include mq(lg) {
+    inset-block-end: space(8);
+    inset-inline-end: space(8);
+  }
+}
+
+.whatsAppButtonHeader {
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  color: color(accent);
+
+  .whatsAppButtonIcon {
+    inline-size: rem(24px);
+    block-size: rem(24px);
+  }
+}
+
+.whatsAppButtonInverse {
+  color: color(on-accent);
+  @include focus-ring(on-accent);
+}

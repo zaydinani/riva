@@ -17,7 +17,7 @@ export default function HomePage({ params }: HomePageProps) {
   const { shoreline } = brand.identity;
 
   return (
-    <main className={styles.setupPage}>
+    <div className={styles.setupPage}>
       <p className={styles.setupPageEyebrow}>{t('eyebrow')}</p>
       <h1 className={styles.setupPageTitle}>
         {t.rich('title', { em: (chunks) => <em>{chunks}</em> })}
@@ -31,6 +31,6 @@ export default function HomePage({ params }: HomePageProps) {
       >
         <path d={shoreline.path} />
       </svg>
-    </main>
+    </div>
   );
 }

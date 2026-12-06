@@ -13,6 +13,7 @@ import {
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { Header } from '@/components/layout/Header';
 import { Checkbox } from '@/components/forms/Checkbox';
 import { RadioGroup } from '@/components/forms/RadioGroup';
 import { SelectField } from '@/components/forms/SelectField';
@@ -56,7 +57,7 @@ export default async function KitPage({ params }: KitPageProps) {
   const tCommon = await getTranslations('common');
 
   return (
-    <main className={styles.kit}>
+    <div className={styles.kit}>
       <header className={styles.kitHeader}>
         <Logo />
         <Eyebrow dash>{t('eyebrow')}</Eyebrow>
@@ -65,6 +66,14 @@ export default async function KitPage({ params }: KitPageProps) {
         </Heading>
         <p className={styles.kitIntro}>{t('intro')}</p>
       </header>
+
+      <KitSection title={t('sections.header')}>
+        <p className={styles.kitIntro}>{t('headerNote')}</p>
+        {/* inert: a picture of the header, not a second set of links and landmarks. */}
+        <div className={styles.kitHeroPreview} inert>
+          <Header variant="overlay" />
+        </div>
+      </KitSection>
 
       <KitSection title={t('sections.buttons')}>
         <div className={styles.kitRow}>
@@ -287,7 +296,7 @@ export default async function KitPage({ params }: KitPageProps) {
           </div>
         </div>
       </KitSection>
-    </main>
+    </div>
   );
 }
 
