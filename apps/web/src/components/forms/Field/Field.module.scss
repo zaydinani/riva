@@ -1,0 +1,79 @@
+@use 'abstracts' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  min-inline-size: 0;
+}
+
+.fieldLabel {
+  font-size: text-size(sm);
+  font-weight: 600;
+  color: color(text);
+}
+
+.fieldOptional {
+  font-weight: 400;
+  color: color(muted);
+}
+
+.fieldHint {
+  margin-block-start: calc(#{space(1)} * -1);
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.fieldError {
+  display: flex;
+  align-items: flex-start;
+  gap: space(2);
+  font-size: text-size(sm);
+  font-weight: 500;
+  color: color(danger);
+
+  svg {
+    margin-block-start: 0.15em;
+  }
+}
+
+// Shared look of text inputs, text areas and selects (they import this class).
+.fieldControl {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding: space(3) space(4);
+  border: line(border);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  font-size: text-size(base);
+  line-height: 1.4;
+  transition: border-color var(--duration-fast) var(--ease-out);
+
+  &::placeholder {
+    color: color(muted);
+    opacity: 1;
+  }
+
+  @include on-hover {
+    &:hover:not(:disabled) {
+      border-color: color(muted);
+    }
+  }
+
+  &:focus-visible {
+    border-color: color(accent);
+    outline: var(--focus-ring-width) solid color(accent);
+    outline-offset: calc(var(--border-width) * -1);
+  }
+
+  &:disabled {
+    background: color(surface);
+    color: color(muted);
+    cursor: not-allowed;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: color(danger);
+  }
+}

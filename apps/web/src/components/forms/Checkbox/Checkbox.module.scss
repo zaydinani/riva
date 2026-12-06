@@ -1,0 +1,79 @@
+@use 'abstracts' as *;
+
+.checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  min-block-size: var(--touch-target);
+  padding-block: space(2);
+  font-size: text-size(base);
+  line-height: var(--leading-body);
+  cursor: pointer;
+}
+
+// Input and tick share one grid cell.
+.checkboxBox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-block-start: 0.2em;
+}
+
+.checkboxInput {
+  grid-area: 1 / 1;
+  inline-size: rem(20px);
+  block-size: rem(20px);
+  margin: 0;
+  appearance: none;
+  border: line(text);
+  border-radius: radius();
+  background: color(page);
+  cursor: pointer;
+
+  &:checked {
+    background: color(accent);
+    border-color: color(accent);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: color(danger);
+  }
+
+  &:disabled {
+    background: color(surface);
+    border-color: color(border);
+    cursor: not-allowed;
+  }
+}
+
+.checkboxMark {
+  grid-area: 1 / 1;
+  color: color(on-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkboxInput:checked + .checkboxMark {
+  opacity: 1;
+}
+
+.checkboxLabel {
+  color: color(text);
+
+  a {
+    color: color(accent);
+    text-decoration: underline;
+  }
+}
+
+.checkboxHint {
+  padding-inline-start: space(8);
+  font-size: text-size(sm);
+  color: color(muted);
+}

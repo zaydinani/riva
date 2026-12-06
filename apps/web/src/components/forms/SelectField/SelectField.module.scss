@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+// Select and chevron share one grid cell, so the chevron sits at the end in both directions.
+.selectField {
+  display: grid;
+  align-items: center;
+}
+
+.selectFieldControl {
+  grid-area: 1 / 1;
+  appearance: none;
+  padding-inline-end: space(10);
+  cursor: pointer;
+}
+
+.selectFieldChevron {
+  grid-area: 1 / 1;
+  justify-self: end;
+  margin-inline-end: space(4);
+  pointer-events: none;
+  color: color(text);
+}

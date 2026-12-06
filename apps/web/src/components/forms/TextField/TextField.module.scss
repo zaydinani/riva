@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+// Phone numbers, prices and areas: digits line up.
+.textFieldInput {
+  &[type='tel'],
+  &[type='number'],
+  &[inputmode='numeric'],
+  &[inputmode='decimal'] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  // Phone numbers and emails are written left to right, also on /ar.
+  &[type='tel'],
+  &[type='email'] {
+    direction: ltr;
+  }
+}
+
+[dir='rtl'] .textFieldInput[type='tel'],
+[dir='rtl'] .textFieldInput[type='email'] {
+  text-align: end;
+}

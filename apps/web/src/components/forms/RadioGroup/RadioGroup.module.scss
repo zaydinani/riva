@@ -1,0 +1,86 @@
+@use 'abstracts' as *;
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radioGroupLegend {
+  margin-block-end: space(2);
+  padding: 0;
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.radioGroupOptions {
+  display: flex;
+  flex-direction: column;
+}
+
+.radioGroupIsInline {
+  @include mq(sm) {
+    flex-flow: row wrap;
+    column-gap: space(8);
+  }
+}
+
+.radioGroupOption {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  min-block-size: var(--touch-target);
+  font-size: text-size(base);
+  cursor: pointer;
+}
+
+.radioGroupControl {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+// Radios stay round: the shape tells people "pick one" (the only exception to radius 0).
+.radioGroupInput {
+  grid-area: 1 / 1;
+  inline-size: rem(20px);
+  block-size: rem(20px);
+  margin: 0;
+  appearance: none;
+  border: line(text);
+  border-radius: 50%;
+  background: color(page);
+  cursor: pointer;
+
+  &:checked {
+    border-color: color(accent);
+  }
+
+  &:disabled {
+    background: color(surface);
+    border-color: color(border);
+    cursor: not-allowed;
+  }
+}
+
+.radioGroupDot {
+  grid-area: 1 / 1;
+  inline-size: rem(10px);
+  block-size: rem(10px);
+  border-radius: 50%;
+  background: color(accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radioGroupInput:checked + .radioGroupDot {
+  opacity: 1;
+}
+
+.radioGroup[aria-invalid='true'] .radioGroupInput {
+  border-color: color(danger);
+}

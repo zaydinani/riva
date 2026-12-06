@@ -1,0 +1,6 @@
+@use 'abstracts' as *;
+
+.textArea {
+  resize: vertical;
+  line-height: var(--leading-body);
+}
