@@ -8,6 +8,10 @@ import { whatsappUrl } from '@/lib/contact/whatsapp';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import styles from './Footer.module.scss';
 
+/** Social profiles from brand.config, in this order; names are the same in every language. */
+const socialNetworks = ['instagram', 'facebook', 'linkedin'] as const;
+const socialNames = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' } as const;
+
 /** brand.config day ranges → message keys. */
 const dayKeys = { 'mon-fri': 'monFri', sat: 'sat' } as const;
 
@@ -18,7 +22,7 @@ type FooterProps = {
 
 /**
  * Site footer: the full shoreline, the logo and the agency's promise, Explore / Agency /
- * Contact columns (offices, WhatsApp, email, hours from brand.config), then ©, legal links
+ * Contact columns (offices, WhatsApp, email, hours and social links from brand.config), then ©, legal links
  * and the language switch.
  */
 export function Footer({ year = new Date().getFullYear() }: FooterProps) {
@@ -108,6 +112,20 @@ export function Footer({ year = new Date().getFullYear() }: FooterProps) {
               ))}
             </ul>
           </address>
+          <ul className={styles.footerSocial} aria-label={t('social')}>
+            {socialNetworks.map((network) => (
+              <li key={network}>
+                <a
+                  href={contact.social[network]}
+                  className={styles.footerLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {socialNames[network]}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

@@ -59,7 +59,7 @@ All routes under `/[locale]` (`/en`, `/fr`, `/ar` with RTL). Slugs in English in
 ```
 
 **Header:** logo · Buy · Rent · Short stays · About · Contact · EN/FR/AR · List your property · Talk to an advisor. Mobile: logo · WhatsApp · menu. Floating WhatsApp button everywhere (pre-filled reference on property pages).
-**Footer (approved design):** wide shoreline · logo + promise · Explore · Agency · Contact (three offices, WhatsApp, email, hours) · © · legal · language. No newsletter (home section 11) and no socials in the footer.
+**Footer (approved design):** wide shoreline · logo + promise · Explore · Agency · Contact (three offices, WhatsApp, email, hours, Instagram · Facebook · LinkedIn) · © · legal · language. No newsletter in the footer (home section 11).
 
 ## 4. Pages and sections (approved design, 2026-12-06)
 

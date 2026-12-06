@@ -43,6 +43,15 @@ describe('Footer', () => {
     expect(screen.getByText('Mon–Fri')).toBeInTheDocument();
   });
 
+  it('links the social profiles from brand.config in a new tab', () => {
+    renderWithIntl(<Footer year={2026} />);
+    const social = screen.getByRole('list', { name: 'Riva on social media' });
+    const instagram = within(social).getByRole('link', { name: 'Instagram' });
+    expect(instagram).toHaveAttribute('href', brand.contact.social.instagram);
+    expect(instagram).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(within(social).getAllByRole('link')).toHaveLength(3);
+  });
+
   it('writes the © line in the page language', () => {
     renderWithIntl(<Footer year={2026} />, { locale: 'fr' });
     expect(screen.getByText('© 2026 Riva Immobilier, Maroc')).toBeInTheDocument();

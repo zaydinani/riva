@@ -38,7 +38,7 @@ No neighbourhood pages and no neighbourhood filter anywhere (owner, 2026-12-06).
 **Header (mobile):** logo · WhatsApp icon · menu. Menu = same links + language.
 **Floating:** WhatsApp button on every page (on property pages it pre-fills the reference).
 
-**Footer (rich; as built in step 4 from the approved design: no newsletter, no socials, see `docs/DECISIONS.md`):** full shoreline line · logo + one-line promise ("Homes in Tangier, Marrakech and Casablanca, presented with care.") · Explore (Buy, Rent, Short stays, New listings, FAQ) · Agency (About, Contact, Find me a home, List your property) · Contact (office addresses for the three cities, WhatsApp, phone, email, hours) · Newsletter (email + consent checkbox) · Socials · Legal links · Language · © year.
+**Footer (rich; as built in step 4 from the approved design: no newsletter; socials in the Contact column, see `docs/DECISIONS.md`):** full shoreline line · logo + one-line promise ("Homes in Tangier, Marrakech and Casablanca, presented with care.") · Explore (Buy, Rent, Short stays, New listings, FAQ) · Agency (About, Contact, Find me a home, List your property) · Contact (office addresses for the three cities, WhatsApp, phone, email, hours) · Newsletter (email + consent checkbox) · Socials · Legal links · Language · © year.
 
 ## 3. Pages and their sections
 

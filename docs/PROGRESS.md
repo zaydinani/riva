@@ -40,7 +40,7 @@ Step 4 is done on branch `feat/layout` and waiting for the owner's review. Once 
   - Found and fixed while testing: segmented counts read "Buy9" (space added), `aria-label` on a plain loading `<div>` (axe), segmented control cut off at 360px (now wraps)
   - Results: `npm run check` ✅ · `npm test` 106/106 ✅ · `npm run e2e` 22/22 ✅ (axe 0 serious on the kit in en/fr/ar, no sideways scroll at 360/768/1440 in each) · checked by eye at 360 (ar), 768 (fr), 1440 (en)
 - [x] **Step 4 — Header, footer, layout** (branch `feat/layout`, 2026-12-06)
-  - `components/layout`: `SkipLink`, `Header` (default and `overlay` variants; full bar from 1280px, logo · WhatsApp · menu below), `HeaderNavLink` (`aria-current` on its page), `MobileMenu` (modal `<dialog>`: focus kept inside, Escape, page scroll locked, focus back on the button, closes on a followed link), `LanguageSwitcher` (same path in the other language, `lang` + `hreflang`, full names for screen readers), `Footer` (wide shoreline, promise, Explore / Agency / Contact with the three offices, WhatsApp, email and hours from `brand.config.ts`, ©, legal links, language), `WhatsAppButton` (floating on the end side, pre-filled message, optional listing reference), `CookieBanner` (accept / refuse, remembered in localStorage)
+  - `components/layout`: `SkipLink`, `Header` (default and `overlay` variants; full bar from 1280px, logo · WhatsApp · menu below), `HeaderNavLink` (`aria-current` on its page), `MobileMenu` (modal `<dialog>`: focus kept inside, Escape, page scroll locked, focus back on the button, closes on a followed link), `LanguageSwitcher` (same path in the other language, `lang` + `hreflang`, full names for screen readers), `Footer` (wide shoreline, promise, Explore / Agency / Contact with the three offices, WhatsApp, email, hours and social links from `brand.config.ts`, ©, legal links, language), `WhatsAppButton` (floating on the end side, pre-filled message, optional listing reference), `CookieBanner` (accept / refuse, remembered in localStorage)
   - Layout: skip link → header → `<main id="main">` → footer → WhatsApp button → cookie notice on every page; link lists in `src/config/navigation.ts`; texts in `layout.*` (EN/FR/AR)
   - `Shoreline` gains the `wide` variant (the design's 1440×72 drawing) used by the footer; `brand.config.ts` gains `identity.legalName` and `contact.whatsappDisplay`
   - `@lhci/cli` added (owner approved): `npm run lighthouse`
@@ -64,7 +64,6 @@ Step 4 is done on branch `feat/layout` and waiting for the owner's review. Once 
 
 ## Open questions
 
-- Footer: the approved design has no newsletter form and no social links, so neither is built in the footer (the newsletter is home section 11). Should the social links appear somewhere (footer, contact page)?
 - Header on the home hero: the design's "Talk to an advisor" button shows a green square (an "online" sign). It is always shown; should it follow the opening hours later?
 - The design canvas still shows a Land type button and an arch in the home newsletter heading; both are **not** built (decided 2026-12-06). Update the canvas if it is used again.
 - Real content still needed before going live: see `docs/PROJECT.md` §9.

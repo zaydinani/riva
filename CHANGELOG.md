@@ -7,6 +7,7 @@ All notable changes, one entry per finished step. Format based on Keep a Changel
 ### Added
 
 - Layout components: `SkipLink`, `Header` (default and over-the-hero versions), `MobileMenu`, `LanguageSwitcher`, `Footer`, `WhatsAppButton`, `CookieBanner`.
+- Footer social links (Instagram, Facebook, LinkedIn) under Contact.
 - Every page now has the skip link, header, one `<main id="main">`, footer, floating WhatsApp button and cookie notice.
 - Link lists in `src/config/navigation.ts`; `lib/contact/whatsapp.ts` (wa.me links) and `lib/consent/consent.ts` (cookie answer).
 - Header, menu, footer and cookie texts in English, French and Arabic.
