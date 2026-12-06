@@ -2,6 +2,20 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.2.0] — 2026-12-06 — Step 2: brand, tokens, fonts and languages
+
+### Added
+
+- `src/brand.config.ts`, the one brand file: identity (wordmark, logo line, shoreline), light colours, fonts, shape, contact placeholders, time zone, currency; generates the CSS custom properties and font classes.
+- `src/styles`: layout tokens (spacing, type scale, container, motion), global styles (reset, focus ring, reduced motion, Arabic line height) and SCSS helpers (`color()`, `space()`, `text-size()`, `font()`, `radius()`, `line()`, `shadow()`, `z()`, `mq()`, `on-hover`, `motion-safe`, `focus-ring`, `touch-target`, `container`, `eyebrow`, `heading`…).
+- Self-hosted fonts: Newsreader and Manrope; Noto Naskh Arabic and Noto Sans Arabic only on `/ar`.
+- English, French and Arabic with next-intl: `/en`, `/fr`, `/ar` (right to left), typed messages, browser-language redirect from `/`.
+- Tests: brand variables, colour contrast, SCSS colour list, message keys in all languages, routing; e2e for redirects, `lang`/`dir`, fonts and axe on each language.
+
+### Changed
+
+- The temporary page moved to `/[locale]` and shows the heading style and the shoreline.
+
 ## [0.1.0] — 2026-12-06 — Step 1: repo and workspaces setup
 
 ### Added

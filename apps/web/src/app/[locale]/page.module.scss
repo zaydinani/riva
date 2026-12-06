@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+.setupPage {
+  @include container;
+  display: grid;
+  gap: space(6);
+  padding-block: space(20);
+}
+
+.setupPageEyebrow {
+  @include eyebrow;
+}
+
+.setupPageTitle {
+  @include heading(4xl);
+
+  em {
+    color: color(accent);
+  }
+}
+
+.setupPageBody {
+  max-inline-size: var(--container-text);
+  color: color(muted);
+  font-size: text-size(lg);
+}
+
+.setupPageShoreline {
+  inline-size: min(100%, 30rem);
+  fill: none;
+  stroke: color(accent);
+  stroke-width: var(--shoreline-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}

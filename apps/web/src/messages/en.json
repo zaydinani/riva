@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "siteName": "Riva",
+    "title": "Riva — Homes for sale, to rent and for short stays in Morocco",
+    "description": "A small agency in Tangier, Marrakech and Casablanca. Homes for sale, long-term rentals and short stays, with prices shown and an advisor who answers."
+  },
+  "common": {
+    "languages": {
+      "en": "English",
+      "fr": "Français",
+      "ar": "العربية"
+    }
+  },
+  "setup": {
+    "eyebrow": "Work in progress",
+    "title": "Homes across <em>Morocco</em>",
+    "body": "Brand, fonts and languages are in place. The pages come next."
+  }
+}

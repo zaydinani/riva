@@ -5,7 +5,13 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // next/font only works inside the Next.js compiler.
+      'next/font/google': fileURLToPath(
+        new URL('./tests/mocks/nextFontGoogle.ts', import.meta.url),
+      ),
+    },
   },
   test: {
     environment: 'jsdom',

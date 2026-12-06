@@ -15,7 +15,9 @@ Everything needed to understand and continue this project without any other sour
 
 ## 2. Brand
 
-All values live in **one file**, `apps/web/src/brand.config.ts` (created in step 2). It generates CSS custom properties; components never contain a raw colour, font name, px radius or hard-coded text. `npm run check:brand` enforces it.
+All values live in **one file**, `apps/web/src/brand.config.ts`: identity (name, wordmark, logo line, shoreline paths), colours, fonts (the `next/font` calls), shape (radius 0, 1px border, the one shadow, focus ring), contact placeholders, time zone and currency. `brandCssVariables()` turns it into CSS custom properties written on `<html>` by the layout (`--color-<name>` plus `--color-<name>-rgb` for transparency, `--font-display`, `--font-text`, `--radius`, `--border-width`, `--shadow-raised`, `--focus-ring-*`, `--shoreline-stroke`); SCSS helpers read only those. Components never contain a raw colour, font name, px radius or hard-coded text. `npm run check:brand` enforces it.
+
+Extra colours added in step 2 (not in the original moodboard): `placeholder` `#ebe9e4` + `placeholderText` `#4f4d48` (photo placeholders, from the design), `overlay` `#141e2a` (hero video tint, from the design), `danger` `#a3261b` and `success` `#2f6b47` (form messages). A unit test checks every text colour reaches 4.5:1 on `page` and `surface`.
 
 | Token             | Value     | Use                                      |
 | ----------------- | --------- | ---------------------------------------- |
@@ -110,17 +112,26 @@ The approved design is the canvas reviewed with the owner on 2026-12-06. Section
 ```
 riva/
   apps/web/            Next.js front end
-    src/app/           routes (step 2 adds /[locale])
+    src/brand.config.ts  the one brand file (+ CSS variable output, font classes)
+    src/app/[locale]/  root layout (lang, dir, fonts, brand variables, translations) + pages
+    src/i18n/          routing (en/fr/ar, always prefixed), request config, navigation, typed keys
+    src/messages/      en.json, fr.json, ar.json (UI text; same keys in all three)
+    src/styles/        _tokens.scss (spacing, type scale, layout, motion), globals.scss,
+                       abstracts/ (variables, functions, mixins: `@use 'abstracts' as *;`)
+    src/proxy.ts       next-intl locale redirects
     src/lib/env.ts     zod-validated environment
-    tests/unit/        Vitest
-    tests/e2e/         Playwright + axe
+    tests/unit/        Vitest (brand, messages, routing, env)
+    tests/e2e/         Playwright + axe (languages, RTL, fonts)
+    tests/mocks/       stand-ins for Next-only modules (next/font) in unit tests
   apps/api/            backend placeholder (README only)
   docs/                PROJECT, PROGRESS, DECISIONS
   roadmap/             confirmed planning files (updated 2026-12-06 to the approved design)
   scripts/check-brand.mjs
 ```
 
-Planned inside `apps/web/src` (steps 2–5): `brand.config.ts`, `styles/` (tokens, abstracts: functions, mixins, breakpoints), `i18n/`, `messages/`, `content/<locale>/`, `lib/data/` (repository + demo source + schemas), `lib/format/` (money, dates), `components/{ui,layout,sections,forms}/`.
+**SCSS helpers** (`src/styles/abstracts`): `color(name, $alpha?)`, `space(step)` (1 step = 4px: 0–6, 8, 10, 12, 14, 16, 20, 24, 34), `text-size(2xs…5xl)`, `font(display|text)`, `radius()`, `line($color)`, `shadow()`, `z(layer)`, `rem(px)`; mixins `mq(sm|md|lg|xl)` (640/768/1024/1280), `mq-down`, `on-hover` (put `&:hover` inside), `motion-safe`, `reduced-motion`, `focus-ring`, `touch-target` (44px, uses `::after`), `visually-hidden`, `container($width)`, `eyebrow`, `heading($size)`, `numbers`. Unknown names stop the build with a Sass error.
+
+Still planned inside `apps/web/src` (steps 3–5): `content/<locale>/`, `lib/data/` (repository + demo source + schemas), `lib/format/` (money, dates), `components/{ui,layout,sections,forms}/`.
 
 ## 7. Data model (front end, mirrors the future API)
 

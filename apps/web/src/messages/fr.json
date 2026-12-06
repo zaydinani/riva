@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "siteName": "Riva",
+    "title": "Riva — Biens à vendre, à louer et en courte durée au Maroc",
+    "description": "Une petite agence à Tanger, Marrakech et Casablanca. Vente, location longue durée et séjours courts, avec des prix affichés et un conseiller qui répond."
+  },
+  "common": {
+    "languages": {
+      "en": "English",
+      "fr": "Français",
+      "ar": "العربية"
+    }
+  },
+  "setup": {
+    "eyebrow": "Site en construction",
+    "title": "Des logements partout au <em>Maroc</em>",
+    "body": "L’identité, les polices et les langues sont prêtes. Les pages arrivent ensuite."
+  }
+}

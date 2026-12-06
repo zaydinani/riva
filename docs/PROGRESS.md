@@ -5,14 +5,13 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Step 1 is done and waiting for the owner's review. Once approved, start **step 2** on a new branch `feat/brand-i18n`:
+Step 2 is done and waiting for the owner's review. Once approved, start **step 3** on a new branch `feat/component-kit` (from `main` after merging `feat/brand-i18n`):
 
-1. Create `apps/web/src/brand.config.ts` (identity, logo + shoreline SVG paths, light colour tokens from `docs/PROJECT.md` §2, fonts, radius 0, border, shadow, contact placeholders) and generate CSS custom properties from it.
-2. Add `src/styles/` (tokens output, abstracts: `color()`, `space()`, `font()`, breakpoints 640/768/1024/1280, `mq()`, `reduced-motion`, `on-hover`, `touch-target`, `focus-ring`).
-3. Fonts with `next/font/google` (self-hosted at build): Newsreader, Manrope; Noto Naskh Arabic + Noto Sans Arabic loaded only on `/ar`.
-4. next-intl: locales `en` (default), `fr`, `ar` (RTL, `dir="rtl"`), `src/i18n/`, `messages/{en,fr,ar}.json`, `[locale]` layout replacing the temporary `src/app/layout.tsx` and `page.tsx`, proxy for locale routing.
-5. Ask the owner before adding any package not already in `apps/web/package.json`.
-6. Tests: brand config → CSS variables, locale routing + `dir` attribute (e2e), keep `npm run check`, `npm test`, `npm run e2e` green. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
+1. Build the shared kit in `apps/web/src/components/ui` (one folder each: `Name.tsx`, `Name.module.scss`, `Name.test.tsx`, `index.ts`): Button (dark / outline / white, link or button, loading), Tag + StatusTag (available / under offer / sold / rented), Eyebrow, Heading (one italic keyword via rich text), Shoreline (full, divider, flat, broken; drawn in on load with motion), Logo, Icon (lucide-react wrapper with RTL mirroring), Input / Select / Textarea / Checkbox / Radio with label, hint and error, SegmentedControl (All / Buy / Rent / Short stay), FilterChip, Switch, Accordion, Tabs, Breadcrumbs, Skeleton, EmptyState, Price (MAD formatting), ImagePlaceholder (ratio + caption).
+2. Add `lib/format` (money in MAD, dates in Africa/Casablanca, numbers per locale) with unit tests.
+3. A hidden `/[locale]/kit` page (noindex) showing every component and state, checked at 360 / 768 / 1440 px in LTR and RTL, axe 0 serious.
+4. Ask the owner before adding any package not already in `apps/web/package.json`.
+5. Keep `npm run check`, `npm test`, `npm run e2e` green; update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
 
@@ -26,8 +25,14 @@ Step 1 is done and waiting for the owner's review. Once approved, start **step 2
   - Planning files copied to `roadmap/` and updated to the approved design (three cities, no neighbourhoods, no arch, no land)
   - Docs: README, PROJECT, PROGRESS, DECISIONS, CHANGELOG
   - Results: `npm run check` ✅ · `npm test` 6/6 ✅ · `npm run e2e` 1/1 ✅ (axe 0 serious)
-- [ ] **Step 2 — Brand config, tokens, SCSS helpers, fonts, i18n** ← next
-- [ ] **Step 3 — Shared component kit** (buttons, tags, cards, inputs, segmented control, tiles, switch, accordion, shoreline, skeletons, empty state, breadcrumbs…)
+- [x] **Step 2 — Brand config, tokens, SCSS helpers, fonts, i18n** (branch `feat/brand-i18n`, 2026-12-06)
+  - `src/brand.config.ts`: identity, logo line + shoreline paths, light colours (+ placeholder, overlay, danger, success), fonts, shape, contact placeholders, time zone, currency; `brandCssVariables()` and `fontClassNames()`
+  - `src/styles`: `_tokens.scss` (spacing, type scale, layout, motion), `globals.scss` (reset, focus ring, selection, Arabic line height, reduced motion), abstracts (functions + mixins)
+  - Fonts self-hosted with `next/font`: Newsreader (normal + italic) and Manrope preloaded (3 files); Noto Naskh Arabic + Noto Sans Arabic only on `/ar`, not preloaded
+  - next-intl: `/en`, `/fr`, `/ar` (always prefixed, `/` follows the browser language, else English), `dir="rtl"` on `/ar`, typed message keys, `proxy.ts`
+  - Temporary home page showing the heading style, italic keyword and shoreline (replaced by Home in step 5)
+  - Results: `npm run check` ✅ · `npm test` 32/32 ✅ · `npm run e2e` 7/7 ✅ (axe 0 serious on en/fr/ar) · checked by eye at 360 and 1440 px in LTR and RTL
+- [ ] **Step 3 — Shared component kit** ← next (buttons, tags, cards, inputs, segmented control, tiles, switch, accordion, shoreline, skeletons, empty state, breadcrumbs…)
 - [ ] **Step 4 — Header, footer, layout** (skip link, WhatsApp button, language switch, mobile menu, cookie banner)
 - [ ] **Step 5 — Pages, one at a time**, each with the full definition of done (`docs/PROJECT.md` §5)
   - [ ] Home
