@@ -54,6 +54,10 @@ npx -w @riva/web playwright install chromium
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public address (canonical, hreflang, Open Graph)          |
 | `API_URL`              | empty                   | Backend address, required when `DATA_SOURCE=api`          |
 
+## Outside services
+
+- **Map tiles:** the Properties map view loads OpenStreetMap tiles in the visitor's browser (no key). Their [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) suits a demo; a live site with real traffic should use a tile provider with an account (change `tileUrl` and `attribution` in `apps/web/src/config/map.ts`).
+
 ## Where to read next
 
 1. `docs/PROGRESS.md` — what is done and the exact next action

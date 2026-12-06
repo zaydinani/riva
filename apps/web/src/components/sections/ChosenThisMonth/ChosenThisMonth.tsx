@@ -42,7 +42,7 @@ export function ChosenThisMonth({ listings }: ChosenThisMonthProps) {
     { label: t('bathroomsLabel'), value: String(home.bathrooms) },
     home.outside
       ? { label: t('outside'), value: localize(home.outside, locale) }
-      : { label: t('furnished'), value: home.furnished ? t('yes') : t('no') },
+      : { label: t('furnished'), value: home.features.includes('furnished') ? t('yes') : t('no') },
   ];
 
   return (

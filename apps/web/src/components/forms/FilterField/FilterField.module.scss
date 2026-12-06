@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-inline-size: 0;
+}
+
+.filterFieldInline {
+  flex-direction: row;
+  align-items: center;
+  gap: space(3);
+
+  .filterFieldLabel {
+    font-size: text-size(sm);
+    white-space: nowrap;
+  }
+}
+
+.filterFieldLabel {
+  font-size: text-size(xs);
+  font-weight: 600;
+  color: color(muted);
+}
+
+.filterFieldLabelHidden {
+  @include visually-hidden;
+}
+
+.filterFieldControl {
+  inline-size: 100%;
+  min-block-size: var(--touch-target);
+  border: line(border);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  font-size: text-size(sm);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid color(accent);
+    outline-offset: calc(var(--border-width) * -1);
+  }
+}
+
+.filterFieldNumber {
+  @include numbers;
+  padding-inline: space(3);
+
+  &::placeholder {
+    color: color(muted);
+  }
+}
+
+.filterFieldSelectWrap {
+  position: relative;
+  display: flex;
+}
+
+.filterFieldSelect {
+  appearance: none;
+  padding-inline: space(3) space(8);
+  cursor: pointer;
+}
+
+.filterFieldChevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: space(3);
+  translate: 0 -50%;
+  pointer-events: none;
+}

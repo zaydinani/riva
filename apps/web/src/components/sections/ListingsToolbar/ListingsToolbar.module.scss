@@ -1,0 +1,93 @@
+@use 'abstracts' as *;
+
+.listingsToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+  margin-block-end: space(8);
+  padding-block-end: space(5);
+  border-block-end: line(text);
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.listingsToolbarSummary {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  min-inline-size: 0;
+}
+
+.listingsToolbarTitle {
+  font-family: font(display);
+  font-size: text-size(2xl);
+  line-height: 1.2;
+}
+
+.listingsToolbarSub {
+  margin-block-start: space(1);
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.listingsToolbarChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listingsToolbarControls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: space(3);
+}
+
+.listingsToolbarSort {
+  min-inline-size: rem(190px);
+}
+
+.listingsToolbarViews {
+  display: flex;
+  flex: none;
+  border: line(border);
+}
+
+.listingsToolbarView {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  background: color(page);
+  color: color(muted);
+  @include focus-ring;
+
+  & + & {
+    border-inline-start: line(border);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(accent);
+    }
+  }
+}
+
+.listingsToolbarViewIsOn {
+  background: color(accent);
+  color: color(on-accent);
+
+  @include on-hover {
+    &:hover {
+      color: color(on-accent);
+    }
+  }
+}

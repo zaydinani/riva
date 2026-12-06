@@ -34,6 +34,7 @@ type CommonProps = {
 type ButtonAsButton = CommonProps &
   Omit<ComponentPropsWithoutRef<'button'>, keyof CommonProps> & {
     href?: undefined;
+    scroll?: undefined;
     /** Shows a spinner, keeps the label and blocks clicks while a request runs. */
     loading?: boolean;
   };
@@ -43,6 +44,8 @@ type ButtonAsLink = CommonProps &
     /** Internal paths use the locale-aware Link; http, mailto and tel stay plain links. */
     href: string;
     loading?: undefined;
+    /** Internal links only: `false` keeps the scroll position (filters, "Show more"). */
+    scroll?: boolean;
   };
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
@@ -65,6 +68,7 @@ export function Button(props: ButtonProps) {
       children,
       className,
       loading: _loading,
+      scroll,
       ...anchorProps
     } = props;
     const classes = buttonClasses(variant, size, fullWidth, className);
@@ -81,7 +85,7 @@ export function Button(props: ButtonProps) {
       );
     }
     return (
-      <Link href={href} className={classes} data-variant={variant} {...anchorProps}>
+      <Link href={href} scroll={scroll} className={classes} data-variant={variant} {...anchorProps}>
         {content}
       </Link>
     );
@@ -89,6 +93,7 @@ export function Button(props: ButtonProps) {
 
   const {
     href: _href,
+    scroll: _scroll,
     variant = 'primary',
     size = 'md',
     fullWidth = false,

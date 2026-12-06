@@ -2,6 +2,23 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.6.0] — 2026-12-06 — Step 5: Properties
+
+### Added
+
+- Properties page (`/[locale]/properties`): title that follows the choices, All / Buy / Rent / Short stay tabs with counts, city buttons, property type tiles, side filters (price histogram with two handles, bedrooms, bathrooms, living area, features, listed within, hide under offer), removable chips, sort, grid / map view, "Show more homes", empty state, loading and error states.
+- Map view with real map tiles: Leaflet 1.9.4 + OpenStreetMap, price pins, list and selected home.
+- Filters in the URL (`lib/data/listingQuery.ts`), search in `lib/data/listings.ts`; the home search form lands on the same filters.
+- Components: `ListingsHeader`, `ListingFilters`, `ListingsToolbar`, `ListingResults`, `ListingCard`, `ListingMap` (sections); `ChoiceTile`, `FilterField`, `PriceRange`, `ListingFilterForm` (forms); `FilterPanel` (ui).
+- Demo content: 12 homes (5 new), with features, photo counts, video flag, who visited them and an approximate location.
+- SEO: offer and city pages indexed, other filter combinations `noindex`; BreadcrumbList JSON-LD; `/properties` in the sitemap.
+- Texts in English, French and Arabic.
+- Tests: unit tests for the URL filters, the search and each new component; e2e for filters, chips, empty state, paging, map, phone filter sheet, indexing, axe and no sideways scroll.
+
+### Changed
+
+- `furnished` is now one of a listing's features; `Button` links can keep the scroll position; `RemovableChip` can be a link.
+
 ## [0.5.0] — 2026-12-06 — Step 5: Home
 
 ### Added

@@ -453,5 +453,148 @@
       "privacy": "Politique de confidentialité",
       "trap": "Laissez ce champ vide"
     }
+  },
+  "features": {
+    "sea-view": "Vue mer",
+    "pool": "Piscine",
+    "garden": "Jardin",
+    "terrace": "Terrasse",
+    "parking": "Parking",
+    "lift": "Ascenseur",
+    "air-con": "Climatisation",
+    "furnished": "Meublé"
+  },
+  "properties": {
+    "metaTitle": {
+      "all": "Biens {scope, select, country {au} other {à}} {place}",
+      "buy": "Biens à vendre {scope, select, country {au} other {à}} {place}",
+      "rent": "Biens à louer {scope, select, country {au} other {à}} {place}",
+      "stay": "Courts séjours {scope, select, country {au} other {à}} {place}"
+    },
+    "metaDescription": "Biens à vendre, à louer et en court séjour à Tanger, Marrakech et Casablanca. Tous visités, mesurés et photographiés par Riva. Filtrez par prix, chambres, équipements et plus.",
+    "breadcrumbHome": "Accueil",
+    "breadcrumb": "Biens",
+    "eyebrow": "Chaque bien visité par nos soins",
+    "title": {
+      "all": "Biens {scope, select, country {au} other {à}} <em>{place}</em>",
+      "buy": "Biens à vendre {scope, select, country {au} other {à}} <em>{place}</em>",
+      "rent": "Biens à louer {scope, select, country {au} other {à}} <em>{place}</em>",
+      "stay": "Courts séjours {scope, select, country {au} other {à}} <em>{place}</em>"
+    },
+    "morocco": "Maroc",
+    "cityLabel": "Ville",
+    "allCities": "Toutes les villes",
+    "typeLabel": "Type de bien",
+    "filters": {
+      "title": "Filtres",
+      "open": "Filtres",
+      "close": "Fermer les filtres",
+      "show": "{count, plural, =0 {Aucun bien à afficher} one {Voir # bien} other {Voir # biens}}",
+      "price": {
+        "all": "Prix (MAD)",
+        "buy": "Prix (MAD)",
+        "rent": "Loyer mensuel (MAD)",
+        "stay": "Prix par nuit (MAD)"
+      },
+      "min": "Min",
+      "max": "Max",
+      "any": "Indifférent",
+      "minPrice": "Prix minimum",
+      "maxPrice": "Prix maximum",
+      "bedrooms": "Chambres",
+      "bathrooms": "Salles de bains",
+      "anyBedrooms": "Nombre de chambres indifférent",
+      "anyBathrooms": "Nombre de salles de bains indifférent",
+      "atLeastBedrooms": "{count, plural, one {Au moins # chambre} other {Au moins # chambres}}",
+      "atLeastBathrooms": "{count, plural, one {Au moins # salle de bains} other {Au moins # salles de bains}}",
+      "area": "Surface habitable (m²)",
+      "minArea": "Surface minimum",
+      "maxArea": "Surface maximum",
+      "features": "Équipements",
+      "listed": "Mis en ligne",
+      "listedAny": "Peu importe",
+      "listedDays": "Ces {days} derniers jours",
+      "status": "Statut",
+      "hideUnderOffer": "Masquer les biens sous offre"
+    },
+    "chips": {
+      "label": "Filtres actifs",
+      "beds": "{count}+ ch.",
+      "baths": "{count}+ sdb",
+      "between": "{min} – {max}",
+      "from": "À partir de {min}",
+      "upTo": "Jusqu’à {max}",
+      "listed": "Ces {days} derniers jours",
+      "hideOffer": "Sans les biens sous offre"
+    },
+    "results": {
+      "matches": "{count, plural, =0 {Aucun bien ne correspond} one {# bien correspond} other {# biens correspondent}}",
+      "total": {
+        "all": "{count, plural, one {# bien} other {# biens}}",
+        "buy": "{count, plural, one {# bien à vendre} other {# biens à vendre}}",
+        "rent": "{count, plural, one {# bien à louer} other {# biens à louer}}",
+        "stay": "{count, plural, one {# court séjour} other {# courts séjours}}"
+      },
+      "subFiltered": "Tous les résultats, {sort}",
+      "subAll": "À Tanger, Marrakech et Casablanca. Chacun visité, mesuré et photographié par nos soins",
+      "sortLabel": "Trier par",
+      "sort": {
+        "newest": "Plus récents",
+        "price-asc": "Prix croissant",
+        "price-desc": "Prix décroissant",
+        "largest": "Plus grands"
+      },
+      "sortInline": {
+        "newest": "les plus récents d’abord",
+        "price-asc": "du moins cher au plus cher",
+        "price-desc": "du plus cher au moins cher",
+        "largest": "les plus grands d’abord"
+      },
+      "view": "Affichage",
+      "grid": "Vue en grille",
+      "map": "Vue carte",
+      "showing": "{shown} sur {total}",
+      "showMore": "Voir plus de biens"
+    },
+    "empty": {
+      "title": "Aucun bien ne correspond <em>à ces filtres</em>",
+      "text": "Retirez quelques équipements ou choisissez une autre ville. Ou dites-nous ce que vous cherchez : nous chercherons pour vous, y compris parmi les biens pas encore en ligne.",
+      "clear": "Effacer tous les filtres",
+      "find": "Trouvez-moi un bien"
+    },
+    "card": {
+      "tag": {
+        "available": "Disponible",
+        "under-offer": "Sous offre",
+        "new": "Nouveau"
+      },
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "video": "Vidéo",
+      "perM2": "{price} / m²",
+      "rentNote": "Bail longue durée · charges indiquées",
+      "stayNote": "2 nuits minimum · ménage inclus",
+      "units": {
+        "guests": "{count, plural, one {voyageur} other {voyageurs}}",
+        "beds": "{count, plural, one {ch.} other {ch.}}",
+        "baths": "{count, plural, one {sdb} other {sdb}}",
+        "area": "m²",
+        "plot": "m² de terrain"
+      },
+      "features": "Équipements",
+      "visited": "Visité par {advisor} le {date}"
+    },
+    "map": {
+      "label": "Carte des biens correspondants",
+      "list": "{count, plural, =0 {Aucun bien sur la carte} one {# bien sur la carte · choisissez-le pour le voir} other {# biens sur la carte · choisissez-en un pour le voir}}",
+      "see": "Voir ce bien",
+      "pin": "{title}, {city}, {price}",
+      "loading": "Chargement de la carte…"
+    },
+    "loading": "Chargement des biens…",
+    "error": {
+      "title": "Les biens n’ont pas pu être <em>chargés</em>",
+      "text": "Un problème est survenu de notre côté. Réessayez, ou écrivez à un conseiller sur WhatsApp.",
+      "retry": "Réessayer"
+    }
   }
 }

@@ -1,0 +1,62 @@
+@use 'abstracts' as *;
+
+.listingResultsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // The filter column takes room from 1024px: one card a row until the cards are wide again.
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include mq(xl) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.listingResultsPager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+  margin-block-start: space(14);
+}
+
+.listingResultsCount {
+  @include numbers;
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.listingResultsBar {
+  display: block;
+  inline-size: rem(240px);
+  max-inline-size: 100%;
+  block-size: rem(2px);
+  background: color(border);
+}
+
+.listingResultsBarFill {
+  display: block;
+  block-size: 100%;
+  background: color(accent);
+}
+
+.listingResultsEmpty {
+  border: var(--border-width) dashed color(text);
+}
+
+.listingResultsEmptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: space(2);
+}

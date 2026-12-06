@@ -66,7 +66,7 @@ All routes under `/[locale]` (`/en`, `/fr`, `/ar` with RTL). Slugs in English in
 The approved design is the canvas reviewed with the owner on 2026-12-06. Section lists are in `roadmap/03-site-map-and-pages.md` §3; summary:
 
 - **Home (12):** video hero "Homes across _Morocco_" (stats, featured card, search) · Who we are · Why people choose Riva (dark) · Three ways to find a _home_ · Chosen this month (selector + floor plans) · Just listed banner · Stay in three _cities_ · Testimonials · FAQ · Two doors · Newsletter · Footer.
-- **Properties:** title follows the filters · All / Buy / Rent / Short stay tabs (All first, default) · city buttons · type buttons on top (All types, Apartment, Villa, Riad, Penthouse, Townhouse) · side filters (price with histogram, bedrooms, bathrooms, living area, features, listed, hide under offer) · removable chips · sort · **2 large cards per row** · grid / map view (price pins, list, selected card) · no-results state · "New homes like these, _first_" strip.
+- **Properties:** title follows the filters · All / Buy / Rent / Short stay tabs (All first, default) · city buttons · type buttons on top (All types, Apartment, Villa, Riad, Penthouse, Townhouse) · side filters (price with histogram, bedrooms, bathrooms, living area, features, listed, hide under offer) · removable chips · sort · **2 large cards per row** · grid / map view (price pins on a real map, list, selected card) · no-results state. No save hearts, no "Save this search" and no "New homes like these, _first_" strip (favourites removed, owner 2026-12-01 and 2026-12-06).
 - **Property page:** gallery, title + price, facts bar with icons, about, grouped features, floor plans, location + distances, sticky request card, similar homes. Variants: sale (price per m², viewing day/time), rent (deposit, charges, minimum lease, available from), **stay** (calendar with booked days, guests, nights × price + cleaning, house rules, cancellation, "Request to book").
 - **Find me a home:** intro + how it works · 3-step form (what → where and budget → contact) → summary.
 - **List your property:** hero + stats · Sell / Rent out / Short stays switch (5 steps + fee) · what you get · owner quote · valuation form · owner FAQ.
@@ -127,9 +127,12 @@ riva/
     src/components/layout/    SkipLink, Header (+ HeaderNavLink), MobileMenu, LanguageSwitcher,
                        Footer, WhatsAppButton, CookieBanner
     src/lib/contact/whatsapp.ts  wa.me links; src/lib/consent/consent.ts  cookie answer
-    src/components/sections/  home sections, SectionIntro, PropertyCard
+    src/components/sections/  home sections, SectionIntro, PropertyCard; Properties: ListingsHeader,
+                       ListingFilters, ListingsToolbar, ListingResults, ListingCard, ListingMap
+    src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings and agency numbers (read only through lib/data)
-    src/lib/data/      listings repository + zod schemas (demo today, API later)
+    src/lib/data/      listings repository + zod schemas (demo today, API later); vocabulary.ts and
+                       listingQuery.ts (URL filters) have no zod, so the browser can use them
     src/lib/forms/     newsletter server action, rules and state
     src/lib/seo/       canonical/hreflang alternates, JSON-LD builders
     src/i18n/clientMessages.ts  translation namespaces sent to the browser
@@ -154,11 +157,14 @@ riva/
 
 **Layout** (step 4, moved into `SiteFrame` in step 5): every page renders skip link → `Header` → `<main id="main">` (pages go inside) → `Footer` → floating `WhatsAppButton` → `CookieBanner`. Header: full bar from 1280px, logo · WhatsApp · menu below; `variant="overlay"` for the home hero. The mobile menu is a modal `<dialog>`. Language links keep the path. The cookie answer is stored in localStorage (`riva:consent:v1`); measurement, if ever added, must check `readConsent() === 'accepted'`.
 
+**Properties** (step 5): every filter lives in the URL (`lib/data/listingQuery.ts`: `mode`, `city`, `type`, `minPrice`, `maxPrice`, `beds`, `baths`, `minArea`, `maxArea`, `features`, `listed`, `hideOffer`, `sort`, `view`, `page`; defaults left out, fixed order, lenient reading). The page renders one empty GET `<form id="listing-filters">` (`ListingFilterForm`); inputs anywhere on the page join it with `form="listing-filters"`. With JavaScript a change listener (250 ms) replaces the URL without scrolling; without it the "Show N homes" button submits the form. `searchListings(query)` in `lib/data/listings.ts` filters (sold and rented homes never listed; a price on request never matches a price range), counts each offer tab, gives the prices for the histogram (without the price filter) and pages by 10 ("Show more homes" adds a page). Map view: Leaflet + OpenStreetMap tiles, loaded only in map view (`next/dynamic`, no SSR); pins are buttons. Only `/properties` with an offer and/or a city is indexed; any other filter, sort, view or page is `noindex, follow` with the canonical on the offer + city page. Form controls: `ChoiceTile`, `FilterField`, `PriceRange`, `ListingFilterForm` (`components/forms`); `FilterPanel` (side column from 1024px, bottom sheet below) in `components/ui`.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
 
-- **Listing:** id, slug, ref (`RV-0412`), city (`tangier|marrakech|casablanca`), mode (`buy|rent|stay`, a home can have more than one offer), type (`apartment|villa|riad|penthouse|townhouse`), status (`available|under-offer|sold|rented`), price (MAD, whole number; per month for rent, per night for stays; or price on request), bedrooms, bathrooms, living area, plot, floor / floors, year built, condition, orientation, view, furnished, features[], amenities[], photos[] (src, alt per locale), floor plans, video, description per locale, approximate location, nearby places, advisor id, listedAt, featured, visitedBy + visitedAt; rent: deposit, charges included, minimum lease, available from; sale: syndic fees, title status; stay: max guests, beds layout, minimum nights, cleaning fee, check-in / out times, house rules, cancellation terms, booked dates.
+- **Listing (built today):** see `lib/data/schemas.ts`: also `features[]` (sea-view, pool, garden, terrace, parking, lift, air-con, furnished), `photoCount`, `hasVideo`, `visit {advisor, date}`, approximate `location {lat, lng}`, optional `plot`.
+- **Listing (planned):** id, slug, ref (`RV-0412`), city (`tangier|marrakech|casablanca`), mode (`buy|rent|stay`, a home can have more than one offer), type (`apartment|villa|riad|penthouse|townhouse`), status (`available|under-offer|sold|rented`), price (MAD, whole number; per month for rent, per night for stays; or price on request), bedrooms, bathrooms, living area, plot, floor / floors, year built, condition, orientation, view, furnished, features[], amenities[], photos[] (src, alt per locale), floor plans, video, description per locale, approximate location, nearby places, advisor id, listedAt, featured, visitedBy + visitedAt; rent: deposit, charges included, minimum lease, available from; sale: syndic fees, title status; stay: max guests, beds layout, minimum nights, cleaning fee, check-in / out times, house rules, cancellation terms, booked dates.
 - **City:** slug, name, intro, numbers, reasons, travel times, advisor.
 - **Advisor:** id, name, role, languages, cities, WhatsApp, photo (placeholder).
 - **Testimonial, FAQ item, legal document:** per locale, `placeholder: true` where invented.
