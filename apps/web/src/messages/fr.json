@@ -9,11 +9,144 @@
       "en": "English",
       "fr": "Français",
       "ar": "العربية"
-    }
+    },
+    "loading": "Chargement…",
+    "required": "obligatoire",
+    "optional": "facultatif",
+    "close": "Fermer",
+    "breadcrumbs": "Fil d’Ariane",
+    "removeFilter": "Retirer le filtre : {label}",
+    "clearAll": "Tout effacer",
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "setup": {
     "eyebrow": "Site en construction",
     "title": "Des logements partout au <em>Maroc</em>",
     "body": "L’identité, les polices et les langues sont prêtes. Les pages arrivent ensuite."
+  },
+  "status": {
+    "available": "Disponible",
+    "underOffer": "Sous offre",
+    "sold": "Vendu",
+    "rented": "Loué",
+    "booked": "Réservé"
+  },
+  "price": {
+    "onRequest": "Prix sur demande",
+    "perMonth": "/ mois",
+    "perNight": "/ nuit",
+    "from": "À partir de"
+  },
+  "modes": {
+    "label": "Acheter, louer ou séjourner",
+    "all": "Tout",
+    "buy": "Acheter",
+    "rent": "Louer",
+    "stay": "Court séjour"
+  },
+  "propertyTypes": {
+    "all": "Tous les types",
+    "apartment": "Appartement",
+    "villa": "Villa",
+    "riad": "Riad",
+    "penthouse": "Penthouse",
+    "townhouse": "Maison de ville"
+  },
+  "cities": {
+    "tangier": "Tanger",
+    "marrakech": "Marrakech",
+    "casablanca": "Casablanca"
+  },
+  "units": {
+    "bedrooms": "{count, plural, one {# chambre} other {# chambres}}",
+    "bathrooms": "{count, plural, one {# salle de bain} other {# salles de bain}}",
+    "guests": "{count, plural, one {# voyageur} other {# voyageurs}}",
+    "nights": "{count, plural, one {# nuit} other {# nuits}}"
+  },
+  "kit": {
+    "metaTitle": "Kit de composants",
+    "eyebrow": "Page interne",
+    "title": "Le <em>kit</em> Riva",
+    "intro": "Tous les composants partagés et leurs états, au même endroit. Page non liée et non indexée.",
+    "sections": {
+      "buttons": "Boutons",
+      "tags": "Étiquettes et statuts",
+      "type": "Typographie",
+      "shoreline": "Ligne de côte",
+      "icons": "Icônes",
+      "forms": "Champs de formulaire",
+      "choices": "Choix",
+      "disclosure": "Accordéon et onglets",
+      "feedback": "Messages",
+      "loading": "Chargement et état vide",
+      "media": "Images et prix"
+    },
+    "button": {
+      "primary": "Demander une visite",
+      "outline": "Trouvez-moi un logement",
+      "inverse": "Confier mon bien",
+      "link": "Voir tous les biens",
+      "loading": "Envoi",
+      "disabled": "Indisponible",
+      "whatsapp": "Écrire sur WhatsApp"
+    },
+    "headingSample": "Des logements partout au <em>Maroc</em>",
+    "bodySample": "Appartement vue mer à Casablanca. 128 m², 3 chambres, 4e étage, ascenseur. Visites cette semaine : demandez à votre conseiller.",
+    "fields": {
+      "name": "Nom complet",
+      "nameHint": "Comme sur votre pièce d’identité.",
+      "email": "E-mail",
+      "emailError": "Saisissez une adresse comme nom@exemple.com.",
+      "city": "Ville",
+      "cityPlaceholder": "Choisissez une ville",
+      "message": "Message",
+      "messageHint": "Dates, budget, tout ce qui peut nous aider.",
+      "consent": "J’accepte que Riva utilise ces informations pour répondre à ma demande.",
+      "contactBy": "Me contacter par",
+      "byWhatsapp": "WhatsApp",
+      "byPhone": "Téléphone",
+      "byEmail": "E-mail"
+    },
+    "filters": {
+      "hideUnderOffer": "Masquer les biens sous offre",
+      "chipsLabel": "Filtres actifs"
+    },
+    "faq": {
+      "q1": "Les acheteurs paient-ils des frais ?",
+      "a1": "Oui : [X] % du prix, réglés à la signature. Vous le savez avant toute visite.",
+      "q2": "Puis-je visiter avant d’arriver au Maroc ?",
+      "a2": "Votre conseiller peut vous faire visiter en vidéo et vous envoyer le plan avant.",
+      "q3": "Le prix affiché est-il définitif ?",
+      "a3": "C’est le prix demandé par le propriétaire. Toute offre passe par votre conseiller."
+    },
+    "tabs": {
+      "label": "Comment ça marche",
+      "search": "Chercher",
+      "searchBody": "Dites-nous ce qu’il vous faut ; nous vous envoyons des biens que nous avons visités.",
+      "visit": "Visiter",
+      "visitBody": "Des visites avec votre conseiller, sur place ou en vidéo.",
+      "sign": "Signer",
+      "signBody": "Nous préparons les papiers avec le notaire et restons jusqu’à la remise des clés."
+    },
+    "alerts": {
+      "info": "Le samedi, les visites se terminent à 14 h.",
+      "success": "Votre demande est partie. Nous répondons sous un jour ouvré.",
+      "error": "Votre demande n’a pas pu être envoyée. Vérifiez votre connexion et réessayez."
+    },
+    "empty": {
+      "title": "Aucun bien ne <em>correspond</em> pour l’instant",
+      "text": "Essayez avec moins de filtres, ou dites-nous ce qu’il vous faut et nous chercherons pour vous.",
+      "action": "Trouvez-moi un logement"
+    },
+    "image": {
+      "caption": "Photo · Terrasse sur la baie, lumière du matin",
+      "alt": "Emplacement photo : terrasse sur la baie"
+    },
+    "crumbs": {
+      "home": "Accueil",
+      "properties": "Biens",
+      "current": "Appartement vue mer"
+    }
   }
 }

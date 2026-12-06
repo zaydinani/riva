@@ -65,6 +65,8 @@ export const brand = {
       path: 'M0 80 C40 64 80 64 120 80 S200 96 240 80 L262 80 L262 52 L292 52 L292 64 L318 64 Q336 30 354 64 L372 64 L372 80 C400 64 440 64 480 80',
       /** Faint second wave drawn under the main line. */
       echoPath: 'M0 104 C40 88 80 88 120 104 S200 120 240 104 S320 88 360 104 S440 120 480 104',
+      /** The same wave without rooftops (no-results state). */
+      flatPath: 'M0 80 C40 64 80 64 120 80 S200 96 240 80 S320 64 360 80 S440 96 480 80',
       strokeWidth: 1.5,
     },
   },

@@ -9,11 +9,144 @@
       "en": "English",
       "fr": "Français",
       "ar": "العربية"
-    }
+    },
+    "loading": "Loading…",
+    "required": "required",
+    "optional": "optional",
+    "close": "Close",
+    "breadcrumbs": "Breadcrumb",
+    "removeFilter": "Remove filter: {label}",
+    "clearAll": "Clear all",
+    "previous": "Previous",
+    "next": "Next"
   },
   "setup": {
     "eyebrow": "Work in progress",
     "title": "Homes across <em>Morocco</em>",
     "body": "Brand, fonts and languages are in place. The pages come next."
+  },
+  "status": {
+    "available": "Available",
+    "underOffer": "Under offer",
+    "sold": "Sold",
+    "rented": "Rented",
+    "booked": "Booked"
+  },
+  "price": {
+    "onRequest": "Price on request",
+    "perMonth": "/ month",
+    "perNight": "/ night",
+    "from": "From"
+  },
+  "modes": {
+    "label": "Buy, rent or stay",
+    "all": "All",
+    "buy": "Buy",
+    "rent": "Rent",
+    "stay": "Short stay"
+  },
+  "propertyTypes": {
+    "all": "All types",
+    "apartment": "Apartment",
+    "villa": "Villa",
+    "riad": "Riad",
+    "penthouse": "Penthouse",
+    "townhouse": "Townhouse"
+  },
+  "cities": {
+    "tangier": "Tangier",
+    "marrakech": "Marrakech",
+    "casablanca": "Casablanca"
+  },
+  "units": {
+    "bedrooms": "{count, plural, one {# bedroom} other {# bedrooms}}",
+    "bathrooms": "{count, plural, one {# bathroom} other {# bathrooms}}",
+    "guests": "{count, plural, one {# guest} other {# guests}}",
+    "nights": "{count, plural, one {# night} other {# nights}}"
+  },
+  "kit": {
+    "metaTitle": "Component kit",
+    "eyebrow": "Internal page",
+    "title": "The Riva <em>kit</em>",
+    "intro": "Every shared component and state, in one place. Not linked from the site and not indexed.",
+    "sections": {
+      "buttons": "Buttons",
+      "tags": "Tags and statuses",
+      "type": "Type",
+      "shoreline": "Shoreline",
+      "icons": "Icons",
+      "forms": "Form fields",
+      "choices": "Choices",
+      "disclosure": "Accordion and tabs",
+      "feedback": "Messages",
+      "loading": "Loading and empty",
+      "media": "Images and prices"
+    },
+    "button": {
+      "primary": "Request a viewing",
+      "outline": "Find me a home",
+      "inverse": "List your property",
+      "link": "See all homes",
+      "loading": "Sending",
+      "disabled": "Unavailable",
+      "whatsapp": "Message on WhatsApp"
+    },
+    "headingSample": "Homes across <em>Morocco</em>",
+    "bodySample": "Sea-view apartment in Casablanca. 128 m², 3 bedrooms, 4th floor, lift. Viewings this week — ask your advisor.",
+    "fields": {
+      "name": "Full name",
+      "nameHint": "As it appears on your ID.",
+      "email": "Email",
+      "emailError": "Enter an email address like name@example.com.",
+      "city": "City",
+      "cityPlaceholder": "Choose a city",
+      "message": "Message",
+      "messageHint": "Dates, budget, anything that helps.",
+      "consent": "I agree that Riva uses these details to answer my request.",
+      "contactBy": "Contact me by",
+      "byWhatsapp": "WhatsApp",
+      "byPhone": "Phone call",
+      "byEmail": "Email"
+    },
+    "filters": {
+      "hideUnderOffer": "Hide homes under offer",
+      "chipsLabel": "Active filters"
+    },
+    "faq": {
+      "q1": "Do you charge buyers a fee?",
+      "a1": "Yes: [X] % of the price, paid at signing. You see it before any viewing.",
+      "q2": "Can I visit before I arrive in Morocco?",
+      "a2": "Your advisor can walk the home on a video call and send the floor plan first.",
+      "q3": "Is the price on the listing final?",
+      "a3": "It is the owner’s asking price. Any offer goes through your advisor."
+    },
+    "tabs": {
+      "label": "How it works",
+      "search": "Search",
+      "searchBody": "Tell us what you need; we send homes we have visited ourselves.",
+      "visit": "Visit",
+      "visitBody": "Viewings with your advisor, in person or on video.",
+      "sign": "Sign",
+      "signBody": "We prepare the papers with the notary and stay until the keys."
+    },
+    "alerts": {
+      "info": "Viewings on Saturdays end at 14:00.",
+      "success": "Your request is on its way. We answer within one working day.",
+      "error": "We could not send your request. Check your connection and try again."
+    },
+    "empty": {
+      "title": "No homes <em>match</em> yet",
+      "text": "Try fewer filters, or tell us what you need and we will look for you.",
+      "action": "Find me a home"
+    },
+    "image": {
+      "caption": "Photo · Terrace over the bay, morning light",
+      "alt": "Photo placeholder: terrace over the bay"
+    },
+    "crumbs": {
+      "home": "Home",
+      "properties": "Properties",
+      "current": "Sea-view apartment"
+    }
   }
 }
