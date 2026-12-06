@@ -131,7 +131,15 @@ riva/
 
 **SCSS helpers** (`src/styles/abstracts`): `color(name, $alpha?)`, `space(step)` (1 step = 4px: 0–6, 8, 10, 12, 14, 16, 20, 24, 34), `text-size(2xs…5xl)`, `font(display|text)`, `radius()`, `line($color)`, `shadow()`, `z(layer)`, `rem(px)`; mixins `mq(sm|md|lg|xl)` (640/768/1024/1280), `mq-down`, `on-hover` (put `&:hover` inside), `motion-safe`, `reduced-motion`, `focus-ring`, `touch-target` (44px, uses `::after`), `visually-hidden`, `container($width)`, `eyebrow`, `heading($size)`, `numbers`. Unknown names stop the build with a Sass error.
 
-Still planned inside `apps/web/src` (steps 3–5): `content/<locale>/`, `lib/data/` (repository + demo source + schemas), `lib/format/` (money, dates), `components/{ui,layout,sections,forms}/`.
+**Component kit** (step 3; every component has `Name.tsx`, `Name.module.scss`, `Name.test.tsx`, `index.ts`; all of them shown on the hidden page `/[locale]/kit`, noindex):
+
+- `components/ui`: `Button` (primary, outline, inverse, outlineInverse, text; md/lg; icons; loading; renders a locale-aware link with `href`, external/tel/mailto links stay plain, web links open in a new tab), `Tag` + `StatusTag` (available, under offer, sold, rented, booked; solid over photos), `Eyebrow` (dash), `Heading` (h1–h4/p, sizes 5xl–xl, inverse; `emphasis` for `t.rich(..., { em: emphasis })`), `Logo`, `Shoreline` (full, divider, flat, broken; draws in with a transform-only mask; echo wave), `Icon` (lucide, 1.5 stroke, `mirrorInRtl`, decorative unless labelled), `VisuallyHidden`, `SegmentedControl` (buttons with `aria-pressed` or links with `aria-current`; icons, counts; wraps with clean lines on phones), `FilterChip` + `RemovableChip`, `Switch` (role switch, controlled or not), `Accordion` (native details/summary, exclusive), `Tabs` (ARIA tabs, arrow keys follow the reading direction), `Breadcrumbs`, `Skeleton` (ratio or lines), `EmptyState` (flat shoreline, dashed frame), `Alert` (info, success = status, error = alert), `Price` (MAD, per month / per night, from, on request), `ImagePlaceholder` (brand ratios + caption).
+- `components/forms`: `Field` (label, hint, error, optional mark, `aria-describedby`), `TextField`, `TextAreaField`, `SelectField` (native), `Checkbox` (square), `RadioGroup` (fieldset + legend; radios stay round).
+- `lib/format`: `formatMoney` (whole MAD, "1,650,000 MAD" / "1 650 000 MAD" / Arabic abbreviation on /ar), `formatNumber`, `formatArea` ("128 m²"), `formatDate` (long, medium, short, month) and `formatTime`, always in Africa/Casablanca; Arabic uses `ar-MA` with Western digits.
+- Shared UI text in messages: `common`, `status`, `price`, `modes`, `propertyTypes`, `cities`, `units` (ICU plurals, with the full Arabic plural forms), and `kit` (kit page only).
+- Tests render translated components with `tests/utils/renderWithIntl.tsx`; there is no user-event package, so interactions use `fireEvent`.
+
+Still planned inside `apps/web/src` (steps 4–5): `components/layout/`, `components/sections/`, `content/<locale>/`, `lib/data/` (repository + demo source + schemas).
 
 ## 7. Data model (front end, mirrors the future API)
 

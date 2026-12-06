@@ -1,0 +1,89 @@
+@use 'abstracts' as *;
+
+.kit {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(16);
+  padding-block: space(12) space(24);
+}
+
+.kitHeader {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+}
+
+.kitIntro {
+  max-inline-size: var(--container-text);
+  color: color(muted);
+  font-size: text-size(lg);
+}
+
+.kitSection {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+  padding-block-start: space(8);
+  border-block-start: line(border);
+}
+
+.kitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(3);
+}
+
+.kitStack {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+}
+
+.kitGrid {
+  display: grid;
+  gap: space(8);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kitDark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(4);
+  padding: space(8) space(6);
+  background: color(accent);
+  color: color(on-accent);
+}
+
+.kitBody {
+  max-inline-size: var(--container-text);
+}
+
+.kitForm {
+  display: grid;
+  gap: space(6);
+  max-inline-size: rem(560px);
+}
+
+.kitPhoto {
+  position: relative;
+  max-inline-size: rem(560px);
+}
+
+.kitPhotoTags {
+  position: absolute;
+  inset-block-start: space(4);
+  inset-inline-start: space(4);
+  display: flex;
+  gap: space(2);
+}
+
+.kitSwitch {
+  max-inline-size: rem(360px);
+}

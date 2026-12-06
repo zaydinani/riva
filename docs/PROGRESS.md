@@ -5,13 +5,13 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Step 2 is done and waiting for the owner's review. Once approved, start **step 3** on a new branch `feat/component-kit` (from `main` after merging `feat/brand-i18n`):
+Step 3 is done and waiting for the owner's review. Once approved, start **step 4** on a new branch `feat/layout` (from `main` after merging `feat/component-kit`):
 
-1. Build the shared kit in `apps/web/src/components/ui` (one folder each: `Name.tsx`, `Name.module.scss`, `Name.test.tsx`, `index.ts`): Button (dark / outline / white, link or button, loading), Tag + StatusTag (available / under offer / sold / rented), Eyebrow, Heading (one italic keyword via rich text), Shoreline (full, divider, flat, broken; drawn in on load with motion), Logo, Icon (lucide-react wrapper with RTL mirroring), Input / Select / Textarea / Checkbox / Radio with label, hint and error, SegmentedControl (All / Buy / Rent / Short stay), FilterChip, Switch, Accordion, Tabs, Breadcrumbs, Skeleton, EmptyState, Price (MAD formatting), ImagePlaceholder (ratio + caption).
-2. Add `lib/format` (money in MAD, dates in Africa/Casablanca, numbers per locale) with unit tests.
-3. A hidden `/[locale]/kit` page (noindex) showing every component and state, checked at 360 / 768 / 1440 px in LTR and RTL, axe 0 serious.
-4. Ask the owner before adding any package not already in `apps/web/package.json`.
-5. Keep `npm run check`, `npm test`, `npm run e2e` green; update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
+1. `components/layout`: `SkipLink`, `Header` (logo, Buy · Rent · Short stays · About · Contact, EN/FR/AR switch, "List your property", "Talk to an advisor"; light version for inner pages and transparent version over the home hero), `MobileMenu` (drawer with focus trap, Escape, scroll lock, `aria-expanded`), `LanguageSwitcher` (keeps the current path, `hreflang` on links), `Footer` (full shoreline, promise, Explore / Agency / Contact with the three offices, newsletter form, socials, legal links, language, ©), `WhatsAppButton` (floating, pre-filled message, reference on property pages later), `CookieBanner` (only essential cookies until analytics are chosen; accept / refuse, remembered), `Container`/`Section` helpers if needed.
+2. Wire them into `app/[locale]/layout.tsx` (one `<main id="main">` per page), keep the kit page working.
+3. Navigation links in messages (`nav`, `footer`); contact details from `brand.config.ts`.
+4. Tests: unit for each component (menu open/close and focus return, language links keep the path, skip link target), e2e: keyboard path through the header, mobile menu at 360px, language switch keeps the page, axe on every locale; check 360 / 768 / 1440 in LTR and RTL.
+5. Ask the owner before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
 
@@ -32,8 +32,14 @@ Step 2 is done and waiting for the owner's review. Once approved, start **step 3
   - next-intl: `/en`, `/fr`, `/ar` (always prefixed, `/` follows the browser language, else English), `dir="rtl"` on `/ar`, typed message keys, `proxy.ts`
   - Temporary home page showing the heading style, italic keyword and shoreline (replaced by Home in step 5)
   - Results: `npm run check` ✅ · `npm test` 32/32 ✅ · `npm run e2e` 7/7 ✅ (axe 0 serious on en/fr/ar) · checked by eye at 360 and 1440 px in LTR and RTL
-- [ ] **Step 3 — Shared component kit** ← next (buttons, tags, cards, inputs, segmented control, tiles, switch, accordion, shoreline, skeletons, empty state, breadcrumbs…)
-- [ ] **Step 4 — Header, footer, layout** (skip link, WhatsApp button, language switch, mobile menu, cookie banner)
+- [x] **Step 3 — Shared component kit** (branch `feat/component-kit`, 2026-12-06)
+  - 21 UI components (20 folders) in `components/ui` and 6 form components in `components/forms`, each with styles, tests and an index (list in `docs/PROJECT.md` §6)
+  - `lib/format`: money (whole MAD), numbers, m², dates and times in Africa/Casablanca
+  - Shared UI text in EN/FR/AR (statuses, prices, modes, property types, cities, ICU plurals incl. Arabic forms)
+  - Hidden `/[locale]/kit` page (noindex) showing every component and state
+  - Found and fixed while testing: segmented counts read "Buy9" (space added), `aria-label` on a plain loading `<div>` (axe), segmented control cut off at 360px (now wraps)
+  - Results: `npm run check` ✅ · `npm test` 106/106 ✅ · `npm run e2e` 22/22 ✅ (axe 0 serious on the kit in en/fr/ar, no sideways scroll at 360/768/1440 in each) · checked by eye at 360 (ar), 768 (fr), 1440 (en)
+- [ ] **Step 4 — Header, footer, layout** ← next (skip link, WhatsApp button, language switch, mobile menu, cookie banner)
 - [ ] **Step 5 — Pages, one at a time**, each with the full definition of done (`docs/PROJECT.md` §5)
   - [ ] Home
   - [ ] Properties (all / buy / rent / short stay, filters, grid + map)
@@ -57,5 +63,7 @@ Step 2 is done and waiting for the owner's review. Once approved, start **step 3
 - Real content still needed before going live: see `docs/PROJECT.md` §9.
 
 ## Known issues
+
+- A stray empty folder tree `C:\c\Users\…\kit` was created by a mistyped path during step 3 (outside the project, three copies of the kit page files). Safe to delete by hand: `Remove-Item -Recurse C:\c`.
 
 - `npm install` prints an ESLint 9 "no longer supported" notice. ESLint 10 is not used yet because `eslint-config-next` plugins have not been confirmed on it.

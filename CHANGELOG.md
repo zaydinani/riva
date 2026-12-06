@@ -2,6 +2,21 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.3.0] — 2026-12-06 — Step 3: component kit
+
+### Added
+
+- UI components: Button, Tag, StatusTag, Eyebrow, Heading, Logo, Shoreline, Icon, VisuallyHidden, SegmentedControl, FilterChip, RemovableChip, Switch, Accordion, Tabs, Breadcrumbs, Skeleton, EmptyState, Alert, Price, ImagePlaceholder.
+- Form components: Field, TextField, TextAreaField, SelectField, Checkbox, RadioGroup.
+- `lib/format`: money in MAD, numbers, m², dates and times in the Casablanca time zone.
+- Shared UI text in English, French and Arabic (statuses, prices, modes, property types, cities, plurals).
+- Hidden `/kit` page in every language with all components and states.
+- Tests: 27 component and format test files; e2e for the kit (axe, 360/768/1440 without sideways scroll, segmented control, chips, switch, tabs in RTL, accordion).
+
+### Changed
+
+- ESLint allows `_`-prefixed unused names; Vitest inlines `next-intl`.
+
 ## [0.2.0] — 2026-12-06 — Step 2: brand, tokens, fonts and languages
 
 ### Added
