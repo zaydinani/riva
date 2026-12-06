@@ -1,0 +1,92 @@
+@use 'abstracts' as *;
+
+.whoWeAre {
+  padding-block: space(20);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(24) rem(128px);
+  }
+}
+
+.whoWeAreInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(20);
+  }
+}
+
+.whoWeAreCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(8);
+}
+
+.whoWeAreStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(8) space(6);
+  inline-size: 100%;
+  margin: 0;
+}
+
+.whoWeAreStat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: space(2);
+  padding-block-start: space(4);
+  border-block-start: line(border);
+}
+
+.whoWeAreStatLabel {
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.4;
+}
+
+.whoWeAreStatValue {
+  margin: 0;
+  font-size: rem(44px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  @include numbers;
+}
+
+.whoWeAreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.whoWeAreFigure {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  margin: 0;
+}
+
+.whoWeArePhoto {
+  aspect-ratio: 4 / 3;
+
+  @include mq(lg) {
+    flex: 1;
+    aspect-ratio: auto;
+    min-block-size: rem(520px);
+  }
+}
+
+.whoWeAreNames {
+  color: color(muted);
+  font-size: text-size(sm);
+}

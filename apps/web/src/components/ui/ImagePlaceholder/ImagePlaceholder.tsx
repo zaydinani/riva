@@ -1,7 +1,17 @@
 import clsx from 'clsx';
 import styles from './ImagePlaceholder.module.scss';
 
-const ratios = { '4:3': '4 / 3', '3:2': '3 / 2', '16:9': '16 / 9', '1:1': '1 / 1' } as const;
+const ratios = {
+  '4:3': '4 / 3',
+  '3:2': '3 / 2',
+  '16:9': '16 / 9',
+  '1:1': '1 / 1',
+  '3:4': '3 / 4',
+  '16:7': '16 / 7',
+  '16:6': '16 / 6',
+  /** No ratio: fills the height its parent gives it. */
+  fill: undefined,
+} as const;
 
 export type ImageRatio = keyof typeof ratios;
 
@@ -11,6 +21,8 @@ type ImagePlaceholderProps = {
   label: string;
   /** Small caption printed on the block (demo content). */
   caption?: string;
+  /** `dark` = for Midnight bands. */
+  tone?: 'default' | 'dark';
   className?: string;
 };
 
@@ -22,13 +34,19 @@ export function ImagePlaceholder({
   ratio = '4:3',
   label,
   caption,
+  tone = 'default',
   className,
 }: ImagePlaceholderProps) {
   return (
     <div
       role="img"
       aria-label={label}
-      className={clsx(styles.imagePlaceholder, className)}
+      className={clsx(
+        styles.imagePlaceholder,
+        ratio === 'fill' && styles.imagePlaceholderFill,
+        tone === 'dark' && styles.imagePlaceholderDark,
+        className,
+      )}
       style={{ aspectRatio: ratios[ratio] }}
     >
       {caption && (

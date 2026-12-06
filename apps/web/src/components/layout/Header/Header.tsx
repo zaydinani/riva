@@ -31,7 +31,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
   return (
     <header className={clsx(styles.header, inverse && styles.headerOverlay)} data-variant={variant}>
       <div className={styles.headerInner}>
-        <Link href="/" className={styles.headerLogo} aria-label={t('homeLabel')}>
+        <Link href="/" prefetch={false} className={styles.headerLogo} aria-label={t('homeLabel')}>
           <Logo tone={tone} />
         </Link>
 

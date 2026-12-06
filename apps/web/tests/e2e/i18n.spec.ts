@@ -47,7 +47,7 @@ test.describe('brand', () => {
     await page.goto('/en');
     const styles = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
-      const emphasis = document.querySelector('h1 em');
+      const emphasis = document.querySelector('main h2 em');
       return {
         accent: root.getPropertyValue('--color-accent').trim(),
         radius: root.getPropertyValue('--radius').trim(),

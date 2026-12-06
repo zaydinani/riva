@@ -102,7 +102,7 @@ The approved design is the canvas reviewed with the owner on 2026-12-06. Section
 3. Playwright e2e for its main flow (e.g. filter → open listing → request a viewing).
 4. axe: 0 serious or critical issues.
 5. Checked at 360, 768 and 1440 px, LTR and RTL.
-6. Lighthouse mobile: Performance / Accessibility / Best Practices 95+, SEO 100 (run in Chrome DevTools until a Lighthouse dependency is approved).
+6. Lighthouse mobile (`npm run lighthouse`): Performance / Accessibility / Best Practices 95+, SEO 100 (Home performance is below 95 for now, accepted by the owner; see `PROGRESS.md`).
 7. SEO: title, description, canonical, hreflang, Open Graph, JSON-LD.
 
 **Git:** a branch per feature (`chore/setup`, `feat/home`, `feat/properties`…), conventional commits, small commits. **No AI or assistant names anywhere** (commits, code, comments, docs). Docs (`PROGRESS`, `DECISIONS`, `CHANGELOG`, this file when relevant) are updated in the same commit as the work.
@@ -113,7 +113,10 @@ The approved design is the canvas reviewed with the owner on 2026-12-06. Section
 riva/
   apps/web/            Next.js front end
     src/brand.config.ts  the one brand file (+ CSS variable output, font classes)
-    src/app/[locale]/  root layout (lang, dir, fonts, brand variables, translations) + pages
+    src/app/[locale]/  root layout (lang, dir, fonts, brand variables, client translations);
+                       (home)/ = home page (header over the hero), (site)/ = other pages + /kit;
+                       both group layouts render SiteFrame and call setRequestLocale
+    src/app/           sitemap.ts, robots.ts, icon.tsx, apple-icon.tsx
     src/i18n/          routing (en/fr/ar, always prefixed), request config, navigation, typed keys
     src/messages/      en.json, fr.json, ar.json (UI text; same keys in all three)
     src/styles/        _tokens.scss (spacing, type scale, layout, motion), globals.scss,
@@ -124,6 +127,12 @@ riva/
     src/components/layout/    SkipLink, Header (+ HeaderNavLink), MobileMenu, LanguageSwitcher,
                        Footer, WhatsAppButton, CookieBanner
     src/lib/contact/whatsapp.ts  wa.me links; src/lib/consent/consent.ts  cookie answer
+    src/components/sections/  home sections, SectionIntro, PropertyCard
+    src/content/       demo listings and agency numbers (read only through lib/data)
+    src/lib/data/      listings repository + zod schemas (demo today, API later)
+    src/lib/forms/     newsletter server action, rules and state
+    src/lib/seo/       canonical/hreflang alternates, JSON-LD builders
+    src/i18n/clientMessages.ts  translation namespaces sent to the browser
     tests/unit/        Vitest (brand, messages, routing, env)
     tests/e2e/         Playwright + axe (languages, RTL, fonts)
     tests/mocks/       stand-ins for Next-only modules (next/font) in unit tests
@@ -143,9 +152,9 @@ riva/
 - Shared UI text in messages: `common`, `status`, `price`, `modes`, `propertyTypes`, `cities`, `units` (ICU plurals, with the full Arabic plural forms), and `kit` (kit page only).
 - Tests render translated components with `tests/utils/renderWithIntl.tsx`; there is no user-event package, so interactions use `fireEvent`.
 
-**Layout** (step 4): the root layout renders skip link → `Header` → `<main id="main">` (pages go inside) → `Footer` → floating `WhatsAppButton` → `CookieBanner`. Header: full bar from 1280px, logo · WhatsApp · menu below; `variant="overlay"` for the home hero. The mobile menu is a modal `<dialog>`. Language links keep the path. The cookie answer is stored in localStorage (`riva:consent:v1`); measurement, if ever added, must check `readConsent() === 'accepted'`.
+**Layout** (step 4, moved into `SiteFrame` in step 5): every page renders skip link → `Header` → `<main id="main">` (pages go inside) → `Footer` → floating `WhatsAppButton` → `CookieBanner`. Header: full bar from 1280px, logo · WhatsApp · menu below; `variant="overlay"` for the home hero. The mobile menu is a modal `<dialog>`. Language links keep the path. The cookie answer is stored in localStorage (`riva:consent:v1`); measurement, if ever added, must check `readConsent() === 'accepted'`.
 
-Still planned inside `apps/web/src` (step 5): `components/sections/`, `content/<locale>/`, `lib/data/` (repository + demo source + schemas).
+**Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
 

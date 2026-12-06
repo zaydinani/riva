@@ -1,0 +1,201 @@
+@use 'abstracts' as *;
+
+.homeHero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: color(accent);
+  color: color(on-accent);
+  overflow: hidden;
+
+  @include mq(lg) {
+    min-block-size: rem(880px);
+  }
+}
+
+// Photo / video area with two tints so white text stays readable (as in the design).
+.homeHeroMedia {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to var(--hero-tint-side, right), color(overlay, 0.6), color(overlay, 0) 62%),
+    linear-gradient(color(overlay, 0.42), color(overlay, 0.42)), color(accent-hover);
+}
+
+:global([dir='rtl']) .homeHeroMedia {
+  --hero-tint-side: left;
+}
+
+.homeHeroMediaCaption {
+  position: absolute;
+  inset-block-start: calc(var(--header-height) + #{space(6)});
+  inset-inline-end: var(--gutter);
+  display: none;
+  color: color(on-accent, 0.75);
+  font-size: rem(11px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  @include mq(lg) {
+    display: block;
+  }
+}
+
+.homeHeroInner {
+  @include container;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(12);
+  padding-block: calc(var(--header-height) + #{space(12)}) space(24);
+
+  @include mq(lg) {
+    gap: space(14);
+    padding-block: calc(var(--header-height) + #{space(24)}) space(34);
+  }
+}
+
+.homeHeroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+  max-inline-size: var(--container-text);
+}
+
+.homeHeroLead {
+  max-inline-size: rem(540px);
+  color: color(on-accent, 0.85);
+  font-size: text-size(lg);
+  line-height: var(--leading-body);
+}
+
+.homeHeroBottom {
+  display: flex;
+  flex-direction: column;
+  gap: space(10);
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(12);
+  }
+}
+
+.homeHeroStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(8) space(16);
+  margin: 0;
+}
+
+.homeHeroStat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: space(2);
+}
+
+.homeHeroStatValue {
+  margin: 0;
+  font-size: rem(48px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  @include numbers;
+}
+
+.homeHeroStatLabel {
+  color: color(on-accent, 0.8);
+  font-size: rem(14px);
+}
+
+// Small "featured home" card on the photo.
+.homeHeroFeatured {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+  inline-size: 100%;
+  max-inline-size: rem(460px);
+  padding: space(3);
+  border: var(--border-width) solid color(on-accent, 0.28);
+  background: color(on-accent, 0.12);
+  color: color(on-accent);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  @include focus-ring(on-accent);
+
+  @include on-hover {
+    &:hover .homeHeroFeaturedCta {
+      text-decoration: underline;
+    }
+  }
+}
+
+.homeHeroFeaturedPhoto {
+  flex: none;
+  inline-size: rem(120px);
+
+  @include mq(sm) {
+    inline-size: rem(156px);
+  }
+}
+
+.homeHeroFeaturedBody {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  min-inline-size: 0;
+}
+
+.homeHeroFeaturedEyebrow {
+  @include eyebrow;
+  color: color(on-accent, 0.75);
+  font-size: text-size(2xs);
+}
+
+.homeHeroFeaturedTitle {
+  font-family: font(display);
+  font-size: rem(21px);
+  line-height: 1.2;
+}
+
+.homeHeroFeaturedPrice {
+  color: color(on-accent);
+  font-weight: 700;
+}
+
+.homeHeroFeaturedCta {
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+
+// Wide shoreline: white line, the next section's colour below it.
+.homeHeroEdge {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  inline-size: 100%;
+  block-size: rem(40px);
+  max-inline-size: none;
+
+  @include mq(lg) {
+    block-size: rem(72px);
+  }
+}
+
+.homeHeroEdgeFill {
+  fill: color(surface);
+}
+
+.homeHeroEdgeLine {
+  fill: none;
+  stroke: color(on-accent);
+  stroke-width: var(--shoreline-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}

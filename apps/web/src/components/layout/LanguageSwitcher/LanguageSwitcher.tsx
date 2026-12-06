@@ -57,6 +57,8 @@ export function LanguageSwitcher({
           <Link
             href={pathname}
             locale={code}
+            // The same page in another language: fetched only when chosen, never in advance.
+            prefetch={false}
             lang={code}
             hrefLang={code}
             aria-current={code === locale ? 'true' : undefined}

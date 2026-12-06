@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.staysByCity {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+  background: color(surface);
+}
+
+.staysByCityInner {
+  @include container;
+}
+
+.staysByCityHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(4);
+  margin-block-end: space(10);
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(12);
+  }
+}
+
+.staysByCityMore {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.staysByCityGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

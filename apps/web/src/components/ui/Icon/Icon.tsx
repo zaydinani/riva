@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import type { LucideIcon } from 'lucide-react';
 import styles from './Icon.module.scss';
 
-const sizes = { sm: 16, md: 20, lg: 24 } as const;
+const sizes = { sm: 16, md: 20, lg: 24, xl: 40 } as const;
 
 export type IconSize = keyof typeof sizes;
 

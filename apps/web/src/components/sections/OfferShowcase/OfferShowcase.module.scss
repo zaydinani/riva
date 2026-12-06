@@ -1,0 +1,240 @@
+@use 'abstracts' as *;
+
+.offerShowcase {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.offerShowcaseInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+
+  @include mq(lg) {
+    gap: space(14);
+  }
+}
+
+.offerShowcaseHead {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(12);
+  }
+}
+
+.offerShowcaseIntro {
+  max-inline-size: rem(420px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(base);
+  line-height: 1.6;
+}
+
+.offerShowcaseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(14);
+    align-items: end;
+  }
+}
+
+.offerShowcaseBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(4);
+}
+
+.offerShowcaseIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: space(12);
+  block-size: space(12);
+  background: color(accent);
+  color: color(on-accent);
+}
+
+.offerShowcaseCount {
+  margin: 0;
+  @include eyebrow;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.offerShowcaseTitle {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-weight: 400;
+  line-height: 1.1;
+
+  @include mq(lg) {
+    font-size: rem(40px);
+  }
+}
+
+.offerShowcaseText {
+  max-inline-size: rem(360px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(base);
+  line-height: 1.7;
+}
+
+.offerShowcaseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+// Photo, then the strips: under it on phones, beside it from md.
+.offerShowcaseStage {
+  display: flex;
+  flex-direction: column;
+
+  @include mq(md) {
+    flex-direction: row;
+    block-size: rem(560px);
+  }
+}
+
+.offerShowcaseMedia {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  aspect-ratio: 4 / 3;
+
+  @include mq(md) {
+    aspect-ratio: auto;
+  }
+}
+
+.offerShowcasePhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.offerShowcaseBadge {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-inline-size: rem(220px);
+  padding: space(4) space(6) 0;
+  background: color(page);
+}
+
+.offerShowcaseBadgeNumber {
+  color: color(accent);
+  font-family: font(display);
+  font-size: text-size(3xl);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.offerShowcaseBadgeTitle {
+  font-size: text-size(sm);
+  font-weight: 700;
+}
+
+.offerShowcaseStrips {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    flex-direction: row;
+  }
+}
+
+.offerShowcaseStripItem {
+  display: flex;
+}
+
+.offerShowcaseStrip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: space(4);
+  min-block-size: var(--touch-target);
+  padding: space(4) 0;
+  border: 0;
+  border-block-end: line(border);
+  background: none;
+  color: color(muted);
+  font: inherit;
+  cursor: pointer;
+  @include focus-ring;
+
+  @include mq(md) {
+    flex-direction: column;
+    justify-content: space-between;
+    inline-size: rem(96px);
+    padding: space(2) 0 space(1);
+    border-block-end: 0;
+    border-inline-start: line(border);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(accent);
+    }
+  }
+}
+
+.offerShowcaseStripText {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+
+  @include mq(md) {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+.offerShowcaseStripNumber {
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  @include mq(md) {
+    font-size: text-size(3xl);
+  }
+}
+
+.offerShowcaseStripTitle {
+  font-size: text-size(md);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include mq(md) {
+    font-size: text-size(lg);
+  }
+}

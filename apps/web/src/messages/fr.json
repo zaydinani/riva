@@ -82,11 +82,6 @@
       "refuse": "Refuser"
     }
   },
-  "setup": {
-    "eyebrow": "Site en construction",
-    "title": "Des logements partout au <em>Maroc</em>",
-    "body": "L’identité, les polices et les langues sont prêtes. Les pages arrivent ensuite."
-  },
   "status": {
     "available": "Disponible",
     "underOffer": "Sous offre",
@@ -125,6 +120,11 @@
     "bathrooms": "{count, plural, one {# salle de bain} other {# salles de bain}}",
     "guests": "{count, plural, one {# voyageur} other {# voyageurs}}",
     "nights": "{count, plural, one {# nuit} other {# nuits}}"
+  },
+  "listingModes": {
+    "buy": "À vendre",
+    "rent": "À louer",
+    "stay": "Court séjour"
   },
   "kit": {
     "metaTitle": "Kit de composants",
@@ -212,5 +212,246 @@
       "current": "Appartement vue mer"
     },
     "headerNote": "Aperçu seulement : la page d’accueil utilisera cette version sur sa grande photo (étape 5)."
+  },
+  "home": {
+    "hero": {
+      "label": "Introduction",
+      "title": "Des logements partout au <em>Maroc</em>",
+      "lead": "Du premier appartement à la villa en bord de mer : des biens à Tanger, Marrakech et Casablanca, présentés avec le même soin.",
+      "videoCaption": "Vidéo · Lent panoramique sur la côte, lumière du matin, boucle de 20 s",
+      "stats": {
+        "homesListed": "Biens en ligne aujourd’hui",
+        "cities": "Villes couvertes",
+        "stayConfirm": "Pour confirmer un court séjour",
+        "hours": "{count} h"
+      },
+      "featured": "À la une · {city}",
+      "seeHome": "Voir ce bien"
+    },
+    "search": {
+      "label": "Rechercher un bien",
+      "type": "Je cherche",
+      "anyType": "Tous les types",
+      "city": "Ville",
+      "allCities": "Toutes les villes",
+      "budget": "Budget",
+      "noLimit": "Sans limite",
+      "upTo": "Jusqu’à {amount}",
+      "bedrooms": "Chambres",
+      "anyBedrooms": "Peu importe",
+      "bedroomsMin": "{count} et +",
+      "submit": "Rechercher",
+      "wantTo": "Je veux",
+      "advisors": "{count} conseillers sur WhatsApp",
+      "noFees": "Visites sans frais",
+      "viewings": "Visites {count} jours sur 7"
+    },
+    "who": {
+      "eyebrow": "Qui sommes-nous",
+      "title": "Une petite agence qui connaît la <em>rue</em>",
+      "body": "Une petite agence marocaine avec une seule règle : montrer chaque bien honnêtement. De vraies photos, de vrais prix, et un conseiller qui connaît le quartier, que vous achetiez, louiez pour un an ou séjourniez une semaine.",
+      "founded": "Création",
+      "homesListed": "Biens en ligne aujourd’hui",
+      "viewingDays": "Jours de visite par semaine",
+      "languages": "Langues : arabe, français, anglais, espagnol",
+      "team": "Rencontrer l’équipe",
+      "photoLabel": "Photo : les quatre conseillers Riva devant l’agence",
+      "photoCaption": "Photo · L’équipe devant l’agence, lumière naturelle",
+      "names": "Yasmine, Omar, Salma et Karim"
+    },
+    "why": {
+      "eyebrow": "Pourquoi Riva",
+      "title": "Pourquoi on choisit <em>Riva</em>",
+      "photos": {
+        "bathroom": "Photo : salle de bain avec une fenêtre sur la baie",
+        "bathroomCaption": "Photo · Salle de bain, lumière de la mer",
+        "terrace": "Photo : table dressée pour le dîner sur la terrasse",
+        "terraceCaption": "Photo · Terrasse",
+        "living": "Photo : séjour au sol carrelé",
+        "livingCaption": "Photo · Séjour"
+      },
+      "cardLine1": "Visité par nous.",
+      "cardLine2": "Prix écrit noir sur blanc.",
+      "cardText": "Aucune annonce ne passe en ligne avant qu’un conseiller soit entré dans chaque pièce.",
+      "reasons": {
+        "visited": {
+          "title": "Chaque bien visité",
+          "text": "Nous mesurons, photographions et vérifions les papiers avant de publier une annonce."
+        },
+        "prices": {
+          "title": "Des prix écrits",
+          "text": "Prix, honoraires, notaire et taxes indiqués avant que vous fassiez une offre."
+        },
+        "advisor": {
+          "title": "Un seul conseiller, du début à la fin",
+          "text": "La personne qui vous fait visiter répond à vos WhatsApp et vient à la signature."
+        },
+        "languages": {
+          "title": "Quatre langues",
+          "text": "Arabe, français, anglais et espagnol, pour les acheteurs d’ici et d’ailleurs."
+        }
+      }
+    },
+    "offers": {
+      "eyebrow": "Ce que nous proposons",
+      "title": "Trois façons de trouver un <em>logement</em>",
+      "intro": "Acheter, louer pour un an ou séjourner quelques nuits. Les mêmes conseillers, le même soin, et toujours le prix écrit à côté des photos.",
+      "buy": {
+        "title": "Biens à vendre",
+        "count": "{count, plural, one {# bien à vendre} other {# biens à vendre}}",
+        "text": "Appartements, villas, penthouses et riads, de 550 000 à 9 000 000 MAD. Chacun visité et mesuré par nous avant sa mise en ligne.",
+        "link": "Voir les biens à vendre",
+        "photoLabel": "Photo : entrée d’une villa blanche dans la lumière du matin",
+        "photoCaption": "Photo · Entrée de villa, murs blancs, matin"
+      },
+      "rent": {
+        "title": "Locations longue durée",
+        "count": "{count, plural, one {# bien à louer} other {# biens à louer}}",
+        "text": "Meublé ou vide, baux à partir d’un an. Caution, charges et préavis écrits dans chaque annonce.",
+        "link": "Voir les biens à louer",
+        "photoLabel": "Photo : séjour lumineux au sol carrelé",
+        "photoCaption": "Photo · Séjour lumineux, sol carrelé"
+      },
+      "stay": {
+        "title": "Courts séjours",
+        "count": "{count, plural, one {# séjour} other {# séjours}}",
+        "text": "Appartements et villas meublés à la nuit. Prix par nuit et frais de ménage affichés d’emblée ; confirmation sur WhatsApp dans l’heure.",
+        "link": "Voir tous les séjours",
+        "photoLabel": "Photo : terrasse face à la mer avec deux chaises",
+        "photoCaption": "Photo · Terrasse face à la mer, deux chaises"
+      }
+    },
+    "chosen": {
+      "eyebrow": "À la une",
+      "title": "Choisis <em>ce mois-ci</em>",
+      "intro": "Trois biens que nos conseillers ont visités, mesurés et dessinés eux-mêmes. Choisissez-en un pour voir ses pièces.",
+      "rowsLabel": "Biens à la une",
+      "all": "Tous les biens à vendre",
+      "where": "{city} · {mode}",
+      "surface": "Surface",
+      "bedroomsLabel": "Chambres",
+      "bathroomsLabel": "Salles de bain",
+      "outside": "Extérieur",
+      "furnished": "Meublé",
+      "yes": "Oui",
+      "no": "Non",
+      "price": "Prix",
+      "bookViewing": "Demander une visite",
+      "seeHome": "Voir le bien",
+      "plan": "Plan : {name}"
+    },
+    "justListed": {
+      "eyebrow": "Nouveau chez Riva",
+      "title": "Tout juste <em>en ligne</em>",
+      "newest": "Les plus récents",
+      "tag": "Nouveauté",
+      "bookViewing": "Demander une visite"
+    },
+    "stays": {
+      "eyebrow": "Courts séjours",
+      "title": "Séjourner dans trois <em>villes</em>",
+      "all": "Tous les courts séjours"
+    },
+    "testimonials": {
+      "eyebrow": "Témoignages",
+      "title": "Avec leurs <em>mots</em>",
+      "intro": "Acheteurs, locataires et voyageurs, avec leurs propres mots. Chaque avis vient d’une vente signée, d’un bail ou d’un séjour terminé.",
+      "rating": "Noté {rating} sur 5",
+      "portrait": "Portrait de {name}",
+      "items": {
+        "nadia": {
+          "quote": "Six appartements visités en deux jours, chacun exactement comme sur les photos. Yasmine nous a dit quel immeuble donnait sur une rue bruyante avant qu’on le demande.",
+          "name": "Nadia Bennani",
+          "context": "Achat à Tanger, 2025"
+        },
+        "mehdi": {
+          "quote": "Le bail était en français et en arabe, chaque charge indiquée. Aucune surprise en deux ans.",
+          "name": "Mehdi Alaoui",
+          "context": "Locataire à Casablanca depuis 2024"
+        },
+        "khadija": {
+          "quote": "Nous avons réservé le riad à Marrakech pour une semaine. Salma a confirmé sur WhatsApp en vingt minutes.",
+          "name": "Khadija Tazi",
+          "context": "Court séjour, Marrakech"
+        },
+        "youssef": {
+          "quote": "J’habite à Bruxelles. Omar a fait les visites en vidéo et m’a envoyé les plans le soir même.",
+          "name": "Youssef El Idrissi",
+          "context": "Achat à Tanger depuis l’étranger"
+        },
+        "imane": {
+          "quote": "Ils nous ont dit que notre prix était trop élevé, trois ventes à l’appui. Vendu en sept semaines.",
+          "name": "Imane Chraibi",
+          "context": "Vente d’une villa, Marrakech"
+        },
+        "hamza": {
+          "quote": "Clairs sur les frais de notaire dès le premier rendez-vous. Nous connaissions le montant final avant de signer.",
+          "name": "Hamza Berrada",
+          "context": "Premier appartement, Casablanca"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions <em>fréquentes</em>",
+      "intro": "Vous ne trouvez pas la vôtre ? Écrivez à un conseiller sur WhatsApp.",
+      "all": "Toutes les questions",
+      "items": {
+        "fees": {
+          "question": "Quels frais paie-t-on à l’achat ?",
+          "answer": "Nos honoraires sont de [FEE] % du prix de vente, payés à la signature. Les frais de notaire et droits d’enregistrement sont à part ; nous écrivons chaque montant avant que vous fassiez une offre."
+        },
+        "foreigners": {
+          "question": "Un acheteur étranger peut-il acheter au Maroc ?",
+          "answer": "Oui. Nous expliquons les étapes avec le notaire et les documents nécessaires."
+        },
+        "lease": {
+          "question": "Combien de temps dure un bail longue durée ?",
+          "answer": "En général un an, renouvelable. La caution et le préavis sont écrits dans l’annonce."
+        },
+        "stay": {
+          "question": "Que comprend un court séjour ?",
+          "answer": "Draps, serviettes, Wi-Fi et un ménage avant votre arrivée. Les frais de ménage sont affichés à côté du prix par nuit."
+        },
+        "owners": {
+          "question": "Gérez-vous des biens pour les propriétaires ?",
+          "answer": "Oui, pour la location longue durée et les courts séjours : photos, voyageurs ou locataires, arrivées et un relevé chaque mois."
+        }
+      }
+    },
+    "doors": {
+      "label": "Trouver un logement ou confier le vôtre",
+      "find": {
+        "eyebrow": "Vous cherchez",
+        "title": "Pas encore trouvé ? <em>Nous cherchons</em> pour vous.",
+        "text": "Donnez-nous votre budget, vos quartiers et vos dates. Nous vous envoyons les biens qui correspondent, y compris ceux qui ne sont pas encore en ligne.",
+        "cta": "Trouvez-moi un logement"
+      },
+      "owners": {
+        "eyebrow": "Propriétaires",
+        "title": "Vous vendez ou louez <em>votre bien ?</em>",
+        "text": "Envoyez-nous les détails. Un conseiller vous rappelle pour le visiter, l’estimer et le présenter comme il faut.",
+        "cta": "Confier votre bien"
+      }
+    },
+    "newsletter": {
+      "eyebrow": "Les nouveautés par e-mail",
+      "title": "Trouvez votre <em>logement</em> au Maroc",
+      "text": "Un e-mail par semaine avec les biens publiés ces sept derniers jours : photos, prix, quartier. Rien d’autre.",
+      "emailLabel": "Adresse e-mail",
+      "emailPlaceholder": "Votre adresse e-mail",
+      "submit": "Recevoir les nouveautés",
+      "consent": "J’accepte de recevoir par e-mail les nouvelles annonces de Riva. Désinscription en un clic.",
+      "success": "Merci. Le prochain e-mail de nouveautés vous arrivera dans la semaine.",
+      "errors": {
+        "email": "Saisissez une adresse e-mail comme nom@exemple.com.",
+        "consent": "Cochez la case pour accepter de recevoir les e-mails.",
+        "failed": "Un problème est survenu. Réessayez, ou écrivez-nous sur WhatsApp."
+      },
+      "photoLabel": "Photo : maison blanche sur la colline au-dessus de la baie, en plein jour",
+      "photoCaption": "Photo · Maison blanche au-dessus de la baie, en plein jour",
+      "privacy": "Politique de confidentialité",
+      "trap": "Laissez ce champ vide"
+    }
   }
 }

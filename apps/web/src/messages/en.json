@@ -82,11 +82,6 @@
       "refuse": "Refuse"
     }
   },
-  "setup": {
-    "eyebrow": "Work in progress",
-    "title": "Homes across <em>Morocco</em>",
-    "body": "Brand, fonts and languages are in place. The pages come next."
-  },
   "status": {
     "available": "Available",
     "underOffer": "Under offer",
@@ -125,6 +120,11 @@
     "bathrooms": "{count, plural, one {# bathroom} other {# bathrooms}}",
     "guests": "{count, plural, one {# guest} other {# guests}}",
     "nights": "{count, plural, one {# night} other {# nights}}"
+  },
+  "listingModes": {
+    "buy": "For sale",
+    "rent": "For rent",
+    "stay": "Short stay"
   },
   "kit": {
     "metaTitle": "Component kit",
@@ -212,5 +212,246 @@
       "current": "Sea-view apartment"
     },
     "headerNote": "Preview only: the home page uses this version over its hero (step 5)."
+  },
+  "home": {
+    "hero": {
+      "label": "Introduction",
+      "title": "Homes across <em>Morocco</em>",
+      "lead": "From a first apartment to a villa by the sea — homes in Tangier, Marrakech and Casablanca, presented with the same care.",
+      "videoCaption": "Video · Slow pan over the coast, morning light, 20 s loop",
+      "stats": {
+        "homesListed": "Homes listed today",
+        "cities": "Cities we cover",
+        "stayConfirm": "To confirm a short stay",
+        "hours": "{count} h"
+      },
+      "featured": "Featured · {city}",
+      "seeHome": "See this home"
+    },
+    "search": {
+      "label": "Search homes",
+      "type": "Looking for",
+      "anyType": "Any type",
+      "city": "City",
+      "allCities": "All cities",
+      "budget": "Budget",
+      "noLimit": "No limit",
+      "upTo": "Up to {amount}",
+      "bedrooms": "Bedrooms",
+      "anyBedrooms": "Any",
+      "bedroomsMin": "{count}+",
+      "submit": "Search homes",
+      "wantTo": "I want to",
+      "advisors": "{count} advisors on WhatsApp",
+      "noFees": "No fees to visit",
+      "viewings": "Viewings {count} days a week"
+    },
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "A small agency that knows the <em>street</em>",
+      "body": "A small Moroccan agency with one rule: show every home honestly. Real photos, real prices, and an advisor who knows the street — whether you are buying, renting for a year, or staying for a week.",
+      "founded": "Founded",
+      "homesListed": "Homes listed today",
+      "viewingDays": "Viewing days a week",
+      "languages": "Languages: Arabic, French, English, Spanish",
+      "team": "Meet the team",
+      "photoLabel": "Photo: the four Riva advisors outside the office",
+      "photoCaption": "Photo · The team outside the office, natural light",
+      "names": "Yasmine, Omar, Salma and Karim"
+    },
+    "why": {
+      "eyebrow": "Why Riva",
+      "title": "Why people choose <em>Riva</em>",
+      "photos": {
+        "bathroom": "Photo: bathroom with a window over the bay",
+        "bathroomCaption": "Photo · Bathroom, sea light",
+        "terrace": "Photo: terrace table set for dinner",
+        "terraceCaption": "Photo · Terrace",
+        "living": "Photo: living room with a tiled floor",
+        "livingCaption": "Photo · Living room"
+      },
+      "cardLine1": "Visited by us.",
+      "cardLine2": "Priced in writing.",
+      "cardText": "No listing goes online until an advisor has stood in every room.",
+      "reasons": {
+        "visited": {
+          "title": "Every home visited",
+          "text": "We measure, photograph and check the papers before a listing goes online."
+        },
+        "prices": {
+          "title": "Prices in writing",
+          "text": "Price, agency fee, notary and taxes listed before you make an offer."
+        },
+        "advisor": {
+          "title": "One advisor, start to finish",
+          "text": "The person who shows you the home answers your WhatsApp and comes to the signing."
+        },
+        "languages": {
+          "title": "Four languages",
+          "text": "Arabic, French, English and Spanish, for buyers here and abroad."
+        }
+      }
+    },
+    "offers": {
+      "eyebrow": "What we offer",
+      "title": "Three ways to find a <em>home</em>",
+      "intro": "Buy a home, rent one for a year, or stay for a few nights. The same advisors, the same care, the prices always written next to the photos.",
+      "buy": {
+        "title": "Homes for sale",
+        "count": "{count, plural, one {# home for sale} other {# homes for sale}}",
+        "text": "Apartments, villas, penthouses and riads, from 550,000 to 9,000,000 MAD. Every one visited and measured by us before it goes online.",
+        "link": "See homes for sale",
+        "photoLabel": "Photo: entrance of a white villa in morning light",
+        "photoCaption": "Photo · Villa entrance, white walls, morning"
+      },
+      "rent": {
+        "title": "Long-term rentals",
+        "count": "{count, plural, one {# home to rent} other {# homes to rent}}",
+        "text": "Furnished or unfurnished, leases from one year. Deposit, charges and notice period written in every listing.",
+        "link": "See homes to rent",
+        "photoLabel": "Photo: bright living room with a tiled floor",
+        "photoCaption": "Photo · Bright living room, tiled floor"
+      },
+      "stay": {
+        "title": "Short stays",
+        "count": "{count, plural, one {# stay} other {# stays}}",
+        "text": "Furnished apartments and villas by the night. Nightly price and cleaning fee shown upfront; we confirm on WhatsApp within the hour.",
+        "link": "See all stays",
+        "photoLabel": "Photo: terrace over the sea with two chairs",
+        "photoCaption": "Photo · Terrace over the sea, two chairs"
+      }
+    },
+    "chosen": {
+      "eyebrow": "Featured",
+      "title": "Chosen <em>this month</em>",
+      "intro": "Three homes our advisors have visited, measured and drawn themselves. Pick one to see its rooms.",
+      "rowsLabel": "Featured homes",
+      "all": "All homes for sale",
+      "where": "{city} · {mode}",
+      "surface": "Surface",
+      "bedroomsLabel": "Bedrooms",
+      "bathroomsLabel": "Bathrooms",
+      "outside": "Outside",
+      "furnished": "Furnished",
+      "yes": "Yes",
+      "no": "No",
+      "price": "Price",
+      "bookViewing": "Book a viewing",
+      "seeHome": "See the home",
+      "plan": "Floor plan: {name}"
+    },
+    "justListed": {
+      "eyebrow": "New on Riva",
+      "title": "Just <em>listed</em>",
+      "newest": "Newest first",
+      "tag": "New listing",
+      "bookViewing": "Book a viewing"
+    },
+    "stays": {
+      "eyebrow": "Short stays",
+      "title": "Stay in three <em>cities</em>",
+      "all": "All short stays"
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "In their <em>words</em>",
+      "intro": "Buyers, tenants and guests, in their own words. Every review comes from a signed sale, a lease or a completed stay.",
+      "rating": "Rated {rating} out of 5",
+      "portrait": "Portrait of {name}",
+      "items": {
+        "nadia": {
+          "quote": "We saw six apartments in two days, each one exactly as photographed. Yasmine told us which building had a noisy road before we asked.",
+          "name": "Nadia Bennani",
+          "context": "Bought in Tangier, 2025"
+        },
+        "mehdi": {
+          "quote": "The lease was in French and Arabic, every charge listed. No surprises in two years.",
+          "name": "Mehdi Alaoui",
+          "context": "Renting in Casablanca since 2024"
+        },
+        "khadija": {
+          "quote": "We booked the riad in Marrakech for a week. Salma confirmed on WhatsApp in twenty minutes.",
+          "name": "Khadija Tazi",
+          "context": "Short stay, Marrakech"
+        },
+        "youssef": {
+          "quote": "I live in Brussels. Omar did the viewings on video and sent the floor plans the same evening.",
+          "name": "Youssef El Idrissi",
+          "context": "Bought in Tangier from abroad"
+        },
+        "imane": {
+          "quote": "They told us our asking price was too high, with three sales to prove it. We sold in seven weeks.",
+          "name": "Imane Chraibi",
+          "context": "Sold a villa, Marrakech"
+        },
+        "hamza": {
+          "quote": "Clear about the notary fees from the first meeting. We knew the final number before we signed.",
+          "name": "Hamza Berrada",
+          "context": "First apartment, Casablanca"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Asked <em>often</em>",
+      "intro": "Can't find yours? Message an advisor on WhatsApp.",
+      "all": "All questions",
+      "items": {
+        "fees": {
+          "question": "What fees do I pay when buying?",
+          "answer": "Our fee is [FEE] % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
+        },
+        "foreigners": {
+          "question": "Can foreign buyers purchase a home in Morocco?",
+          "answer": "Yes. We explain the steps with the notary and the documents you need."
+        },
+        "lease": {
+          "question": "How long is a long-term lease?",
+          "answer": "Usually one year, renewable. The deposit and notice period are written in the listing."
+        },
+        "stay": {
+          "question": "What does a short stay include?",
+          "answer": "Linen, towels, Wi-Fi and a cleaning before you arrive. The cleaning fee is shown next to the nightly price."
+        },
+        "owners": {
+          "question": "Do you manage homes for owners?",
+          "answer": "Yes, for long-term rentals and short stays: photos, guests or tenants, check-ins and a monthly statement."
+        }
+      }
+    },
+    "doors": {
+      "label": "Find a home or list yours",
+      "find": {
+        "eyebrow": "Looking",
+        "title": "Not found it yet? <em>We'll search</em> for you.",
+        "text": "Tell us your budget, areas and dates. We'll send you homes that match — including ones not online yet.",
+        "cta": "Find me a home"
+      },
+      "owners": {
+        "eyebrow": "Owners",
+        "title": "Selling or renting <em>your home?</em>",
+        "text": "Send us the details. An advisor calls you back to visit, value it and present it properly.",
+        "cta": "List your property"
+      }
+    },
+    "newsletter": {
+      "eyebrow": "New homes by email",
+      "title": "Find your <em>home</em> in Morocco",
+      "text": "One email a week with the homes listed in the last seven days: photos, price, area. Nothing else.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "Your email address",
+      "submit": "Get new homes",
+      "consent": "I agree to receive new listings from Riva by email. Unsubscribe in one click.",
+      "success": "Thank you. The next email with new homes will reach you within a week.",
+      "errors": {
+        "email": "Enter an email address like name@example.com.",
+        "consent": "Tick the box to agree to receive the emails.",
+        "failed": "Something went wrong. Please try again, or message us on WhatsApp."
+      },
+      "photoLabel": "Photo: white house on the hill above the bay, daylight",
+      "photoCaption": "Photo · White house above the bay, daylight",
+      "privacy": "Privacy policy",
+      "trap": "Leave this field empty"
+    }
   }
 }

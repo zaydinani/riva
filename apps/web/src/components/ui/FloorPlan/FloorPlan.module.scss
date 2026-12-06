@@ -1,0 +1,14 @@
+@use 'abstracts' as *;
+
+.floorPlan {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  fill: none;
+  stroke: color(accent);
+  stroke-width: 1.5;
+}
+
+.floorPlanDetail {
+  stroke-width: 1;
+}
