@@ -1,0 +1,47 @@
+// Breakpoints (mobile first): styles apply from this width up.
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+// Colour names generated from brand.config.ts (`--color-<name>`). Kept in step with the brand
+// file by a unit test (tests/unit/brand.test.ts).
+$colors: (
+  page,
+  surface,
+  text,
+  muted,
+  border,
+  accent,
+  accent-hover,
+  on-accent,
+  status-available,
+  status-offer,
+  status-closed,
+  placeholder,
+  placeholder-text,
+  overlay,
+  danger,
+  success
+);
+
+// Steps of the spacing scale in tokens.scss (`--space-<step>`).
+$space-steps: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 34);
+
+// Type sizes in tokens.scss (`--text-<size>`).
+$text-sizes: (2xs, xs, sm, base, md, lg, xl, 2xl, 3xl, 4xl, 5xl);
+
+// Stacking order, lowest first (`z(header)`).
+$z-layers: (
+  base: 0,
+  raised: 10,
+  sticky: 100,
+  header: 200,
+  overlay: 300,
+  drawer: 400,
+  modal: 500,
+  toast: 600,
+  skip-link: 700,
+);

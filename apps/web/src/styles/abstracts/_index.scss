@@ -1,0 +1,5 @@
+// Import in every module with `@use 'abstracts' as *;` (load path set in next.config.ts).
+// Files inside abstracts use relative paths so they resolve the same everywhere.
+@forward './variables';
+@forward './functions';
+@forward './mixins';

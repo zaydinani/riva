@@ -1,0 +1,66 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use './variables' as *;
+
+// Brand colour from brand.config.ts: color(accent). With $alpha: color(overlay, 0.4).
+@function color($name, $alpha: null) {
+  @if not list.index($colors, $name) {
+    @error 'Unknown colour: #{$name}. Add it to brand.config.ts and $colors.';
+  }
+  @if $alpha {
+    @return rgb(var(--color-#{$name}-rgb) / $alpha);
+  }
+  @return var(--color-#{$name});
+}
+
+// Spacing scale step (1 step = 4px): space(4) = 16px.
+@function space($step) {
+  @if not list.index($space-steps, $step) {
+    @error 'Unknown space step: #{$step}. Steps: #{$space-steps}.';
+  }
+  @return var(--space-#{$step});
+}
+
+// Type size: text-size(lg).
+@function text-size($size) {
+  @if not list.index($text-sizes, $size) {
+    @error 'Unknown text size: #{$size}. Sizes: #{$text-sizes}.';
+  }
+  @return var(--text-#{$size});
+}
+
+// Font family: font(display) or font(text).
+@function font($role) {
+  @if $role != display and $role != text {
+    @error 'Unknown font role: #{$role}. Use display or text.';
+  }
+  @return var(--font-#{$role});
+}
+
+// The brand radius (0 for Riva). Never write a radius by hand.
+@function radius() {
+  @return var(--radius);
+}
+
+// A 1px line in a brand colour: border-block-end: line();
+@function line($color: border) {
+  @return var(--border-width) solid color($color);
+}
+
+// The one soft shadow (hover and raised states only).
+@function shadow() {
+  @return var(--shadow-raised);
+}
+
+@function z($layer) {
+  @if not map.has-key($z-layers, $layer) {
+    @error 'Unknown z layer: #{$layer}.';
+  }
+  @return map.get($z-layers, $layer);
+}
+
+// px → rem (16px base), for sizes that should follow the visitor's font size.
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
