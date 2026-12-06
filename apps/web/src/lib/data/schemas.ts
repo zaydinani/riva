@@ -1,5 +1,14 @@
 import { z } from 'zod';
 import { routing, type Locale } from '@/i18n/routing';
+import {
+  cityValues,
+  featureValues,
+  listingStatusValues,
+  modeValues,
+  propertyTypeValues,
+} from './vocabulary';
+
+export type { City, Feature, ListingStatus, Mode, PropertyType } from './vocabulary';
 
 /** One text in every language of the site. */
 export const localizedSchema = z.object(
@@ -10,14 +19,13 @@ export const localizedSchema = z.object(
 );
 export type Localized = z.infer<typeof localizedSchema>;
 
-export const citySchema = z.enum(['tangier', 'marrakech', 'casablanca']);
-export const modeSchema = z.enum(['buy', 'rent', 'stay']);
-export const propertyTypeSchema = z.enum(['apartment', 'villa', 'riad', 'penthouse', 'townhouse']);
-export const listingStatusSchema = z.enum(['available', 'under-offer', 'sold', 'rented', 'booked']);
+export const citySchema = z.enum(cityValues);
+export const modeSchema = z.enum(modeValues);
+export const propertyTypeSchema = z.enum(propertyTypeValues);
+/** Features shown on cards and used by the filters (icons and labels in `features.*`). */
+export const featureSchema = z.enum(featureValues);
 
-export type City = z.infer<typeof citySchema>;
-export type Mode = z.infer<typeof modeSchema>;
-export type PropertyType = z.infer<typeof propertyTypeSchema>;
+export const listingStatusSchema = z.enum(listingStatusValues);
 
 /**
  * A home on the site. Prices are whole dirhams: the sale price, the rent per month or the
@@ -43,7 +51,18 @@ export const listingSchema = z
     photo: z.object({ alt: localizedSchema, caption: localizedSchema }),
     /** Outside space ("Pool, 900 m² garden"), shown in the facts. */
     outside: localizedSchema.optional(),
-    furnished: z.boolean().optional(),
+    /** Plot size in m² (houses with land around them). */
+    plot: z.number().int().positive().optional(),
+    features: z.array(featureSchema).default([]),
+    photoCount: z.number().int().positive(),
+    hasVideo: z.boolean().default(false),
+    /** Who from the agency visited and measured the home, and when. */
+    visit: z.object({ advisor: z.string().min(1), date: z.iso.date() }),
+    /** Approximate position (never the exact address), for the map. Inside Morocco's north. */
+    location: z.object({
+      lat: z.number().min(27).max(36),
+      lng: z.number().min(-14).max(-1),
+    }),
     /** One short highlight for cards ("Wi-Fi", "Pool"). */
     highlight: localizedSchema.optional(),
     /** Names of the floor plans drawn by the agency, in order. */

@@ -5,6 +5,9 @@ export const routing = defineRouting({
   locales: ['en', 'fr', 'ar'],
   defaultLocale: 'en',
   localePrefix: 'always',
+  // Pages write canonical + hreflang themselves from NEXT_PUBLIC_SITE_URL; the proxy's own
+  // `Link` headers would use the request host and contradict them.
+  alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

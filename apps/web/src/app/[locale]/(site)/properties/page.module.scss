@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+.propertiesBody {
+  padding-block: space(8) space(20);
+}
+
+// Filters beside the results from 1024px; above them (behind a "Filters" button) before.
+.propertiesLayout {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: rem(300px) minmax(0, 1fr);
+    align-items: start;
+    gap: space(12);
+  }
+}
+
+.propertiesResults {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  min-inline-size: 0;
+}

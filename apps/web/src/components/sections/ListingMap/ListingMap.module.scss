@@ -1,0 +1,269 @@
+@use 'abstracts' as *;
+
+.listingMap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: line(text);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(300px);
+    block-size: rem(760px);
+  }
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(340px);
+  }
+}
+
+.listingMapStage {
+  position: relative;
+  block-size: rem(460px);
+  overflow: hidden;
+  background: color(surface);
+
+  @include mq(lg) {
+    block-size: auto;
+  }
+}
+
+.listingMapLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.listingMapCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: z(base);
+  font-family: font(text);
+}
+
+// Leaflet adds this class to each pin's element (global: Leaflet builds the markup).
+:global(.leaflet-marker-icon).listingMapPin {
+  display: inline-flex;
+  inline-size: auto;
+  block-size: auto;
+  translate: -50% -100%;
+
+  span {
+    @include numbers;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    block-size: rem(32px);
+    padding-inline: space(2);
+    border: line(text);
+    background: color(page);
+    color: color(text);
+    font-size: text-size(xs);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-end: rem(-7px);
+      inline-size: var(--border-width);
+      block-size: rem(6px);
+      background: color(text);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    span {
+      outline: var(--focus-ring-width) solid color(accent);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+}
+
+.listingMapPinOffer span {
+  color: color(status-offer);
+}
+
+.listingMapPinIsOn span {
+  border-color: color(accent);
+  background: color(accent);
+  color: color(on-accent);
+}
+
+.listingMapCard {
+  position: absolute;
+  inset-inline: space(4);
+  inset-block-end: space(4);
+  z-index: z(overlay);
+  display: grid;
+  grid-template-columns: rem(110px) minmax(0, 1fr);
+  border: line(text);
+  background: color(page);
+
+  @include mq(sm) {
+    grid-template-columns: rem(150px) minmax(0, 1fr);
+  }
+}
+
+.listingMapCardMedia {
+  min-block-size: rem(120px);
+}
+
+.listingMapCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-inline-size: 0;
+  padding: space(3) space(4);
+}
+
+.listingMapCardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: space(3);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color(muted);
+}
+
+.listingMapCardTitle {
+  font-family: font(display);
+  font-size: text-size(lg);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.listingMapCardPrice {
+  font-size: text-size(md);
+  font-weight: 700;
+}
+
+.listingMapCardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(2);
+  margin-block-start: auto;
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.listingMapCardLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: color(accent);
+  font-weight: 600;
+  @include focus-ring;
+}
+
+.listingMapNumbers {
+  @include numbers;
+}
+
+.listingMapList {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  border-block-start: line(text);
+  background: color(page);
+
+  @include mq(lg) {
+    border-block-start: 0;
+    border-inline-start: line(text);
+  }
+}
+
+.listingMapListHead {
+  padding: space(4);
+  border-block-end: line(border);
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.listingMapRows {
+  max-block-size: rem(480px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+
+  @include mq(lg) {
+    flex: 1;
+    max-block-size: none;
+  }
+}
+
+.listingMapRow {
+  display: grid;
+  grid-template-columns: rem(84px) minmax(0, 1fr);
+  align-items: center;
+  gap: space(3);
+  inline-size: 100%;
+  padding: space(3) space(4) space(3) space(3);
+  border: 0;
+  border-block-end: line(border);
+  border-inline-start: rem(3px) solid transparent;
+  background: color(page);
+  color: color(text);
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid color(accent);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  @include on-hover {
+    &:hover {
+      background: color(surface);
+    }
+  }
+}
+
+.listingMapRowIsOn {
+  border-inline-start-color: color(accent);
+  background: color(surface);
+}
+
+.listingMapThumb {
+  display: block;
+  block-size: rem(64px);
+  background: color(placeholder);
+}
+
+.listingMapRowText {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-inline-size: 0;
+
+  small {
+    font-size: text-size(2xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color(muted);
+  }
+
+  b {
+    font-family: font(display);
+    font-size: text-size(md);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  span {
+    @include numbers;
+    font-size: text-size(sm);
+    font-weight: 700;
+  }
+}

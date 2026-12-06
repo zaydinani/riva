@@ -34,3 +34,16 @@ export function formatTime(date: Date | string, locale: Locale): string {
     timeZone: brand.timeZone,
   }).format(value);
 }
+
+/** Today's date in the agency's time zone, as `YYYY-MM-DD`. */
+export function todayInShop(now: Date = new Date()): string {
+  // en-CA writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: brand.timeZone,
+  }).format(now);
+}
+
+export { daysBetween } from './days';

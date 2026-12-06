@@ -1,0 +1,84 @@
+@use 'abstracts' as *;
+
+.listingFiltersClear {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: color(accent);
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  @include focus-ring;
+}
+
+.listingFiltersGroup {
+  min-inline-size: 0;
+  margin: 0;
+  padding: space(6);
+  border: 0;
+
+  & + & {
+    border-block-start: line(border);
+  }
+}
+
+// `float` makes the legend lay out like a normal block inside the fieldset's padding.
+.listingFiltersLegend {
+  float: inline-start;
+  inline-size: 100%;
+  margin-block-end: space(4);
+  padding: 0;
+  font-size: text-size(xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color(text);
+
+  + * {
+    clear: both;
+  }
+
+  :lang(ar) & {
+    font-size: text-size(sm);
+    letter-spacing: 0;
+  }
+}
+
+.listingFiltersSteps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: space(1);
+}
+
+.listingFiltersRange {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: space(2);
+}
+
+.listingFiltersDash {
+  padding-block-end: space(3);
+  color: color(muted);
+}
+
+.listingFiltersFeatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(1);
+}
+
+.listingFiltersFooter {
+  padding: 0 space(6) space(6);
+
+  // In the phone sheet the button stays in reach at the bottom.
+  @include mq-down(lg) {
+    position: sticky;
+    inset-block-end: 0;
+    padding-block-start: space(4);
+    background: color(page);
+    border-block-start: line(border);
+  }
+}

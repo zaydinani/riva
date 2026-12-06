@@ -453,5 +453,148 @@
       "privacy": "Privacy policy",
       "trap": "Leave this field empty"
     }
+  },
+  "features": {
+    "sea-view": "Sea view",
+    "pool": "Pool",
+    "garden": "Garden",
+    "terrace": "Terrace",
+    "parking": "Parking",
+    "lift": "Lift",
+    "air-con": "Air con",
+    "furnished": "Furnished"
+  },
+  "properties": {
+    "metaTitle": {
+      "all": "Homes in {place}",
+      "buy": "Homes for sale in {place}",
+      "rent": "Homes to rent in {place}",
+      "stay": "Short stays in {place}"
+    },
+    "metaDescription": "Homes for sale, to rent and for short stays in Tangier, Marrakech and Casablanca. Every one visited, measured and photographed by Riva. Filter by price, bedrooms, features and more.",
+    "breadcrumbHome": "Home",
+    "breadcrumb": "Properties",
+    "eyebrow": "Every home visited by us",
+    "title": {
+      "all": "Homes in <em>{place}</em>",
+      "buy": "Homes for sale in <em>{place}</em>",
+      "rent": "Homes to rent in <em>{place}</em>",
+      "stay": "Short stays in <em>{place}</em>"
+    },
+    "morocco": "Morocco",
+    "cityLabel": "City",
+    "allCities": "All cities",
+    "typeLabel": "Property type",
+    "filters": {
+      "title": "Filters",
+      "open": "Filters",
+      "close": "Close filters",
+      "show": "{count, plural, =0 {No homes to show} one {Show # home} other {Show # homes}}",
+      "price": {
+        "all": "Price (MAD)",
+        "buy": "Price (MAD)",
+        "rent": "Rent per month (MAD)",
+        "stay": "Price per night (MAD)"
+      },
+      "min": "Min",
+      "max": "Max",
+      "any": "Any",
+      "minPrice": "Lowest price",
+      "maxPrice": "Highest price",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "anyBedrooms": "Any number of bedrooms",
+      "anyBathrooms": "Any number of bathrooms",
+      "atLeastBedrooms": "{count, plural, one {At least # bedroom} other {At least # bedrooms}}",
+      "atLeastBathrooms": "{count, plural, one {At least # bathroom} other {At least # bathrooms}}",
+      "area": "Living area (m²)",
+      "minArea": "Smallest living area",
+      "maxArea": "Largest living area",
+      "features": "Features",
+      "listed": "Listed",
+      "listedAny": "Any time",
+      "listedDays": "Last {days} days",
+      "status": "Status",
+      "hideUnderOffer": "Hide homes under offer"
+    },
+    "chips": {
+      "label": "Active filters",
+      "beds": "{count}+ bed",
+      "baths": "{count}+ bath",
+      "between": "{min} – {max}",
+      "from": "From {min}",
+      "upTo": "Up to {max}",
+      "listed": "Last {days} days",
+      "hideOffer": "Hiding under offer"
+    },
+    "results": {
+      "matches": "{count, plural, =0 {No homes match} one {# home matches} other {# homes match}}",
+      "total": {
+        "all": "{count, plural, one {# home} other {# homes}}",
+        "buy": "{count, plural, one {# home for sale} other {# homes for sale}}",
+        "rent": "{count, plural, one {# home to rent} other {# homes to rent}}",
+        "stay": "{count, plural, one {# short stay} other {# short stays}}"
+      },
+      "subFiltered": "Showing every match, {sort}",
+      "subAll": "In Tangier, Marrakech and Casablanca. Every one visited, measured and photographed by us",
+      "sortLabel": "Sort by",
+      "sort": {
+        "newest": "Newest first",
+        "price-asc": "Price: low to high",
+        "price-desc": "Price: high to low",
+        "largest": "Largest first"
+      },
+      "sortInline": {
+        "newest": "newest first",
+        "price-asc": "lowest price first",
+        "price-desc": "highest price first",
+        "largest": "largest first"
+      },
+      "view": "View",
+      "grid": "Grid view",
+      "map": "Map view",
+      "showing": "Showing {shown} of {total}",
+      "showMore": "Show more homes"
+    },
+    "empty": {
+      "title": "No homes match <em>these filters</em>",
+      "text": "Try fewer features or another city, or tell us what you need and we’ll look for you, including homes not online yet.",
+      "clear": "Clear all filters",
+      "find": "Find me a home"
+    },
+    "card": {
+      "tag": {
+        "available": "Available",
+        "under-offer": "Under offer",
+        "new": "New listing"
+      },
+      "photos": "{count, plural, one {# photo} other {# photos}}",
+      "video": "Video",
+      "perM2": "{price} / m²",
+      "rentNote": "Long-term lease · charges listed",
+      "stayNote": "Minimum 2 nights · cleaning included",
+      "units": {
+        "guests": "{count, plural, one {guest} other {guests}}",
+        "beds": "{count, plural, one {bed} other {beds}}",
+        "baths": "{count, plural, one {bath} other {baths}}",
+        "area": "m²",
+        "plot": "m² plot"
+      },
+      "features": "Features",
+      "visited": "Visited by {advisor}, {date}"
+    },
+    "map": {
+      "label": "Map of the homes that match",
+      "list": "{count, plural, =0 {No homes on the map} one {# home on the map · pick it to see it} other {# homes on the map · pick one to see it}}",
+      "see": "See this home",
+      "pin": "{title}, {city}, {price}",
+      "loading": "Loading the map…"
+    },
+    "loading": "Loading homes…",
+    "error": {
+      "title": "The homes could not be <em>loaded</em>",
+      "text": "Something went wrong on our side. Try again, or message an advisor on WhatsApp.",
+      "retry": "Try again"
+    }
   }
 }

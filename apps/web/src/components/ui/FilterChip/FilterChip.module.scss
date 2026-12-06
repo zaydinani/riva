@@ -36,6 +36,8 @@
 
 .removableChip {
   @include touch-target;
+  @include focus-ring;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: space(2);
