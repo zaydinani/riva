@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.breadcrumbsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: text-size(sm);
+  color: color(muted);
+}
+
+.breadcrumbsItem {
+  display: inline-flex;
+  align-items: center;
+
+  & + &::before {
+    content: '/';
+    padding-inline: space(3);
+    color: color(muted);
+  }
+}
+
+.breadcrumbsLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: color(muted);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+.breadcrumbsItem [aria-current='page'] {
+  color: color(text);
+}

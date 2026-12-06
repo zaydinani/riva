@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+.tag {
+  --tag-color: #{color(accent)};
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: space(1) space(2);
+  border: var(--border-width) solid var(--tag-color);
+  border-radius: radius();
+  color: var(--tag-color);
+  font-family: font(text);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Arabic has no capitals and wide tracking breaks the letter joins.
+:lang(ar) .tag {
+  font-size: text-size(xs);
+  letter-spacing: 0;
+}
+
+.tagAccent {
+  --tag-color: #{color(accent)};
+}
+
+.tagOffer {
+  --tag-color: #{color(status-offer)};
+}
+
+.tagClosed {
+  --tag-color: #{color(status-closed)};
+}
+
+.tagMuted {
+  --tag-color: #{color(muted)};
+}
+
+.tagInverse {
+  --tag-color: #{color(on-accent)};
+}
+
+.tagIsSolid {
+  background: var(--tag-color);
+  color: color(on-accent);
+}
+
+.tagInverse.tagIsSolid {
+  color: color(accent);
+}

@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+}
+
+.tabsList {
+  display: flex;
+  gap: space(6);
+  overflow-x: auto;
+  border-block-end: line(border);
+  scrollbar-width: none;
+}
+
+.tabsTab {
+  flex: none;
+  min-block-size: var(--touch-target);
+  margin-block-end: calc(var(--border-width) * -1);
+  padding: space(3) 0;
+  border: 0;
+  border-block-end: calc(var(--border-width) * 2) solid transparent;
+  border-radius: radius();
+  background: transparent;
+  color: color(muted);
+  font-size: text-size(base);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+.tabsTabIsSelected {
+  border-block-end-color: color(accent);
+  color: color(accent);
+}
+
+.tabsPanel {
+  &:focus-visible {
+    outline-offset: var(--focus-ring-offset);
+  }
+}

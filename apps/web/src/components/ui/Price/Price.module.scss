@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.price {
+  @include numbers;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: space(1);
+  color: color(text);
+}
+
+.priceSm {
+  font-size: text-size(sm);
+}
+
+.priceMd {
+  font-size: text-size(lg);
+}
+
+.priceLg {
+  font-size: text-size(2xl);
+}
+
+.priceAmount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priceFrom,
+.pricePeriod {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: color(muted);
+}
+
+.priceOnRequest {
+  font-weight: 600;
+}

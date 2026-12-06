@@ -1,0 +1,25 @@
+@use 'abstracts' as *;
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+  padding: space(16) space(6);
+  border: var(--border-width) dashed color(text);
+  text-align: center;
+}
+
+.emptyStateLine {
+  inline-size: min(100%, rem(240px));
+  margin-block-end: space(2);
+}
+
+.emptyStateText {
+  max-inline-size: rem(440px);
+  color: color(muted);
+}
+
+.emptyStateAction {
+  margin-block-start: space(2);
+}

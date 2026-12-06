@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+// The 1px lines are the group's ink showing through 1px gaps, so options can wrap onto a
+// second row on small phones and every row keeps clean lines.
+.segmented {
+  --segment-ink: #{color(text)};
+  --segment-bg: #{color(page)};
+  --segment-hover: #{color(surface)};
+  --segment-selected-bg: #{color(accent)};
+  --segment-selected-ink: #{color(on-accent)};
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--border-width);
+  max-inline-size: 100%;
+  border: var(--border-width) solid var(--segment-ink);
+  border-radius: radius();
+  background: var(--segment-ink);
+}
+
+.segmentedFullWidth {
+  display: flex;
+}
+
+.segmentedInverse {
+  --segment-ink: #{color(on-accent)};
+  --segment-bg: #{color(accent)};
+  --segment-hover: #{color(accent-hover)};
+  --segment-selected-bg: #{color(on-accent)};
+  --segment-selected-ink: #{color(accent)};
+}
+
+.segmentedOption {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  min-block-size: var(--control-height);
+  padding-inline: space(4);
+  border: 0;
+  border-radius: radius();
+  background: var(--segment-bg);
+  color: var(--segment-ink);
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  &:focus-visible {
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  @include on-hover {
+    &:hover {
+      background: var(--segment-hover);
+    }
+  }
+
+  @include mq(md) {
+    padding-inline: space(5);
+  }
+}
+
+.segmentedOptionIsSelected,
+.segmentedOptionIsSelected:hover {
+  background: var(--segment-selected-bg);
+  color: var(--segment-selected-ink);
+}
+
+.segmentedInverse .segmentedOption:focus-visible {
+  outline-color: color(on-accent);
+}
+
+.segmentedCount {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 500;
+  opacity: 0.7;
+}

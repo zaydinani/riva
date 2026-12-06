@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.skeleton {
+  display: block;
+  background: color(placeholder);
+
+  @include motion-safe {
+    animation: skeleton-pulse 1600ms ease-in-out infinite;
+  }
+}
+
+.skeletonBlock {
+  inline-size: 100%;
+  min-block-size: space(4);
+}
+
+.skeletonLines {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.skeletonLine {
+  block-size: 0.85em;
+
+  &:last-child:not(:first-child) {
+    inline-size: 60%;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

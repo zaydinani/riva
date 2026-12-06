@@ -1,0 +1,58 @@
+@use 'abstracts' as *;
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  padding-inline: space(4);
+  border: line(border);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  @include on-hover {
+    &:hover {
+      border-color: color(accent);
+    }
+  }
+}
+
+.filterChipIsSelected {
+  background: color(accent);
+  border-color: color(accent);
+  color: color(on-accent);
+}
+
+.removableChip {
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: rem(32px);
+  padding-inline: space(3) space(2);
+  border: line(accent);
+  border-radius: radius();
+  background: color(page);
+  color: color(accent);
+  font-size: text-size(xs);
+  font-weight: 600;
+  cursor: pointer;
+
+  @include on-hover {
+    &:hover {
+      background: color(accent);
+      color: color(on-accent);
+    }
+  }
+}

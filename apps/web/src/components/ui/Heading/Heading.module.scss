@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.heading {
+  @include heading;
+  color: color(text);
+
+  em {
+    font-style: italic;
+    color: color(accent);
+  }
+}
+
+// Arabic fonts have no italic (see globals.scss): colour only.
+:lang(ar) .heading em {
+  font-style: normal;
+}
+
+.heading5xl {
+  font-size: text-size(5xl);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.heading4xl {
+  font-size: text-size(4xl);
+}
+
+.heading3xl {
+  font-size: text-size(3xl);
+}
+
+.heading2xl {
+  font-size: text-size(2xl);
+  line-height: var(--leading-snug);
+}
+
+.headingXl {
+  font-size: text-size(xl);
+  line-height: var(--leading-snug);
+  letter-spacing: 0;
+}
+
+.headingInverse {
+  color: color(on-accent);
+
+  em {
+    color: color(on-accent);
+  }
+}

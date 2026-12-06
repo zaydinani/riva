@@ -1,0 +1,25 @@
+@use 'abstracts' as *;
+
+.imagePlaceholder {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  background: color(placeholder);
+}
+
+.imagePlaceholderCaption {
+  position: absolute;
+  inset-inline-start: space(4);
+  inset-block-end: space(3);
+  max-inline-size: calc(100% - #{space(8)});
+  color: color(placeholder-text);
+  font-size: text-size(2xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:lang(ar) .imagePlaceholderCaption {
+  font-size: text-size(xs);
+  letter-spacing: 0;
+}

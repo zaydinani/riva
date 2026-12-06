@@ -1,0 +1,29 @@
+@use 'abstracts' as *;
+
+.eyebrow {
+  @include eyebrow;
+  display: block;
+}
+
+:lang(ar) .eyebrow {
+  font-size: text-size(sm);
+  letter-spacing: 0;
+}
+
+.eyebrowHasDash {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+
+  &::before {
+    content: '';
+    flex: none;
+    inline-size: space(8);
+    block-size: var(--border-width);
+    background: currentColor;
+  }
+}
+
+.eyebrowInverse {
+  color: color(on-accent, 0.75);
+}

@@ -1,0 +1,67 @@
+@use 'abstracts' as *;
+
+.shoreline {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shorelinePath {
+  stroke: color(accent);
+  stroke-width: var(--shoreline-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.shorelineEcho {
+  stroke: color(border);
+  stroke-width: var(--shoreline-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.shorelineDivider {
+  inline-size: rem(120px);
+  margin-inline: auto;
+}
+
+.shorelineFlat,
+.shorelineBroken {
+  max-inline-size: rem(480px);
+}
+
+.shorelineInverse .shorelinePath {
+  stroke: color(on-accent);
+}
+
+.shorelineInverse .shorelineEcho {
+  stroke: color(on-accent, 0.3);
+}
+
+.shorelineReveal {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+// The drawing itself is not mirrored on /ar, but it draws in from the reading side.
+[dir='rtl'] .shorelineReveal {
+  transform-origin: right center;
+}
+
+@include motion-safe {
+  .shorelineIsAnimated .shorelineReveal {
+    animation: shoreline-draw 1400ms var(--ease-out) 200ms both;
+  }
+}
+
+@keyframes shoreline-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

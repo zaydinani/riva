@@ -1,0 +1,41 @@
+@use 'abstracts' as *;
+
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(2px);
+  color: color(text);
+  // The wordmark is Latin in every language.
+  direction: ltr;
+}
+
+.logoWordmark {
+  font-family: font(display);
+  font-size: rem(28px);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wordmark);
+  line-height: 1;
+}
+
+.logoLine {
+  inline-size: rem(80px);
+  block-size: auto;
+  fill: none;
+  stroke: color(accent);
+  stroke-width: var(--shoreline-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logoName {
+  @include visually-hidden;
+}
+
+.logoInverse {
+  color: color(on-accent);
+
+  .logoLine {
+    stroke: color(on-accent);
+  }
+}

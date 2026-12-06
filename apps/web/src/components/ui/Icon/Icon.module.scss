@@ -1,0 +1,9 @@
+@use 'abstracts' as *;
+
+.icon {
+  flex: none;
+}
+
+[dir='rtl'] .iconMirrorInRtl {
+  transform: scaleX(-1);
+}
