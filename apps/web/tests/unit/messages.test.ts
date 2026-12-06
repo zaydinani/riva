@@ -5,7 +5,7 @@ import type { routing } from '@/i18n/routing';
 
 type Messages = { [key: string]: string | Messages };
 
-/** Every key path with its text: `setup.title` → "Homes across <em>Morocco</em>". */
+/** Every key path with its text: `home.hero.title` → "Homes across <em>Morocco</em>". */
 function flatten(messages: Messages, prefix = ''): Map<string, string> {
   const entries = new Map<string, string>();
   for (const [key, value] of Object.entries(messages)) {

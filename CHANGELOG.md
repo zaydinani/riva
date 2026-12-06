@@ -2,6 +2,24 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.5.0] — 2026-12-06 — Step 5: Home
+
+### Added
+
+- Home page with 12 sections: hero with search, who we are, why Riva, buy / rent / stay showcase, chosen this month (with floor plans), just listed, stays by city, testimonials, FAQ, two doors (owners and seekers), newsletter.
+- Section components in `components/sections`, `FloorPlan` in `components/ui`, `NewsletterForm` in `components/forms`, `SiteFrame` in `components/layout`.
+- Demo content (`src/content`) and the data layer (`lib/data`: listings, agency numbers, zod schemas).
+- Newsletter server action stub with honeypot and timing check.
+- SEO: canonical, hreflang, Open Graph, JSON-LD (RealEstateAgent, WebSite), sitemap, robots, favicon and Apple icon.
+- Home texts in English, French and Arabic.
+- Tests: unit tests for every section, the form, data helpers and client messages; e2e for the home (sections, SEO tags, search, switches, newsletter, axe, no sideways scroll).
+
+### Changed
+
+- Route groups `(home)` and `(site)` share `SiteFrame`; pages are indexable; the setup page is removed and `/kit` moved.
+- Browser gets only the translation namespaces it needs; logo and language links are not prefetched; sections below the fold are laid out when they come near the screen.
+- Lighthouse: SEO must be 100, 3 runs per page.
+
 ## [0.4.0] — 2026-12-06 — Step 4: header, footer and layout
 
 ### Added

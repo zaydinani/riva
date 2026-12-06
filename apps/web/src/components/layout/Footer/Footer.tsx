@@ -39,7 +39,7 @@ export function Footer({ year = new Date().getFullYear() }: FooterProps) {
 
       <div className={styles.footerGrid}>
         <div className={styles.footerBrand}>
-          <Link href="/" className={styles.footerLogo} aria-label={t('homeLabel')}>
+          <Link href="/" prefetch={false} className={styles.footerLogo} aria-label={t('homeLabel')}>
             <Logo />
           </Link>
           <p className={styles.footerPromise}>{t('promise')}</p>

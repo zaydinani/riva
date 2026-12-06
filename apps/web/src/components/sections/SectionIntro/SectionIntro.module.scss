@@ -1,0 +1,23 @@
+@use 'abstracts' as *;
+
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(5);
+}
+
+.sectionIntroText {
+  max-inline-size: rem(440px);
+  color: color(muted);
+  font-size: text-size(md);
+  line-height: 1.7;
+}
+
+.sectionIntroInverse .sectionIntroText {
+  color: color(on-accent, 0.8);
+}
+
+.sectionIntroAction {
+  margin-block-start: space(1);
+}

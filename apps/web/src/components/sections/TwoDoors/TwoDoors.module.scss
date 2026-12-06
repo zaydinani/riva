@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+.twoDoors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.twoDoorsHalf {
+  --door-edge: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+  padding: space(20) var(--gutter);
+
+  @include mq(lg) {
+    // The outer side lines up with the page column (same edge as the sections above).
+    --door-edge: max(var(--gutter), calc((100vw - var(--container-page)) / 2 + var(--gutter)));
+    padding-block: rem(112px);
+  }
+}
+
+.twoDoorsDark {
+  background: color(accent);
+  color: color(on-accent);
+
+  @include mq(lg) {
+    padding-inline: var(--door-edge) space(20);
+  }
+}
+
+.twoDoorsLight {
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-inline: space(20) var(--door-edge);
+  }
+}
+
+.twoDoorsTitle {
+  @include mq(lg) {
+    font-size: rem(52px);
+  }
+}
+
+.twoDoorsText {
+  max-inline-size: rem(460px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(md);
+  line-height: 1.7;
+
+  .twoDoorsDark & {
+    color: color(on-accent, 0.8);
+  }
+}
+
+.twoDoorsButton {
+  margin-block-start: space(3);
+}

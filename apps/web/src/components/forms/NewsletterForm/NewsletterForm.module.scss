@@ -1,0 +1,71 @@
+@use 'abstracts' as *;
+
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  inline-size: 100%;
+  max-inline-size: rem(560px);
+  text-align: start;
+}
+
+// Email and button in one grey box; stacked on narrow phones.
+.newsletterFormBox {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  padding: space(1);
+  border: line(border);
+  background: color(surface);
+
+  &:focus-within {
+    border-color: color(accent);
+  }
+
+  @include mq(sm) {
+    flex-direction: row;
+  }
+}
+
+.newsletterFormBoxError {
+  border-color: color(danger);
+}
+
+.newsletterFormLabel {
+  @include visually-hidden;
+}
+
+.newsletterFormInput {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: rem(48px);
+  padding-inline: space(3);
+  border: 0;
+  background: transparent;
+  color: color(text);
+  font: inherit;
+  font-size: text-size(base);
+
+  &::placeholder {
+    color: color(muted);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid color(accent);
+    outline-offset: 0;
+  }
+}
+
+.newsletterFormConsent {
+  font-size: text-size(xs);
+}
+
+.newsletterFormTrap {
+  @include visually-hidden;
+}
+
+.newsletterFormDone {
+  inline-size: 100%;
+  max-inline-size: rem(560px);
+  text-align: start;
+}

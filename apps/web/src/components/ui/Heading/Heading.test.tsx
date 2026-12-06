@@ -4,7 +4,7 @@ import { renderWithIntl } from '../../../../tests/utils/renderWithIntl';
 import { Heading, emphasis } from './Heading';
 
 function Sample() {
-  const t = useTranslations('setup');
+  const t = useTranslations('home.hero');
   return (
     <Heading as="h1" size="5xl">
       {t.rich('title', { em: emphasis })}

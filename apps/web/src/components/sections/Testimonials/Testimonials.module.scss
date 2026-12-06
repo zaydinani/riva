@@ -1,0 +1,114 @@
+@use 'abstracts' as *;
+
+.testimonials {
+  border-block-start: line(border);
+  background: color(surface);
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.testimonialsInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(16);
+    align-items: start;
+  }
+}
+
+.testimonialsIntro {
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(8);
+  }
+}
+
+.testimonialsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.testimonialsCard {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  block-size: 100%;
+  margin: 0;
+  padding: space(6);
+  border: line(border);
+  background: color(page);
+
+  @include mq(lg) {
+    padding: space(8);
+  }
+}
+
+.testimonialsStars {
+  inline-size: rem(80px);
+  block-size: rem(16px);
+  fill: color(accent);
+}
+
+.testimonialsQuote {
+  margin: 0;
+
+  p {
+    margin: 0;
+    quotes: '“' '”';
+    font-family: font(display);
+    font-size: rem(19px);
+    line-height: 1.45;
+
+    &::before {
+      content: open-quote;
+    }
+
+    &::after {
+      content: close-quote;
+    }
+  }
+}
+
+.testimonialsAuthor {
+  display: flex;
+  margin-block-start: auto;
+  align-items: center;
+  gap: space(3);
+}
+
+.testimonialsPortrait {
+  display: block;
+  flex: none;
+  inline-size: space(10);
+}
+
+.testimonialsWho {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+}
+
+.testimonialsName {
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.testimonialsContext {
+  color: color(muted);
+  font-size: text-size(xs);
+}

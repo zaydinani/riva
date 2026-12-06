@@ -1,0 +1,91 @@
+@use 'abstracts' as *;
+
+.propertyCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: line(border);
+  background: color(page);
+}
+
+.propertyCardMedia {
+  position: relative;
+}
+
+.propertyCardTag {
+  position: absolute;
+  inset-block-start: space(3);
+  inset-inline-start: space(3);
+  padding: space(2) space(3);
+  background: color(accent);
+  color: color(on-accent);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.propertyCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  padding: space(5) space(5) space(6);
+}
+
+.propertyCardCity {
+  margin: 0;
+  @include eyebrow;
+  font-size: text-size(2xs);
+}
+
+.propertyCardRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.propertyCardTitle {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.propertyCardLink {
+  color: color(text);
+  @include focus-ring;
+
+  // Stretches the link over the whole card.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+// Amount above its period ("/ night"), as in the design: keeps narrow cards from overflowing.
+.propertyCardPrice {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.propertyCardFacts {
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(sm);
+  font-variant-numeric: tabular-nums lining-nums;
+}

@@ -23,3 +23,15 @@
   font-size: text-size(xs);
   letter-spacing: 0;
 }
+
+.imagePlaceholderFill {
+  block-size: 100%;
+}
+
+.imagePlaceholderDark {
+  background: color(accent-hover);
+
+  .imagePlaceholderCaption {
+    color: color(on-accent, 0.75);
+  }
+}

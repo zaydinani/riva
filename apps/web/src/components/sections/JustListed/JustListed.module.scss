@@ -1,0 +1,161 @@
+@use 'abstracts' as *;
+
+.justListed {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.justListedInner {
+  @include container;
+}
+
+.justListedHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(4);
+  margin-block-end: space(10);
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(12);
+  }
+}
+
+.justListedMore {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.justListedBanner {
+  position: relative;
+  display: flex;
+  aspect-ratio: 4 / 5;
+  color: color(on-accent);
+  text-decoration: none;
+  @include focus-ring;
+
+  @include mq(md) {
+    aspect-ratio: 16 / 9;
+  }
+
+  @include mq(lg) {
+    aspect-ratio: 16 / 7;
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(on-accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.justListedPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+// Dark fade under the text so it stays readable on any photo.
+.justListedShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color(overlay, 0.75), color(overlay, 0) 55%);
+}
+
+.justListedTag {
+  position: absolute;
+  inset-block-start: space(6);
+  inset-inline-start: space(6);
+  padding: space(2) space(3);
+  background: color(page);
+  color: color(accent);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.justListedContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  gap: space(6);
+  inline-size: 100%;
+  padding: space(6);
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: space(8);
+    padding: space(12) space(12) space(10);
+  }
+}
+
+.justListedText {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.justListedWhere {
+  @include eyebrow;
+  color: color(on-accent, 0.85);
+}
+
+.justListedTitle {
+  font-family: font(display);
+  font-size: text-size(3xl);
+  line-height: 1;
+  letter-spacing: -0.015em;
+
+  @include mq(lg) {
+    font-size: rem(64px);
+  }
+}
+
+.justListedFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(6);
+  margin-block-start: space(1);
+  font-size: text-size(base);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.justListedPrice {
+  color: inherit;
+  font-weight: 700;
+}
+
+// Looks like the white button; the whole banner is the link.
+.justListedCta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  min-block-size: rem(48px);
+  padding-inline: space(6);
+  background: color(page);
+  color: color(accent);
+  font-size: text-size(sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  @include mq(md) {
+    align-self: auto;
+  }
+}

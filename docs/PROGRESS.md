@@ -5,13 +5,12 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Step 4 is done on branch `feat/layout` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **step 5 — Home** on a new branch `feat/home`:
+Step 5 — Home is done on branch `feat/home` and waiting for the owner's review. Once approved, merge it into `main`, push, and start the **Properties** page on a new branch `feat/properties`:
 
-1. Remove the temporary setup page and the `robots: noindex` in `app/[locale]/layout.tsx` (pages become indexable; Lighthouse SEO goes from a warning to an error in `lighthouserc.json`).
-2. Home uses `<Header variant="overlay" />` over the video hero (the layout renders the default header today: decide how the home page swaps it, e.g. a header prop from a route group layout), and `<Shoreline variant="wide" />` as the hero's bottom edge, as in the design.
-3. Add the favicon (the _r_ monogram from `roadmap/02-mini-brand.md`); `/favicon.ico` answers 404 today.
-4. Build the 12 home sections in the approved order (`docs/PROJECT.md` §4), with the full definition of done (§5): check, Vitest, e2e, axe, 360/768/1440 in LTR and RTL, `npm run lighthouse` (95+, SEO 100).
-5. Ask the owner before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
+1. `/[locale]/properties` with the "All" tab first, type buttons on top, city buttons, buy / rent / stay, 2 large cards per row, grid / map view (`docs/PROJECT.md` §4). The home search form already sends `type`, `city`, `maxPrice`, `beds` and `mode` as URL parameters, and the home links use `?mode=` and `?sort=newest`: read the same names.
+2. Reuse `PropertyCard`, `SectionIntro` and `lib/data` (add filtering there, not in the page).
+3. Full definition of done (§5). Lighthouse performance is below 95 on Home (see Known issues): measure the new page the same way and report.
+4. Ask the owner before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
 
@@ -48,7 +47,14 @@ Step 4 is done on branch `feat/layout` and waiting for the owner's review. Once 
   - Found and fixed while testing: language links read "ENEnglish" to screen readers (space added); the Arabic home link's name did not contain the visible "RIVA" (axe, WCAG 2.5.3); the floating WhatsApp button covered the footer's last row (room added); "WhatsApp+212" lost its space; the Arabic office lines used a Latin comma; a mangled character in the root `package.json` description
   - Results: `npm run check` ✅ · `npm test` 131/131 ✅ · `npm run e2e` 41/41 ✅ (axe 0 serious on /en /fr /ar with the menu open and with the cookie notice; keyboard order through the header; menu focus trap at 360px; language switch keeps the page; no sideways scroll at 360/768/1440 in each language) · Lighthouse mobile /en /fr /ar: performance 97–99, accessibility 100, best practices 96, SEO 60 (noindex until step 5) · checked by eye at 360 (ar, en), 768 (fr), 1280 (fr), 1440 (en)
 - [ ] **Step 5 — Pages, one at a time**, each with the full definition of done (`docs/PROJECT.md` §5)
-  - [ ] Home
+  - [x] **Home** (branch `feat/home`, 2026-12-06)
+    - 12 sections in the approved order (`components/sections`): `HomeHero` (video area, shoreline, `HeroSearch` GET form → `/properties`), `WhoWeAre`, `WhyRiva`, `OfferShowcase` (buy / rent / stay switch), `ChosenThisMonth` (featured homes with floor plans), `JustListed`, `StaysByCity`, `Testimonials`, `HomeFaq`, `TwoDoors`, `Newsletter`; shared `SectionIntro` and `PropertyCard`; `FloorPlan` drawing in `components/ui`
+    - Demo content in `src/content` (listings, agency numbers) read only through `lib/data` (zod-validated at load); newsletter form with a server action stub (honeypot, 2 s timing check, logs without the email)
+    - Layout: route groups `(home)` (header over the hero) and `(site)` with a shared `SiteFrame`; the temporary setup page is gone; `/kit` moved into `(site)`
+    - SEO: indexable pages, canonical + hreflang (en/fr/ar + x-default), Open Graph, JSON-LD RealEstateAgent + WebSite, `sitemap.xml`, `robots.txt`, favicon and Apple icon (the _r_ monogram)
+    - Performance: only client namespaces of the translations are sent to the browser, zod stays on the server, the current page and language links are not prefetched, sections below the hero are laid out when they come near the screen (`content-visibility: auto`)
+    - Found and fixed while testing: the home rendered in English on /fr and /ar (route-group layouts lacked `setRequestLocale`); RTL sideways scroll at 360px (grid tracks); the newsletter accepted empty fields when submitted too fast (checks reordered); the "/ nuit" price pushed /fr past 768px (price stacked); zod (124 KB) reached the browser through the newsletter form
+    - Results: `npm run check` ✅ · `npm test` 165/165 ✅ · `npm run e2e` 58/58 ✅ (axe 0 serious on Home in en/fr/ar, search form, offer switch, featured rows, newsletter errors and success, SEO tags, no sideways scroll at 360/768/1440 in each language) · Lighthouse mobile (3 runs): performance en 85–88, fr 79–93, ar 75–80 (**below the 95 target**, accepted by the owner for now), accessibility 100 (97 on /en, a false contrast report, see Known issues), best practices 96, SEO 100 · checked at 360/768/1440 in LTR and RTL
   - [ ] Properties (all / buy / rent / short stay, filters, grid + map)
   - [ ] Property page (sale / rent / stay)
   - [ ] Find me a home
@@ -72,6 +78,9 @@ Step 4 is done on branch `feat/layout` and waiting for the owner's review. Once 
 
 - A stray empty folder tree `C:\c\Users\…\kit` was created by a mistyped path during step 3 (outside the project, three copies of the kit page files). Safe to delete by hand: `Remove-Item -Recurse C:\c`.
 
-- Lighthouse best practices is 96, not 100: the console shows 404s for pages that do not exist yet (the header's links are prefetched) and for `/favicon.ico`. Both go away in step 5.
+- Lighthouse best practices is 96, not 100: the console shows 404s for pages that do not exist yet (links to them are prefetched). They go away as the pages are built.
+- Home Lighthouse mobile performance is 75–93, not 95+ (owner accepted it on 2026-12-06 and asked to continue). The time is not images or network (LCP ≈ 1.1 s, CLS 0): it is the first layout of a long page, worst in Arabic (Arabic text is costly to shape the first time; a second visit lays out in ~56 ms instead of ~700 ms), plus ~0.6 s of Next/React script under Lighthouse's slowed-down phone. Further gains would need fewer Arabic font weights or fewer client components (design/behaviour changes, to ask first). `npm run lighthouse` therefore fails its 0.95 performance assertion; the threshold is kept as the target.
+- Lighthouse accessibility on /en reports one low-contrast eyebrow ("Just listed") at 97: a false positive from `content-visibility: auto` (while a section is skipped it keeps its placeholder height, so axe sees the previous section's button over the eyebrow). On screen they never overlap; the e2e axe checks find nothing.
+- `npx lighthouse` (13.7.0) was used once through the npx cache to save traces; it is not a project dependency.
 - `npm audit`: 4 moderate findings in `@lhci/cli` (old `glob` through `rimraf` in `chrome-launcher`); development only, npm's only fix is downgrading to 0.3.3. Accepted.
 - `npm install` prints an ESLint 9 "no longer supported" notice. ESLint 10 is not used yet because `eslint-config-next` plugins have not been confirmed on it.
