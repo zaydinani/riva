@@ -1,0 +1,27 @@
+{
+  "name": "riva",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Riva — multilingual real estate website for a small agency in Tangier, Marrakech and Casablanca (front end in apps/web, backend later in apps/api).",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @riva/web",
+    "build": "npm run build -w @riva/web",
+    "start": "npm run start -w @riva/web",
+    "check": "npm run typecheck -w @riva/web && npm run lint -w @riva/web && npm run format:check && npm run check:brand",
+    "check:brand": "node scripts/check-brand.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test -w @riva/web",
+    "e2e": "npm run e2e -w @riva/web"
+  },
+  "devDependencies": {
+    "jsdom": "29.1.1",
+    "prettier": "3.10.2"
+  }
+}
