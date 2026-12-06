@@ -15,6 +15,22 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
+    // Visitors who already answered the cookie notice, so it never covers what a test clicks.
+    // The cookie notice tests start from an empty storage instead (tests/e2e/layout.spec.ts).
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: `http://localhost:${PORT}`,
+          localStorage: [
+            {
+              name: 'riva:consent:v1',
+              value: JSON.stringify({ choice: 'refused', date: '2026-12-06T00:00:00.000Z' }),
+            },
+          ],
+        },
+      ],
+    },
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {

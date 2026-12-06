@@ -87,3 +87,10 @@
 .kitSwitch {
   max-inline-size: rem(360px);
 }
+
+.kitHeroPreview {
+  position: relative;
+  min-block-size: rem(160px);
+  overflow: hidden;
+  background: color(overlay);
+}

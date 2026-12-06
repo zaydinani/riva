@@ -1,0 +1,67 @@
+@use 'abstracts' as *;
+
+// Card in the bottom corner on the start side (the WhatsApp button holds the end side);
+// full width on phones.
+.cookieBanner {
+  position: fixed;
+  inset-block-end: space(3);
+  inset-inline: space(3);
+  z-index: z(toast);
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  padding: space(5);
+  border: line(border);
+  background: color(page);
+  color: color(text);
+  box-shadow: shadow();
+
+  @include mq(sm) {
+    inset-block-end: space(5);
+    inset-inline: space(5) auto;
+    max-inline-size: rem(400px);
+  }
+
+  @include mq(lg) {
+    inset-block-end: space(8);
+    inset-inline-start: space(8);
+  }
+
+  @include motion-safe {
+    animation: cookie-banner-in var(--duration-slow) var(--ease-out);
+  }
+}
+
+.cookieBannerTitle {
+  @include eyebrow;
+  color: color(text);
+}
+
+.cookieBannerText {
+  font-size: text-size(sm);
+  line-height: var(--leading-body);
+  color: color(muted);
+}
+
+.cookieBannerLink {
+  color: color(accent);
+  font-weight: 600;
+  @include focus-ring;
+}
+
+.cookieBannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+
+  > * {
+    flex: 1 1 auto;
+  }
+}
+
+@keyframes cookie-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(4)});
+  }
+}

@@ -20,6 +20,67 @@
     "previous": "Previous",
     "next": "Next"
   },
+  "layout": {
+    "skipToContent": "Skip to content",
+    "homeLabel": "Riva — home",
+    "language": "Language",
+    "nav": {
+      "label": "Main",
+      "buy": "Buy",
+      "rent": "Rent",
+      "stays": "Short stays",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "listProperty": "List your property",
+    "talkToAdvisor": "Talk to an advisor",
+    "menu": {
+      "open": "Menu",
+      "close": "Close the menu",
+      "label": "Menu",
+      "whatsapp": "Message us on WhatsApp"
+    },
+    "whatsapp": {
+      "label": "Message an advisor on WhatsApp",
+      "message": "Hello Riva, I would like to talk to an advisor.",
+      "messageWithReference": "Hello Riva, I would like to know more about the home {reference}."
+    },
+    "footer": {
+      "homeLabel": "Riva — home",
+      "promise": "Homes in Tangier, Marrakech and Casablanca, presented with care.",
+      "explore": "Explore",
+      "newListings": "New listings",
+      "agency": "Agency",
+      "aboutRiva": "About Riva",
+      "team": "Meet the team",
+      "howWeWork": "How we work",
+      "questions": "Questions",
+      "contact": "Contact",
+      "office": "{street}, {city}",
+      "whatsapp": "WhatsApp",
+      "days": {
+        "monFri": "Mon–Fri",
+        "sat": "Sat"
+      },
+      "copyright": "© {year} {company}, Morocco",
+      "legal": "Legal",
+      "legalLinks": {
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "stayTerms": "Stay terms",
+        "cookies": "Cookies",
+        "accessibility": "Accessibility",
+        "notice": "Legal notice"
+      }
+    },
+    "cookies": {
+      "title": "Cookies",
+      "text": "We only use the cookies the site needs to work, such as your language. If we ever add audience measurement, it will wait for your yes.",
+      "policy": "Cookie policy",
+      "accept": "Accept",
+      "refuse": "Refuse"
+    }
+  },
   "setup": {
     "eyebrow": "Work in progress",
     "title": "Homes across <em>Morocco</em>",
@@ -80,7 +141,8 @@
       "disclosure": "Accordion and tabs",
       "feedback": "Messages",
       "loading": "Loading and empty",
-      "media": "Images and prices"
+      "media": "Images and prices",
+      "header": "Header over the home photo"
     },
     "button": {
       "primary": "Request a viewing",
@@ -147,6 +209,7 @@
       "home": "Home",
       "properties": "Properties",
       "current": "Sea-view apartment"
-    }
+    },
+    "headerNote": "Preview only: the home page uses this version over its hero (step 5)."
   }
 }

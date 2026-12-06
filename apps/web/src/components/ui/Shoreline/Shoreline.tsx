@@ -5,6 +5,7 @@ import styles from './Shoreline.module.scss';
 
 const variantClass = {
   full: styles.shorelineFull,
+  wide: styles.shorelineWide,
   divider: styles.shorelineDivider,
   flat: styles.shorelineFlat,
   broken: styles.shorelineBroken,
@@ -14,7 +15,8 @@ export type ShorelineVariant = keyof typeof variantClass;
 
 type ShorelineProps = {
   /**
-   * `full` hero edge and footer · `divider` short piece between sections · `flat` the wave only
+   * `full` the motif at its full height · `wide` long and low, across the page (footer, hero
+   * edge) · `divider` short piece between sections · `flat` the wave only
    * (no results) · `broken` stops mid-stroke (404).
    */
   variant?: ShorelineVariant;
@@ -37,13 +39,15 @@ export function Shoreline({
   const { shoreline, logoLine } = brand.identity;
   const maskId = `shoreline-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
 
-  const viewBox = variant === 'divider' ? logoLine.viewBox : shoreline.viewBox;
-  const path =
+  const { viewBox, path } =
     variant === 'divider'
-      ? logoLine.path
-      : variant === 'flat'
-        ? shoreline.flatPath
-        : shoreline.path;
+      ? logoLine
+      : variant === 'wide'
+        ? shoreline.wide
+        : {
+            viewBox: shoreline.viewBox,
+            path: variant === 'flat' ? shoreline.flatPath : shoreline.path,
+          };
 
   return (
     <svg

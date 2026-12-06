@@ -59,7 +59,7 @@ All routes under `/[locale]` (`/en`, `/fr`, `/ar` with RTL). Slugs in English in
 ```
 
 **Header:** logo · Buy · Rent · Short stays · About · Contact · EN/FR/AR · List your property · Talk to an advisor. Mobile: logo · WhatsApp · menu. Floating WhatsApp button everywhere (pre-filled reference on property pages).
-**Footer:** shoreline · promise · Explore · Agency · Contact (three offices) · Newsletter · socials · legal · language · ©.
+**Footer (approved design):** wide shoreline · logo + promise · Explore · Agency · Contact (three offices, WhatsApp, email, hours) · © · legal · language. No newsletter (home section 11) and no socials in the footer.
 
 ## 4. Pages and sections (approved design, 2026-12-06)
 
@@ -120,6 +120,10 @@ riva/
                        abstracts/ (variables, functions, mixins: `@use 'abstracts' as *;`)
     src/proxy.ts       next-intl locale redirects
     src/lib/env.ts     zod-validated environment
+    src/config/navigation.ts  header, menu, footer and legal link lists
+    src/components/layout/    SkipLink, Header (+ HeaderNavLink), MobileMenu, LanguageSwitcher,
+                       Footer, WhatsAppButton, CookieBanner
+    src/lib/contact/whatsapp.ts  wa.me links; src/lib/consent/consent.ts  cookie answer
     tests/unit/        Vitest (brand, messages, routing, env)
     tests/e2e/         Playwright + axe (languages, RTL, fonts)
     tests/mocks/       stand-ins for Next-only modules (next/font) in unit tests
@@ -139,7 +143,9 @@ riva/
 - Shared UI text in messages: `common`, `status`, `price`, `modes`, `propertyTypes`, `cities`, `units` (ICU plurals, with the full Arabic plural forms), and `kit` (kit page only).
 - Tests render translated components with `tests/utils/renderWithIntl.tsx`; there is no user-event package, so interactions use `fireEvent`.
 
-Still planned inside `apps/web/src` (steps 4–5): `components/layout/`, `components/sections/`, `content/<locale>/`, `lib/data/` (repository + demo source + schemas).
+**Layout** (step 4): the root layout renders skip link → `Header` → `<main id="main">` (pages go inside) → `Footer` → floating `WhatsAppButton` → `CookieBanner`. Header: full bar from 1280px, logo · WhatsApp · menu below; `variant="overlay"` for the home hero. The mobile menu is a modal `<dialog>`. Language links keep the path. The cookie answer is stored in localStorage (`riva:consent:v1`); measurement, if ever added, must check `readConsent() === 'accepted'`.
+
+Still planned inside `apps/web/src` (step 5): `components/sections/`, `content/<locale>/`, `lib/data/` (repository + demo source + schemas).
 
 ## 7. Data model (front end, mirrors the future API)
 

@@ -1,0 +1,134 @@
+@use 'abstracts' as *;
+
+.mobileMenuToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: color(text);
+  cursor: pointer;
+  @include focus-ring;
+}
+
+.mobileMenuToggleInverse {
+  color: color(on-accent);
+  @include focus-ring(on-accent);
+}
+
+.mobileMenuToggleLabel {
+  @include visually-hidden;
+}
+
+// Full-height panel on the end side; the rest of the screen is dimmed.
+.mobileMenu {
+  inset-block: 0;
+  inset-inline: auto 0;
+  inline-size: min(100%, rem(420px));
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color(page);
+  color: color(text);
+
+  &::backdrop {
+    background: color(overlay, 0.5);
+  }
+
+  @include motion-safe {
+    &[open] {
+      animation: mobile-menu-in var(--duration-base) var(--ease-out);
+    }
+
+    &[open]::backdrop {
+      animation: mobile-menu-fade var(--duration-base) var(--ease-out);
+    }
+  }
+}
+
+.mobileMenuPanel {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  min-block-size: 100%;
+  padding: 0 var(--gutter) space(10);
+}
+
+.mobileMenuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: var(--header-height);
+  border-block-end: line(border);
+}
+
+.mobileMenuClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  margin-inline-end: calc(-1 * #{space(2)});
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: color(text);
+  cursor: pointer;
+  @include focus-ring;
+}
+
+.mobileMenuList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobileMenuLink {
+  display: flex;
+  align-items: center;
+  min-block-size: rem(60px);
+  border-block-end: line(border);
+  color: color(text);
+  font-family: font(display);
+  font-size: text-size(2xl);
+  text-decoration: none;
+  @include focus-ring;
+
+  &[aria-current='page'] {
+    color: color(accent);
+  }
+}
+
+.mobileMenuActions {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.mobileMenuLanguages {
+  justify-content: center;
+}
+
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--menu-offset, 8%));
+  }
+}
+
+@keyframes mobile-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+// The panel slides in from the end side, so the other way in Arabic.
+:global([dir='rtl']) .mobileMenu {
+  --menu-offset: -8%;
+}

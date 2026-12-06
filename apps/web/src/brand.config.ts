@@ -50,6 +50,8 @@ const arabicTextFont = Noto_Sans_Arabic({
 export const brand = {
   identity: {
     name: 'Riva',
+    /** Company name in the footer and legal pages. */
+    legalName: 'Riva Immobilier',
     /** Wordmark text; drawn in the display font with wide letter-spacing. */
     wordmark: 'RIVA',
     /** Short shoreline stroke under the wordmark (also the favicon's tail). */
@@ -67,6 +69,14 @@ export const brand = {
       echoPath: 'M0 104 C40 88 80 88 120 104 S200 120 240 104 S320 88 360 104 S440 120 480 104',
       /** The same wave without rooftops (no-results state). */
       flatPath: 'M0 80 C40 64 80 64 120 80 S200 96 240 80 S320 64 360 80 S440 96 480 80',
+      /**
+       * Long, low version across the whole page (footer, home hero edge): small waves either
+       * side of the Tangier skyline in the middle. Its own drawing area.
+       */
+      wide: {
+        viewBox: '0 0 1440 72',
+        path: 'M0 52 C30 44 60 44 90 52 S150 60 180 52 S240 44 270 52 S330 60 360 52 S420 44 450 52 S510 60 540 52 S590 46 604 52 L616 52 L616 36 L636 36 L636 28 L654 28 L654 40 L672 40 L672 20 L677 20 L677 10 L681 4 L685 10 L685 20 L690 20 L690 40 L702 40 Q714 22 726 40 L742 40 L742 30 L764 30 L764 24 L774 24 L774 30 L790 30 L790 42 L806 42 L806 32 L824 32 L824 52 L836 52 C856 60 876 60 896 52 S956 44 986 52 S1046 60 1076 52 S1136 44 1166 52 S1226 60 1256 52 S1316 44 1346 52 S1406 60 1440 52',
+      },
       strokeWidth: 1.5,
     },
   },
@@ -126,7 +136,10 @@ export const brand = {
   contact: {
     placeholder: true,
     phone: '+212 5 39 00 00 00',
+    /** Digits only, country code first (used in wa.me links). */
     whatsapp: '212600000000',
+    /** The same number as people read it. */
+    whatsappDisplay: '+212 6 00 00 00 00',
     email: 'hello@riva.example',
     offices: [
       { city: 'tangier', street: '00 Boulevard Pasteur', postalCode: '90000' },

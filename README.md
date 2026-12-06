@@ -12,6 +12,7 @@ Multilingual (EN / FR / AR) website for **Riva**, a small real estate agency wit
 - Node **22 or newer** (`.nvmrc` says 22; developed on Node 24)
 - npm (workspaces; do not use pnpm or yarn)
 - Git
+- Google Chrome (only for `npm run lighthouse`)
 
 ## Install and run (under 10 minutes)
 
@@ -31,16 +32,17 @@ npx -w @riva/web playwright install chromium
 
 ## Scripts (run from the repo root)
 
-| Script                | What it does                                                                    |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `npm run dev`         | Front end in development mode on http://localhost:3000                          |
-| `npm run build`       | Production build of the front end                                               |
-| `npm start`           | Serves the production build                                                     |
-| `npm run check`       | TypeScript + ESLint + Prettier check + brand check (must pass before a commit)  |
-| `npm run check:brand` | Fails if a raw colour, font name or px radius appears outside `brand.config.ts` |
-| `npm run format`      | Formats every file with Prettier                                                |
-| `npm test`            | Unit tests (Vitest + Testing Library, jsdom)                                    |
-| `npm run e2e`         | Builds, starts on port 3100 and runs Playwright + axe accessibility tests       |
+| Script                | What it does                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev`         | Front end in development mode on http://localhost:3000                                  |
+| `npm run build`       | Production build of the front end                                                       |
+| `npm start`           | Serves the production build                                                             |
+| `npm run check`       | TypeScript + ESLint + Prettier check + brand check (must pass before a commit)          |
+| `npm run check:brand` | Fails if a raw colour, font name or px radius appears outside `brand.config.ts`         |
+| `npm run format`      | Formats every file with Prettier                                                        |
+| `npm test`            | Unit tests (Vitest + Testing Library, jsdom)                                            |
+| `npm run e2e`         | Builds, starts on port 3100 and runs Playwright + axe accessibility tests               |
+| `npm run lighthouse`  | Builds, then Lighthouse (mobile) on /en, /fr, /ar; reports in `apps/web/.lighthouseci/` |
 
 ## Environment
 

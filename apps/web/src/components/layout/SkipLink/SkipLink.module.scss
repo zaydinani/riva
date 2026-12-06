@@ -1,0 +1,24 @@
+@use 'abstracts' as *;
+
+.skipLink {
+  position: fixed;
+  inset-block-start: space(3);
+  inset-inline-start: space(3);
+  z-index: z(skip-link);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  padding-inline: space(6);
+  background: color(accent);
+  color: color(on-accent);
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: none;
+  // Off screen until focused; transform only, so nothing moves around it.
+  transform: translateY(calc(-100% - #{space(6)}));
+  @include focus-ring(accent);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

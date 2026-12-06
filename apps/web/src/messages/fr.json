@@ -20,6 +20,67 @@
     "previous": "Précédent",
     "next": "Suivant"
   },
+  "layout": {
+    "skipToContent": "Aller au contenu",
+    "homeLabel": "Riva — accueil",
+    "language": "Langue",
+    "nav": {
+      "label": "Principal",
+      "buy": "Acheter",
+      "rent": "Louer",
+      "stays": "Courts séjours",
+      "about": "À propos",
+      "contact": "Contact"
+    },
+    "listProperty": "Confier votre bien",
+    "talkToAdvisor": "Parler à un conseiller",
+    "menu": {
+      "open": "Menu",
+      "close": "Fermer le menu",
+      "label": "Menu",
+      "whatsapp": "Nous écrire sur WhatsApp"
+    },
+    "whatsapp": {
+      "label": "Écrire à un conseiller sur WhatsApp",
+      "message": "Bonjour Riva, je souhaite parler à un conseiller.",
+      "messageWithReference": "Bonjour Riva, j’aimerais en savoir plus sur le bien {reference}."
+    },
+    "footer": {
+      "homeLabel": "Riva — accueil",
+      "promise": "Des logements à Tanger, Marrakech et Casablanca, présentés avec soin.",
+      "explore": "Explorer",
+      "newListings": "Nouveautés",
+      "agency": "Agence",
+      "aboutRiva": "À propos de Riva",
+      "team": "L’équipe",
+      "howWeWork": "Notre méthode",
+      "questions": "Questions",
+      "contact": "Contact",
+      "office": "{street}, {city}",
+      "whatsapp": "WhatsApp",
+      "days": {
+        "monFri": "Lun–ven",
+        "sat": "Sam"
+      },
+      "copyright": "© {year} {company}, Maroc",
+      "legal": "Informations légales",
+      "legalLinks": {
+        "privacy": "Confidentialité",
+        "terms": "Conditions",
+        "stayTerms": "Conditions de séjour",
+        "cookies": "Cookies",
+        "accessibility": "Accessibilité",
+        "notice": "Mentions légales"
+      }
+    },
+    "cookies": {
+      "title": "Cookies",
+      "text": "Nous n’utilisons que les cookies nécessaires au site, comme celui de votre langue. Si nous ajoutons un jour une mesure d’audience, elle attendra votre accord.",
+      "policy": "Politique cookies",
+      "accept": "Accepter",
+      "refuse": "Refuser"
+    }
+  },
   "setup": {
     "eyebrow": "Site en construction",
     "title": "Des logements partout au <em>Maroc</em>",
@@ -80,7 +141,8 @@
       "disclosure": "Accordéon et onglets",
       "feedback": "Messages",
       "loading": "Chargement et état vide",
-      "media": "Images et prix"
+      "media": "Images et prix",
+      "header": "En-tête sur la photo d’accueil"
     },
     "button": {
       "primary": "Demander une visite",
@@ -147,6 +209,7 @@
       "home": "Accueil",
       "properties": "Biens",
       "current": "Appartement vue mer"
-    }
+    },
+    "headerNote": "Aperçu seulement : la page d’accueil utilisera cette version sur sa grande photo (étape 5)."
   }
 }

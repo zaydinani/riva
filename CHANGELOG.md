@@ -2,6 +2,23 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.4.0] — 2026-12-06 — Step 4: header, footer and layout
+
+### Added
+
+- Layout components: `SkipLink`, `Header` (default and over-the-hero versions), `MobileMenu`, `LanguageSwitcher`, `Footer`, `WhatsAppButton`, `CookieBanner`.
+- Every page now has the skip link, header, one `<main id="main">`, footer, floating WhatsApp button and cookie notice.
+- Link lists in `src/config/navigation.ts`; `lib/contact/whatsapp.ts` (wa.me links) and `lib/consent/consent.ts` (cookie answer).
+- Header, menu, footer and cookie texts in English, French and Arabic.
+- `Shoreline` variant `wide`; `brand.config.ts` fields `identity.legalName` and `contact.whatsappDisplay`.
+- `npm run lighthouse` (`@lhci/cli`): mobile scores for /en, /fr and /ar.
+- Tests: unit tests for each layout component and the link/WhatsApp helpers; e2e for the skip link, keyboard order, phone menu, language switch, WhatsApp side in LTR/RTL, cookie notice, axe and no sideways scroll at 360/768/1440 in each language.
+
+### Changed
+
+- The setup and kit pages render inside the layout's `<main>`; the kit shows the header over a dark photo area.
+- Playwright starts with an answered cookie notice.
+
 ## [0.3.0] — 2026-12-06 — Step 3: component kit
 
 ### Added
