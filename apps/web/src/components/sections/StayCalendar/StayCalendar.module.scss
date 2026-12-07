@@ -1,0 +1,175 @@
+@use 'abstracts' as *;
+
+.stayCalendarHint {
+  @include numbers;
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.stayCalendarNav {
+  display: flex;
+  justify-content: flex-end;
+  gap: space(2);
+  margin-block-end: space(2);
+}
+
+.stayCalendarNavButton {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  border: line(border);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  cursor: pointer;
+
+  &:disabled {
+    color: color(border);
+    cursor: default;
+  }
+
+  @include on-hover {
+    &:hover:not(:disabled) {
+      border-color: color(accent);
+    }
+  }
+}
+
+.stayCalendarMonths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stayCalendarMonth {
+  margin: 0 0 space(4);
+  font-family: font(display);
+  font-size: text-size(xl);
+  text-transform: capitalize;
+}
+
+.stayCalendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: rem(2px);
+}
+
+.stayCalendarDow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: space(8);
+  color: color(muted);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stayCalendarDay {
+  @include numbers;
+  @include focus-ring;
+  block-size: rem(48px);
+  padding: 0;
+  border: 0;
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  font-size: text-size(base);
+  font-weight: 600;
+  cursor: pointer;
+
+  @include on-hover {
+    &:hover:not(:disabled) {
+      outline: var(--border-width) solid color(accent);
+      outline-offset: calc(var(--border-width) * -1);
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+// Past days: faded; the date stays readable in the label.
+.stayCalendarDayOff {
+  color: color(muted);
+  opacity: 0.5;
+}
+
+.stayCalendarDayBooked {
+  background: color(surface);
+  color: color(muted);
+  text-decoration: line-through;
+}
+
+.stayCalendarDayIn {
+  background: color(accent, 0.12);
+  color: color(accent);
+}
+
+.stayCalendarDayEnd {
+  background: color(accent);
+  color: color(on-accent);
+}
+
+.stayCalendarKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(3) space(6);
+  margin-block-start: space(5);
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.stayCalendarKeyItem {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+}
+
+.stayCalendarSwatch {
+  display: inline-block;
+  inline-size: rem(14px);
+  block-size: rem(14px);
+  border: line(border);
+}
+
+.stayCalendarSwatchYours {
+  border-color: color(accent);
+  background: color(accent);
+}
+
+.stayCalendarSwatchBooked {
+  background: color(surface);
+}
+
+.stayCalendarClear {
+  @include touch-target;
+  @include focus-ring;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+
+  &:disabled {
+    color: color(muted);
+    cursor: default;
+  }
+}

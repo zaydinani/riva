@@ -596,5 +596,290 @@
       "text": "Something went wrong on our side. Try again, or message an advisor on WhatsApp.",
       "retry": "Try again"
     }
+  },
+  "levels": {
+    "basement": "Basement",
+    "ground": "Ground floor",
+    "first": "First floor",
+    "second": "Second floor",
+    "apartment": "Apartment",
+    "roof": "Roof terrace"
+  },
+  "rooms": {
+    "facade": "Front of the house",
+    "entrance": "Entrance",
+    "living-room": "Living room",
+    "kitchen": "Kitchen",
+    "dining": "Dining room",
+    "bedroom": "Main bedroom",
+    "bathroom": "Bathroom",
+    "terrace": "Terrace",
+    "roof-terrace": "Roof terrace",
+    "balcony": "Balcony",
+    "courtyard": "Courtyard",
+    "pool": "Pool",
+    "garden": "Garden",
+    "view": "The view"
+  },
+  "places": {
+    "beach": "Beach",
+    "medina": "Old town (medina)",
+    "school": "International school",
+    "supermarket": "Supermarket",
+    "station": "Train station",
+    "airport": "Airport",
+    "park": "Park",
+    "corniche": "Corniche",
+    "golf": "Golf course",
+    "tram": "Tram stop"
+  },
+  "amenities": {
+    "groups": {
+      "inside": "Inside",
+      "outside": "Outside",
+      "services": "Services and security"
+    },
+    "fitted-kitchen": "Fitted kitchen",
+    "air-con": "Air conditioning",
+    "central-heating": "Central heating",
+    "fireplace": "Fireplace",
+    "double-glazing": "Double glazing",
+    "laundry": "Laundry room",
+    "washing-machine": "Washing machine",
+    "storage": "Storage room",
+    "wifi": "Wi-Fi",
+    "linen": "Towels and bed linen",
+    "furnished": "Furnished",
+    "workspace": "Desk for working",
+    "pool": "Pool",
+    "garden": "Garden",
+    "terrace": "Terrace",
+    "roof-terrace": "Roof terrace",
+    "balcony": "Balcony",
+    "sea-view": "Sea view",
+    "barbecue": "Barbecue area",
+    "outdoor-shower": "Outdoor shower",
+    "outdoor-dining": "Outdoor dining",
+    "sun-loungers": "Sun loungers",
+    "garage": "Garage",
+    "parking": "Parking",
+    "lift": "Lift",
+    "gated": "Gated entrance",
+    "alarm": "Alarm system",
+    "guard": "Guard",
+    "concierge": "Concierge",
+    "solar-water": "Solar water heater",
+    "fibre": "Fibre internet",
+    "water-tank": "Water tank"
+  },
+  "advisorRoles": {
+    "sales": "Sales",
+    "rentals": "Rentals",
+    "stays": "Short stays"
+  },
+  "property": {
+    "crumb": {
+      "buy": "Buy",
+      "rent": "Rent",
+      "stay": "Short stays"
+    },
+    "share": {
+      "label": "Share",
+      "aria": "Share this home",
+      "copied": "Link copied",
+      "failed": "Copy the link from the address bar"
+    },
+    "gallery": {
+      "label": "Photos of the home",
+      "all": "{count, plural, one {The photo} other {All # photos}}",
+      "plans": "Floor plans",
+      "caption": "Photo · {room}",
+      "alt": "{room}, {title}",
+      "dialog": "Photos: {title}",
+      "close": "Close the photos",
+      "position": "{index} of {count}",
+      "previous": "Previous photo",
+      "next": "Next photo"
+    },
+    "ref": "Ref. {ref}",
+    "summary": {
+      "perM2": "{price} / m² · price in writing, {date}",
+      "rentCharges": "{charges} charges a month · deposit {months}",
+      "rentIncluded": "Charges included · deposit {months}",
+      "stayFor": "per night, for up to {count, plural, one {# guest} other {# guests}}",
+      "visited": "Visited and photographed by {advisor}, {date} · replies in about {minutes, plural, =60 {an hour} other {# min}}"
+    },
+    "facts": {
+      "label": "Key facts",
+      "area": "Living space",
+      "plot": "Plot",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "floors": "Floors",
+      "built": "Built",
+      "guests": "Guests",
+      "inside": "Inside",
+      "pool": "Pool",
+      "private": "Private",
+      "minStay": "Minimum stay",
+      "deposit": "Deposit",
+      "charges": "Charges a month",
+      "included": "Included",
+      "minLease": "Minimum lease",
+      "availableFrom": "Available from",
+      "shared": "Shared"
+    },
+    "months": "{count, plural, one {# month} other {# months}}",
+    "about": {
+      "home": "About this home",
+      "stay": "About this <em>stay</em>"
+    },
+    "amenities": {
+      "features": "Features",
+      "included": "What’s <em>included</em>"
+    },
+    "plans": {
+      "title": "Floor plans",
+      "label": "Floor plan: {name}"
+    },
+    "location": {
+      "home": "Location",
+      "stay": "Where it <em>is</em>",
+      "noteViewing": "Approximate area · exact address once your viewing is booked",
+      "noteBooking": "Approximate area · exact address once your booking is confirmed",
+      "map": "Map of the approximate area of the home",
+      "km": "{km} km",
+      "drive": "{minutes} min drive",
+      "walk": "{minutes} min walk",
+      "named": "{place}, {name}"
+    },
+    "advisor": {
+      "forHome": "Your advisor for this home",
+      "languages": "Speaks {languages}"
+    },
+    "viewing": {
+      "title": "Book a viewing",
+      "text": "Six days a week. We confirm on WhatsApp within the hour.",
+      "day": "Day",
+      "time": "Time",
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "submit": "Request {slot}",
+      "slot": "{day}, {time}",
+      "whatsapp": "Ask {advisor} on WhatsApp",
+      "whatsappMessage": "Hello, I would like to visit {title} ({ref}).",
+      "video": "Abroad? Ask for a video viewing.",
+      "success": "Thank you, {name}. {advisor} will confirm {slot} on WhatsApp within the hour.",
+      "errors": {
+        "name": "Write your name.",
+        "phone": "Write a phone number we can reach on WhatsApp.",
+        "slot": "Choose a day and a time.",
+        "failed": "The request could not be sent. Try again, or message us on WhatsApp."
+      }
+    },
+    "brochure": {
+      "text": "The price, the fees and the plans in one PDF, by email.",
+      "open": "Send me the details",
+      "email": "Email address",
+      "submit": "Send",
+      "success": "Thank you. The details are on their way to {email}.",
+      "errors": {
+        "email": "Write a valid email address.",
+        "failed": "It could not be sent. Try again in a moment."
+      }
+    },
+    "calendar": {
+      "title": "Choose your <em>dates</em>",
+      "pickIn": "Pick your check-in day",
+      "pickOut": "Now pick your check-out day ({count, plural, one {# night} other {# nights}} minimum)",
+      "range": "{count, plural, one {# night} other {# nights}} · {from} to {to}",
+      "previous": "Previous months",
+      "next": "Next months",
+      "yours": "Your stay",
+      "booked": "Booked",
+      "free": "Free",
+      "clear": "Clear dates",
+      "dayBooked": "{date}, booked",
+      "dayOff": "{date}, not available",
+      "tooShort": "Stays here are at least {count, plural, one {# night} other {# nights}}.",
+      "overlaps": "Some nights in between are booked. Pick another check-out day."
+    },
+    "booking": {
+      "label": "Book this stay",
+      "minimum": "Minimum {count, plural, one {# night} other {# nights}} · cleaning included in the total",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "addDate": "Add date",
+      "guests": "Guests",
+      "fewer": "One guest fewer",
+      "more": "One guest more",
+      "nights": "{price} × {count, plural, one {# night} other {# nights}}",
+      "cleaning": "Cleaning, once",
+      "agencyFee": "Agency fee",
+      "none": "None",
+      "total": "Total",
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "submit": "Request to book",
+      "whatsapp": "Ask {advisor} on WhatsApp",
+      "whatsappMessage": "Hello, I would like to stay at {title} ({ref}).",
+      "whatsappDates": "Hello, I would like to stay at {title} ({ref}) from {from} to {to}, {count, plural, one {# guest} other {# guests}}.",
+      "payNothing": "You pay nothing now. {advisor} confirms the dates within the hour, then sends the payment details.",
+      "success": "Thank you, {name}. {advisor} will confirm {from} to {to} on WhatsApp within the hour.",
+      "errors": {
+        "dates": "Choose your dates in the calendar first.",
+        "name": "Write your name.",
+        "phone": "Write a phone number we can reach on WhatsApp.",
+        "failed": "The request could not be sent. Try again, or message us on WhatsApp."
+      }
+    },
+    "rules": {
+      "title": "House <em>rules</em>",
+      "checkIn": "Check-in from {time}",
+      "checkInNote": "{advisor} meets you with the keys",
+      "checkOut": "Check-out by {time}",
+      "checkOutNote": "Late check-out on request",
+      "noParties": "No parties or events",
+      "noPartiesNote": "Quiet after 23:00, neighbours close by",
+      "smokingOutside": "No smoking inside",
+      "smokingOutsideNote": "Fine on the terrace and in the garden",
+      "noSmoking": "No smoking",
+      "petsNo": "No pets",
+      "petsOnRequest": "Pets on request",
+      "petsOnRequestNote": "Ask before you book",
+      "petsYes": "Pets welcome",
+      "guests": "Up to {count, plural, one {# guest} other {# guests}}",
+      "children": "Children and babies welcome, cot available",
+      "noChildren": "Not suited to young children"
+    },
+    "cancellation": {
+      "title": "If your plans <em>change</em>",
+      "free": "Free cancellation up to 14 days before you arrive.",
+      "half": "Between 14 and 7 days: half of the stay is refunded.",
+      "late": "Less than 7 days: the first night is kept, the rest is refunded.",
+      "deposit": "A deposit of {amount} is held on arrival and returned at check-out after a walk-through with you."
+    },
+    "similar": {
+      "eyebrow": {
+        "buy": "Also for sale",
+        "rent": "Also to rent",
+        "stay": "Short stays"
+      },
+      "title": {
+        "buy": "Similar <em>homes</em>",
+        "rent": "Similar <em>homes</em>",
+        "stay": "Other places to <em>stay</em>"
+      },
+      "all": {
+        "buy": "All homes for sale",
+        "rent": "All homes to rent",
+        "stay": "All short stays"
+      }
+    },
+    "meta": {
+      "title": "{title}, {city} · {mode}",
+      "facts": "{facts}."
+    },
+    "trap": "Leave this field empty"
   }
 }

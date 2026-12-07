@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   getAgencyNumbers,
   getFeaturedListings,
+  getListingPage,
+  getListingPageById,
   getListings,
+  getListingSlugs,
   getNewestListing,
+  getSimilarListings,
   getStaysByCity,
   listingHref,
   localize,
@@ -42,5 +46,31 @@ describe('listings data', () => {
     expect(listingHref({ slug: 'beach-apartment-tangier' })).toBe(
       '/properties/beach-apartment-tangier',
     );
+  });
+
+  it('gives every home its page, its figures and its advisor', async () => {
+    const slugs = await getListingSlugs();
+    expect(slugs).toHaveLength((await getListings()).length);
+    for (const slug of slugs) {
+      const page = await getListingPage(slug);
+      expect(page?.listing.slug).toBe(slug);
+      const needs = { buy: 'sale', rent: 'rent', stay: 'stay' } as const;
+      expect(page?.details[needs[page.listing.mode]]).toBeDefined();
+      expect(page?.advisor.name).toBe(page?.listing.visit.advisor);
+      expect((await getListingPageById(page!.listing.id))?.listing.slug).toBe(slug);
+    }
+    expect(await getListingPage('nope')).toBeUndefined();
+  });
+
+  it('suggests other homes with the same offer, same city first', async () => {
+    const page = await getListingPage('villa-pool-strait-view-tangier');
+    const similar = await getSimilarListings(page!.listing);
+    expect(similar.length).toBeGreaterThan(0);
+    expect(similar.length).toBeLessThanOrEqual(3);
+    expect(similar.every((other) => other.mode === 'buy' && other.id !== page!.listing.id)).toBe(
+      true,
+    );
+    expect(similar.every((other) => !['sold', 'rented'].includes(other.status))).toBe(true);
+    expect(similar[0]!.city).toBe('tangier');
   });
 });

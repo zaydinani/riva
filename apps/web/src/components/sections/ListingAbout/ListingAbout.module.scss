@@ -1,0 +1,15 @@
+@use 'abstracts' as *;
+
+.listingAbout {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  max-inline-size: rem(700px);
+  color: color(text);
+  font-size: text-size(md);
+  line-height: 1.75;
+
+  p {
+    margin: 0;
+  }
+}

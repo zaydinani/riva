@@ -1,14 +1,29 @@
 import { z } from 'zod';
 import { routing, type Locale } from '@/i18n/routing';
 import {
+  amenityValues,
   cityValues,
   featureValues,
+  levelValues,
   listingStatusValues,
   modeValues,
+  placeValues,
   propertyTypeValues,
+  roomValues,
+  type Amenity,
 } from './vocabulary';
 
-export type { City, Feature, ListingStatus, Mode, PropertyType } from './vocabulary';
+export type {
+  Amenity,
+  City,
+  Feature,
+  Level,
+  ListingStatus,
+  Mode,
+  Place,
+  PropertyType,
+  Room,
+} from './vocabulary';
 
 /** One text in every language of the site. */
 export const localizedSchema = z.object(
@@ -26,6 +41,10 @@ export const propertyTypeSchema = z.enum(propertyTypeValues);
 export const featureSchema = z.enum(featureValues);
 
 export const listingStatusSchema = z.enum(listingStatusValues);
+export const amenitySchema = z.enum(amenityValues as [Amenity, ...Amenity[]]);
+export const roomSchema = z.enum(roomValues);
+export const placeSchema = z.enum(placeValues);
+export const levelSchema = z.enum(levelValues);
 
 /**
  * A home on the site. Prices are whole dirhams: the sale price, the rent per month or the
@@ -54,7 +73,8 @@ export const listingSchema = z
     /** Plot size in m² (houses with land around them). */
     plot: z.number().int().positive().optional(),
     features: z.array(featureSchema).default([]),
-    photoCount: z.number().int().positive(),
+    /** The other photos, after `photo`, by what they show (captions come from `rooms.*`). */
+    gallery: z.array(roomSchema).min(4),
     hasVideo: z.boolean().default(false),
     /** Who from the agency visited and measured the home, and when. */
     visit: z.object({ advisor: z.string().min(1), date: z.iso.date() }),
@@ -65,8 +85,10 @@ export const listingSchema = z
     }),
     /** One short highlight for cards ("Wi-Fi", "Pool"). */
     highlight: localizedSchema.optional(),
-    /** Names of the floor plans drawn by the agency, in order. */
-    floorPlans: z.array(localizedSchema).default([]),
+    /** Floor plans drawn by the agency, in order: level and its area in m². */
+    floorPlans: z
+      .array(z.object({ level: levelSchema, area: z.number().int().positive() }))
+      .default([]),
     /** Shown in "Chosen this month" on the home page. */
     featured: z.boolean().default(false),
     /** ISO date the home went online. */
@@ -80,6 +102,76 @@ export const listingSchema = z
   });
 
 export type Listing = z.infer<typeof listingSchema>;
+
+const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
+/** Everything a home's own page shows beyond its card. One per listing, keyed by listing id. */
+export const listingDetailsSchema = z.object({
+  /** Paragraphs of "About this home". */
+  description: z.array(localizedSchema).min(1).max(4),
+  /** Amenities listed under Features / What's included, each with an optional detail line. */
+  amenities: z.array(z.object({ id: amenitySchema, note: localizedSchema.optional() })).min(3),
+  /** Places near the home, by car or on foot; `name` when it has a proper name. */
+  nearby: z
+    .array(
+      z.object({
+        place: placeSchema,
+        name: localizedSchema.optional(),
+        km: z.number().positive().max(100).optional(),
+        minutes: z.number().int().positive().max(120),
+        by: z.enum(['drive', 'walk']),
+      }),
+    )
+    .min(2)
+    .max(8),
+  /** Sales: year built and number of floors. */
+  sale: z
+    .object({
+      yearBuilt: z.number().int().min(1800).max(2100).optional(),
+      floors: z.number().int().positive().optional(),
+    })
+    .optional(),
+  /** Long-term rentals. `charges` per month in MAD (0 = included). */
+  rent: z
+    .object({
+      depositMonths: z.number().int().min(0).max(6),
+      charges: z.number().int().min(0),
+      minLeaseMonths: z.number().int().positive(),
+      availableFrom: z.iso.date(),
+    })
+    .optional(),
+  /** Short stays: rules, fees and the nights already booked. */
+  stay: z
+    .object({
+      minNights: z.number().int().positive(),
+      cleaningFee: z.number().int().min(0),
+      deposit: z.number().int().min(0),
+      checkIn: timeSchema,
+      checkOut: timeSchema,
+      pets: z.enum(['no', 'on-request', 'yes']),
+      smoking: z.enum(['no', 'outside']),
+      parties: z.boolean(),
+      /** Whether the pool (if any) is the guests' own or shared with neighbours. */
+      pool: z.enum(['private', 'shared']).optional(),
+      children: z.boolean(),
+      bookedNights: z.array(z.iso.date()).default([]),
+    })
+    .optional(),
+});
+export type ListingDetails = z.infer<typeof listingDetailsSchema>;
+
+/** A team member who visits homes and answers visitors. */
+export const advisorSchema = z.object({
+  /** First name, as used in `visit.advisor`. */
+  name: z.string().min(1),
+  fullName: z.string().min(1),
+  role: z.enum(['sales', 'rentals', 'stays']),
+  languages: z.array(z.enum(['ar', 'fr', 'en', 'es'])).min(1),
+  /** Usual WhatsApp reply time, in minutes. */
+  replyMinutes: z.number().int().positive(),
+  placeholder: z.boolean().default(false),
+});
+export type Advisor = z.infer<typeof advisorSchema>;
 
 /** The agency's numbers shown on the home page (template values until the owner sends them). */
 export const agencyNumbersSchema = z.object({

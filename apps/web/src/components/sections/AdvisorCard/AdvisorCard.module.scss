@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+.advisorCard {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+
+.advisorCardInitial {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: rem(64px);
+  block-size: rem(64px);
+  background: color(accent);
+  color: color(on-accent);
+  font-family: font(display);
+  font-size: text-size(2xl);
+}
+
+.advisorCardCompact .advisorCardInitial {
+  inline-size: rem(48px);
+  block-size: rem(48px);
+  font-size: text-size(xl);
+}
+
+.advisorCardText {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  min-inline-size: 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.advisorCardName {
+  font-family: font(display);
+  font-size: text-size(xl);
+}
+
+.advisorCardCompact .advisorCardName {
+  font-family: font(text);
+  font-size: text-size(base);
+  font-weight: 600;
+}
+
+.advisorCardRole {
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.advisorCardLanguages {
+  color: color(accent);
+  font-size: text-size(xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.advisorCardHidden {
+  @include visually-hidden;
+}

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { listings } from '@/content/listings';
+import { photoTotal } from '@/lib/data/listingText';
 import { listingSchema } from '@/lib/data/schemas';
 import { renderWithIntl } from '../../../../tests/utils/renderWithIntl';
 import { ListingCard } from './ListingCard';
@@ -26,7 +27,7 @@ describe('ListingCard', () => {
       '420 m²',
       '1,100 m² plot',
     ]);
-    expect(screen.getByText('24 photos')).toBeInTheDocument();
+    expect(screen.getByText(`${photoTotal(villa)} photos`)).toBeInTheDocument();
     expect(screen.getByText('Video')).toBeInTheDocument();
     expect(screen.getByText(/Visited by Omar, 18 Nov 2026/)).toBeInTheDocument();
   });

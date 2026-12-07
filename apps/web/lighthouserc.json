@@ -10,7 +10,16 @@
         "http://localhost:3100/ar",
         "http://localhost:3100/en/properties",
         "http://localhost:3100/fr/properties",
-        "http://localhost:3100/ar/properties"
+        "http://localhost:3100/ar/properties",
+        "http://localhost:3100/en/properties/villa-pool-strait-view-tangier",
+        "http://localhost:3100/fr/properties/villa-pool-strait-view-tangier",
+        "http://localhost:3100/ar/properties/villa-pool-strait-view-tangier",
+        "http://localhost:3100/en/properties/furnished-penthouse-roof-terrace-casablanca",
+        "http://localhost:3100/fr/properties/furnished-penthouse-roof-terrace-casablanca",
+        "http://localhost:3100/ar/properties/furnished-penthouse-roof-terrace-casablanca",
+        "http://localhost:3100/en/properties/family-villa-pool-marrakech",
+        "http://localhost:3100/fr/properties/family-villa-pool-marrakech",
+        "http://localhost:3100/ar/properties/family-villa-pool-marrakech"
       ],
       "numberOfRuns": 3,
       "settings": {

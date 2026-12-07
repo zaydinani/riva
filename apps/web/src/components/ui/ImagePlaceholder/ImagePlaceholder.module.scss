@@ -19,6 +19,10 @@
   text-transform: uppercase;
 }
 
+.imagePlaceholderCaptionTop {
+  inset-block: space(3) auto;
+}
+
 :lang(ar) .imagePlaceholderCaption {
   font-size: text-size(xs);
   letter-spacing: 0;

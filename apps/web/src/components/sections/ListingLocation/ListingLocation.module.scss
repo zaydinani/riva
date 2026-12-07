@@ -1,0 +1,76 @@
+@use 'abstracts' as *;
+
+.listingLocationMap {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: line(border);
+  background: color(surface);
+
+  @include mq(md) {
+    aspect-ratio: 16 / 8;
+  }
+}
+
+.listingLocationCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: z(base);
+}
+
+// Over the map, above Leaflet's own layers.
+.listingLocationNote {
+  position: absolute;
+  inset-block-end: space(3);
+  inset-inline-start: space(3);
+  z-index: z(overlay);
+  max-inline-size: calc(100% - #{space(6)});
+  margin: 0;
+  padding: space(2) space(3);
+  background: color(page);
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.listingLocationList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: space(10);
+  margin: space(6) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.listingLocationItem {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+  padding-block: space(4);
+  border-block-end: line(border);
+}
+
+.listingLocationPlace {
+  flex: 1;
+  font-size: text-size(base);
+}
+
+.listingLocationKm {
+  @include numbers;
+  font-size: text-size(sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.listingLocationTime {
+  @include numbers;
+  min-inline-size: rem(96px);
+  color: color(muted);
+  font-size: text-size(sm);
+  text-align: end;
+  white-space: nowrap;
+}

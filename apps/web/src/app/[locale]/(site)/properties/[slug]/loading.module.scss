@@ -1,0 +1,9 @@
+@use 'abstracts' as *;
+
+.propertyLoading {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  padding-block: space(16) space(20);
+}

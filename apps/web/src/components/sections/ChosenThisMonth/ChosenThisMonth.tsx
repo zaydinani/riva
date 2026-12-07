@@ -30,6 +30,7 @@ export function ChosenThisMonth({ listings }: ChosenThisMonthProps) {
   const tCities = useTranslations('cities');
   const tModes = useTranslations('listingModes');
   const tUnits = useTranslations('units');
+  const tLevels = useTranslations('levels');
   const locale = useLocale() as Locale;
   const [activeId, setActiveId] = useState(listings[0]?.id);
   const home = listings.find((listing) => listing.id === activeId);
@@ -119,12 +120,12 @@ export function ChosenThisMonth({ listings }: ChosenThisMonthProps) {
           {home.floorPlans.length > 0 && (
             <ul className={styles.chosenPlans}>
               {home.floorPlans.map((plan) => (
-                <li key={plan.en} className={styles.chosenPlan}>
+                <li key={plan.level} className={styles.chosenPlan}>
                   <div className={styles.chosenPlanFrame}>
-                    <FloorPlan label={t('plan', { name: localize(plan, locale) })} />
+                    <FloorPlan label={t('plan', { name: tLevels(plan.level) })} />
                   </div>
                   <span className={styles.chosenPlanName} aria-hidden="true">
-                    {localize(plan, locale)}
+                    {tLevels(plan.level)}
                   </span>
                 </li>
               ))}

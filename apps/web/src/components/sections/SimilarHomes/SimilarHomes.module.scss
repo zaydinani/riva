@@ -1,0 +1,58 @@
+@use 'abstracts' as *;
+
+.similarHomes {
+  padding-block: space(20);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(24) space(24);
+  }
+}
+
+.similarHomesInner {
+  @include container;
+}
+
+.similarHomesHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+  margin-block-end: space(10);
+
+  @include mq(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: space(12);
+  }
+}
+
+.similarHomesAll {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  color: color(accent);
+  font-size: text-size(sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.similarHomesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

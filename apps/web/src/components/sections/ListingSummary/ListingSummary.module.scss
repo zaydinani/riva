@@ -1,0 +1,143 @@
+@use 'abstracts' as *;
+
+.listingSummary {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  padding-block-start: space(10);
+
+  @include mq(lg) {
+    gap: space(10);
+    padding-block-start: space(14);
+  }
+}
+
+// Title on the start side, price on the end side from 1024px; stacked before.
+.listingSummaryHead {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+
+  @include mq(lg) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: space(16);
+  }
+}
+
+.listingSummaryTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  max-inline-size: rem(820px);
+}
+
+.listingSummaryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2) space(4);
+  margin: 0;
+}
+
+.listingSummaryCity {
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.listingSummaryRef {
+  @include numbers;
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+// 64px in the design: a little under the page H1 step.
+.listingSummaryTitle {
+  @include mq(lg) {
+    font-size: rem(64px);
+  }
+}
+
+.listingSummaryVisit {
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(base);
+}
+
+.listingSummaryPrice {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  flex: none;
+
+  @include mq(lg) {
+    align-items: flex-end;
+    text-align: end;
+  }
+}
+
+.listingSummaryAmount {
+  font-size: rem(34px);
+  line-height: 1;
+
+  @include mq(lg) {
+    font-size: rem(44px);
+  }
+}
+
+.listingSummaryNote {
+  @include numbers;
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+// Two columns on phones, three on tablets, one row from 1024px.
+.listingSummaryFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block-start: line(text);
+  border-block-end: line(border);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.listingSummaryFact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: space(1);
+  padding-block: space(5);
+  padding-inline-end: space(4);
+
+  @include mq(lg) {
+    padding-block: rem(28px);
+
+    & + & {
+      padding-inline-start: space(6);
+      border-inline-start: line(border);
+    }
+  }
+}
+
+.listingSummaryFactValue {
+  @include numbers;
+  margin: 0;
+  font-size: rem(22px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.listingSummaryFactLabel {
+  color: color(muted);
+  font-size: text-size(sm);
+}
