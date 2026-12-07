@@ -881,5 +881,141 @@
       "facts": "{facts}."
     },
     "trap": "Laissez ce champ vide"
+  },
+  "findHome": {
+    "meta": {
+      "title": "Trouvez-moi un bien · Dites-nous ce qu’il vous faut",
+      "description": "Acheter, louer ou séjourner à Tanger, Marrakech ou Casablanca ? Décrivez votre projet en trois étapes et un conseiller vous envoie les biens qui correspondent."
+    },
+    "intro": {
+      "eyebrow": "Trouvez-moi un bien",
+      "title": "Dites-nous ce qu’il vous <em>faut</em>",
+      "text": "Tous les biens que nous connaissons ne sont pas en ligne. Décrivez celui que vous cherchez : un conseiller de votre ville s’en occupe, y compris parmi les biens que les propriétaires n’ont pas encore publiés.",
+      "howTitle": "Comment ça marche",
+      "how": {
+        "one": {
+          "title": "Vous nous écrivez",
+          "text": "Trois étapes courtes : quoi, où et quel budget, comment vous joindre."
+        },
+        "two": {
+          "title": "Un conseiller la lit",
+          "text": "Le jour même, dans la ville choisie."
+        },
+        "three": {
+          "title": "Nous vous envoyons des biens",
+          "text": "Des biens visités par nos soins, sur WhatsApp ou par e-mail."
+        },
+        "four": {
+          "title": "Vous visitez",
+          "text": "Avec le conseiller, le jour qui vous convient."
+        }
+      },
+      "quote": "La moitié de nos ventes commence par une demande comme celle-ci. Dites-nous ce qui compte, nous cherchons pour vous.",
+      "quoteName": "Yasmine El Amrani",
+      "quoteRole": "Fondatrice de Riva"
+    },
+    "form": {
+      "label": "Votre demande",
+      "progress": "Étape {step} sur {count}",
+      "steps": {
+        "what": "Quoi",
+        "where": "Où et quel budget",
+        "contact": "Comment vous joindre",
+        "review": "Vérifier et envoyer"
+      },
+      "mode": "Je souhaite",
+      "modes": {
+        "buy": "Acheter",
+        "rent": "Louer à l’année",
+        "stay": "Réserver un court séjour"
+      },
+      "types": "Type de bien",
+      "typesHint": "Laissez vide pour tous les types.",
+      "bedrooms": "Chambres",
+      "bedroomsAny": "Peu importe",
+      "bedroomsAtLeast": "Au moins {count, plural, one {# chambre} other {# chambres}}",
+      "cities": "Ville",
+      "citiesHint": "Une ou plusieurs.",
+      "budget": {
+        "buy": "Budget",
+        "rent": "Budget par mois",
+        "stay": "Budget par nuit"
+      },
+      "budgetHint": "En dirhams. Laissez un champ vide pour ne pas fixer de limite.",
+      "budgetMin": "De",
+      "budgetMax": "Jusqu’à",
+      "budgetAny": "Libre",
+      "budgetMinAria": "Budget le plus bas",
+      "budgetMaxAria": "Budget le plus haut",
+      "mustHaves": "Indispensables",
+      "mustHavesHint": "Seulement ce dont vous ne pouvez pas vous passer.",
+      "timing": "Quand",
+      "timings": {
+        "now": "Dès que possible",
+        "3-months": "D’ici 3 mois",
+        "6-months": "D’ici 6 mois",
+        "flexible": "Rien ne presse"
+      },
+      "name": "Votre nom",
+      "phone": "Téléphone ou WhatsApp",
+      "email": "E-mail",
+      "language": "Nous vous répondons en",
+      "languages": {
+        "en": "anglais",
+        "fr": "français",
+        "ar": "arabe",
+        "es": "espagnol"
+      },
+      "notes": "Autre chose ?",
+      "notesHint": "Une rue que vous aimez, une école à proximité, une date d’emménagement…",
+      "newListings": "Envoyez-moi les nouveaux biens qui correspondent dès leur mise en ligne",
+      "consent": "J’accepte que Riva me contacte au sujet de cette demande.",
+      "privacy": "Politique de confidentialité",
+      "next": "Continuer",
+      "back": "Retour",
+      "reviewText": "Vérifiez vos réponses, puis envoyez. Un conseiller lit chaque demande le jour même.",
+      "edit": "Modifier",
+      "editStep": "Modifier : {step}",
+      "any": "Peu importe",
+      "none": "Aucun",
+      "noLimit": "Sans limite",
+      "budgetRange": "De {min} à {max}",
+      "budgetFrom": "À partir de {min}",
+      "budgetUpTo": "Jusqu’à {max}",
+      "newListingsYes": "Oui, envoyez-moi les nouveaux biens",
+      "newListingsNo": "Pas de nouveaux biens par message",
+      "submit": "Envoyer ma demande",
+      "trap": "Laissez ce champ vide",
+      "errors": {
+        "mode": "Choisissez acheter, louer ou court séjour.",
+        "cities": "Choisissez au moins une ville.",
+        "budget": "Indiquez des montants entiers, le premier plus bas que le second.",
+        "timing": "Indiquez quand il vous faut le bien.",
+        "name": "Indiquez votre nom.",
+        "phone": "Indiquez un numéro joignable sur WhatsApp.",
+        "email": "Indiquez une adresse e-mail valide, ou laissez le champ vide.",
+        "language": "Choisissez une langue.",
+        "notes": "Restez sous 1 000 caractères.",
+        "consent": "Nous avons besoin de votre accord pour vous contacter.",
+        "summary": "Certaines réponses sont à revoir.",
+        "failed": "La demande n’a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp."
+      },
+      "reviewNewListings": "Nouveaux biens",
+      "notGiven": "Non renseigné"
+    },
+    "success": {
+      "title": "Merci, {name}.",
+      "titleAnonymous": "Merci.",
+      "text": "Un conseiller lit votre demande aujourd’hui et vous envoie les premiers biens qui correspondent, en général sous 24 heures.",
+      "next": "La suite",
+      "steps": {
+        "one": "Nous passons en revue nos biens et ceux que des propriétaires viennent de nous confier.",
+        "two": "Vous recevez la sélection sur WhatsApp, ou par e-mail si vous préférez.",
+        "three": "Vous choisissez ceux à visiter ; le conseiller vous accompagne."
+      },
+      "whatsapp": "Nous écrire sur WhatsApp",
+      "whatsappMessage": "Bonjour Riva, je viens d’envoyer une demande sur la page Trouvez-moi un bien.",
+      "browse": "Voir les biens maintenant"
+    }
   }
 }

@@ -1,0 +1,73 @@
+@use 'abstracts' as *;
+
+/* ------------------------------------------------------------------ Review */
+
+.homeRequestReview {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+}
+
+.homeRequestReviewText {
+  margin: 0;
+  color: color(muted);
+}
+
+.homeRequestReviewGroup {
+  padding-block-start: space(4);
+  border-block-start: line(border);
+}
+
+.homeRequestReviewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.homeRequestReviewTitle {
+  margin: 0;
+  font-size: text-size(base);
+  font-weight: 600;
+}
+
+.homeRequestReviewEdit {
+  @include touch-target;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(accent);
+  font: inherit;
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: rem(3px);
+  cursor: pointer;
+}
+
+.homeRequestReviewList {
+  display: grid;
+  gap: space(2);
+  margin: space(3) 0 0;
+}
+
+.homeRequestReviewRow {
+  display: grid;
+  gap: space(1);
+
+  @include mq(sm) {
+    grid-template-columns: rem(180px) 1fr;
+    gap: space(4);
+  }
+
+  dt {
+    color: color(muted);
+    font-size: text-size(sm);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

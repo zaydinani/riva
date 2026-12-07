@@ -44,4 +44,19 @@ describe('PriceRange', () => {
     expect(screen.queryByRole('slider')).not.toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Min' })).toHaveValue('500');
   });
+
+  it('can drop the bars and send the fields under other names', () => {
+    const { container } = renderWithIntl(
+      <PriceRange
+        prices={[4_000, 60_000]}
+        labels={labels}
+        histogram={false}
+        names={{ min: 'minBudget', max: 'maxBudget' }}
+      />,
+    );
+    expect(container.querySelector('svg')).toBeNull();
+    expect(screen.getAllByRole('slider')).toHaveLength(2);
+    expect(screen.getByRole('textbox', { name: 'Max' })).toHaveAttribute('name', 'maxBudget');
+    expect(screen.getByRole('textbox', { name: 'Max' })).not.toHaveAttribute('form');
+  });
 });

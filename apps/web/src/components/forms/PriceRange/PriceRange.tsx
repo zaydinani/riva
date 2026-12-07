@@ -14,9 +14,13 @@ type PriceRangeProps = {
   prices: number[];
   min?: number;
   max?: number;
-  /** `id` of the filter form. */
-  form: string;
+  /** `id` of the form the fields belong to, when they sit outside it. */
+  form?: string;
   labels: { min: string; max: string; any: string; minPrice: string; maxPrice: string };
+  /** Names of the two typed fields sent with the form. */
+  names?: { min: string; max: string };
+  /** Draws the bars of the prices on offer above the slider. */
+  histogram?: boolean;
 };
 
 /** Rounds to two significant digits so slider values read like prices (1,600,000, 22,000). */
@@ -31,7 +35,15 @@ function roundPrice(value: number): number {
  * Prices run from hundreds of dirhams a night to millions, so the scale is logarithmic. The typed
  * fields are the ones sent with the form; the slider fills them in.
  */
-export function PriceRange({ prices, min, max, form, labels }: PriceRangeProps) {
+export function PriceRange({
+  prices,
+  min,
+  max,
+  form,
+  labels,
+  names = { min: 'minPrice', max: 'maxPrice' },
+  histogram = true,
+}: PriceRangeProps) {
   const locale = useLocale() as Locale;
   const id = useId();
   const minRef = useRef<HTMLInputElement>(null);
@@ -125,28 +137,30 @@ export function PriceRange({ prices, min, max, form, labels }: PriceRangeProps) 
     <div className={styles.priceRange}>
       {scale && (
         <>
-          <svg
-            className={styles.priceRangeBars}
-            viewBox={`0 0 ${binCount * 11} 48`}
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {scale.bins.map((count, index) => {
-              const height = count === 0 ? 2 : 6 + (count / scale.most) * 42;
-              const position = ((index + 0.5) / binCount) * steps;
-              const inRange = position >= positions[0] && position <= positions[1];
-              return (
-                <rect
-                  key={index}
-                  x={index * 11}
-                  y={48 - height}
-                  width={8}
-                  height={height}
-                  className={inRange ? styles.priceRangeBarIn : styles.priceRangeBarOut}
-                />
-              );
-            })}
-          </svg>
+          {histogram && (
+            <svg
+              className={styles.priceRangeBars}
+              viewBox={`0 0 ${binCount * 11} 48`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {scale.bins.map((count, index) => {
+                const height = count === 0 ? 2 : 6 + (count / scale.most) * 42;
+                const position = ((index + 0.5) / binCount) * steps;
+                const inRange = position >= positions[0] && position <= positions[1];
+                return (
+                  <rect
+                    key={index}
+                    x={index * 11}
+                    y={48 - height}
+                    width={8}
+                    height={height}
+                    className={inRange ? styles.priceRangeBarIn : styles.priceRangeBarOut}
+                  />
+                );
+              })}
+            </svg>
+          )}
           <div className={styles.priceRangeTrack}>
             <span
               className={styles.priceRangeFill}
@@ -188,7 +202,7 @@ export function PriceRange({ prices, min, max, form, labels }: PriceRangeProps) 
             type="text"
             inputMode="numeric"
             autoComplete="off"
-            name="minPrice"
+            name={names.min}
             form={form}
             defaultValue={min ?? ''}
             placeholder={labels.any}
@@ -207,7 +221,7 @@ export function PriceRange({ prices, min, max, form, labels }: PriceRangeProps) 
             type="text"
             inputMode="numeric"
             autoComplete="off"
-            name="maxPrice"
+            name={names.max}
             form={form}
             defaultValue={max ?? ''}
             placeholder={labels.any}

@@ -1,0 +1,96 @@
+@use 'abstracts' as *;
+
+.homeRequestIntro {
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+}
+
+.homeRequestIntroHead {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+}
+
+.homeRequestIntroText {
+  max-inline-size: rem(576px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+}
+
+.homeRequestIntroHowTitle {
+  @include eyebrow;
+  margin: 0 0 space(4);
+}
+
+.homeRequestIntroSteps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.homeRequestIntroStep {
+  display: flex;
+  gap: space(5);
+  padding-block: space(4);
+  border-block-start: line(border);
+
+  &:last-child {
+    border-block-end: line(border);
+  }
+}
+
+.homeRequestIntroNumber {
+  @include numbers;
+  flex: none;
+  inline-size: space(8);
+  color: color(muted);
+  font-family: font(display);
+  font-size: text-size(xl);
+}
+
+.homeRequestIntroStepTitle {
+  margin: 0;
+  font-size: text-size(base);
+  font-weight: 600;
+}
+
+.homeRequestIntroStepText {
+  margin: space(1) 0 0;
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.homeRequestIntroQuote {
+  margin: 0;
+  padding-inline-start: space(6);
+  border-inline-start: line(accent);
+}
+
+.homeRequestIntroQuoteText {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-style: italic;
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
+}
+
+.homeRequestIntroQuoteBy {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: space(4);
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.homeRequestIntroQuoteName {
+  color: color(text);
+  font-weight: 600;
+}

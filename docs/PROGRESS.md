@@ -5,12 +5,12 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Step 5 — Property page is done on branch `feat/property-page` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **Find me a home** on a new branch `feat/find-me-a-home`:
+Find me a home is done on branch `feat/find-me-a-home` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **List your property** on a new branch `feat/list-your-property`:
 
-1. Read the design (`docs/PROJECT.md` §4: intro + how it works, 3-step form, summary) and `roadmap/03-site-map-and-pages.md`.
-2. Reuse the form pieces of the property page (`ContactFields`, `SpamGuard`, the server-action pattern in `lib/forms/propertyRequests.ts`).
-3. Full definition of done (§5); measure Lighthouse the same way and report.
-4. Ask the owner before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
+1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md`.
+2. Reuse the Find me a home pieces: `ChoiceGroup`, the step pattern of `HomeRequestForm` (one form, steps hidden with CSS when scripting is on, review screen, separate keys for Continue and Send), `ChoiceTile`, `SpamGuard`, the server-action stub pattern.
+3. Ask the owner before deciding anything the design leaves open (photo upload, thank-you, steps).
+4. Full definition of done (§5); measure Lighthouse the same way and report. Ask before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
 
@@ -72,7 +72,13 @@ Step 5 — Property page is done on branch `feat/property-page` and waiting for 
     - SEO: title "{title}, {city} · {offer}", description from the first paragraph, canonical + hreflang, `noindex` for sold or rented homes, JSON-LD BreadcrumbList + RealEstateListing, every home in the sitemap
     - Found and fixed while testing: the Properties error page showed raw keys (`properties.error` was not sent to the browser); the viewing day buttons had a name ("10 December 2026") that did not contain their visible text "Thu 10" (axe, WCAG 2.5.3); captions covered the gallery buttons (moved to the top); the map read its bounds before it had a view; "Photo · Photo ·" doubled captions
     - Results: `npm run check` ✅ · `npm test` 254/254 ✅ · `npm run e2e` 134/134 ✅ (axe 0 serious on sale, rent and stay pages in en/fr/ar, gallery, share, viewing form, calendar booking, not-found, sitemap, no sideways scroll at 360/768/1440 in each language and offer) · Lighthouse mobile (3 runs): property pages performance en 66–90, fr 57–71, ar 49–77 (same run, Home 68–83 and Properties 50–87: a noisy machine; the slow runs wait on script, LCP 3.5–5.3 s against 1.2 s in the fast ones), **below the 95 target**; accessibility 100, best practices 96 (prefetch 404s of pages not built yet), SEO 100 · checked at 360 (ar), 768 and 1440 in LTR and RTL
-  - [ ] Find me a home
+  - [x] **Find me a home** (branch `feat/find-me-a-home`, 2026-12-07)
+    - `/[locale]/find-a-home`: intro (eyebrow, H1, text, "How it works" in four steps, founder quote) beside a request form: what (buy / rent / stay, types, bedrooms) → where and budget (cities, two-handle budget slider following the offer, must-haves, timing) → how to reach you (name, phone, optional email, answer language, notes, new homes, consent) → review with Edit per step → send
+    - Each step is checked before the next (errors under the answers, focus on the first one); the thank-you replaces the form and takes the focus (WhatsApp link, "Browse homes now"); without JavaScript every step shows and one button sends
+    - Server-action stub `lib/forms/homeRequest.ts` with the shared rules `lib/forms/homeRequestRules.ts` (no zod in the browser), honeypot, 2 s timing check, nothing stored, logs only offer, cities and timing
+    - `PriceRange` gains `histogram={false}`, `names` and an optional `form`; page in the sitemap and in `lighthouserc.json`
+    - Found and fixed while testing: **"Continue" on the last step could send the request at once**, skipping the review (React reused the button and made it a submit button during the click; separate keys now, and the e2e checks nothing is sent before "Send"); tile inner lines hidden behind the tile background (drawn with `::after`); old step errors stayed after the answer changed (cleared on change)
+    - Results: `npm run check` ✅ · `npm test` 266/266 ✅ · `npm run e2e` 152/152 ✅ (axe 0 serious in en/fr/ar on the first step, with step errors, on the review and on the thank-you; budget scale per offer, min above max refused, review edit, no-JavaScript send, metadata and hreflang, sitemap, no sideways scroll at 360/768/1440 on steps 1 and 2 in each language) · Lighthouse mobile (3 runs): performance en 67–98, fr 75–98, ar 70–100 (the slow runs wait on script, LCP 3.5–5.1 s against 1.2 s in the fast ones), **below the 95 target in some runs**; accessibility 100, best practices 96, SEO 100 · checked at 360 (ar) and 1440 (en) by eye, 768 by the e2e
   - [ ] List your property
   - [ ] Cities (`/cities/[slug]`)
   - [ ] About
