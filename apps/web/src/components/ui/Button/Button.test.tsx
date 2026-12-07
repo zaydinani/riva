@@ -44,4 +44,11 @@ describe('Button', () => {
     render(<Button href="tel:+212539000000">Call</Button>);
     expect(screen.getByRole('link', { name: 'Call' })).not.toHaveAttribute('target');
   });
+
+  it('keeps anchors on the same page as they are', () => {
+    render(<Button href="#valuation">Get a valuation</Button>);
+    const link = screen.getByRole('link', { name: 'Get a valuation' });
+    expect(link).toHaveAttribute('href', '#valuation');
+    expect(link).not.toHaveAttribute('target');
+  });
 });

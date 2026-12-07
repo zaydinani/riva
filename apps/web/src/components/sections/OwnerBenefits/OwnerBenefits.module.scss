@@ -1,0 +1,68 @@
+@use 'abstracts' as *;
+
+.ownerBenefits {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.ownerBenefitsInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+}
+
+// One bordered grid; the cards draw the inner lines (no double borders).
+.ownerBenefitsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: line(border);
+  border-inline-start: line(border);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ownerBenefitsCard {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  padding: space(8) space(6);
+  border-block-end: line(border);
+  border-inline-end: line(border);
+}
+
+.ownerBenefitsIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: space(12);
+  block-size: space(12);
+  margin-block-end: space(2);
+  background: color(surface);
+  color: color(accent);
+}
+
+.ownerBenefitsTitle {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-weight: 400;
+}
+
+.ownerBenefitsText {
+  margin: 0;
+  color: color(muted);
+  line-height: 1.6;
+}

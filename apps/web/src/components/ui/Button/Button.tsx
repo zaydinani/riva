@@ -50,7 +50,8 @@ type ButtonAsLink = CommonProps &
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
-const externalPattern = /^(https?:|mailto:|tel:)/;
+// Plain links: other sites, mail, phone and anchors on the same page (`#valuation`).
+const externalPattern = /^(https?:|mailto:|tel:|#)/;
 
 /**
  * The one button of the site: Midnight (primary), outline, white on dark (inverse), outline on

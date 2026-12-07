@@ -5,11 +5,11 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Find me a home is done on branch `feat/find-me-a-home` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **List your property** on a new branch `feat/list-your-property`:
+List your property is done on branch `feat/list-your-property` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **Cities** (`/cities/[slug]`) on a new branch `feat/cities`:
 
-1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md`.
-2. Reuse the Find me a home pieces: `ChoiceGroup`, the step pattern of `HomeRequestForm` (one form, steps hidden with CSS when scripting is on, review screen, separate keys for Continue and Send), `ChoiceTile`, `SpamGuard`, the server-action stub pattern.
-3. Ask the owner before deciding anything the design leaves open (photo upload, thank-you, steps).
+1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (Cities).
+2. Reuse `SectionIntro`, `ListingCard` / `PropertyCard`, `AdvisorCard`, the agency numbers pattern (`content/*.ts` checked at load, `placeholder: true`).
+3. Ask the owner before deciding anything the design leaves open (city photos, numbers, getting around).
 4. Full definition of done (§5); measure Lighthouse the same way and report. Ask before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
@@ -79,7 +79,13 @@ Find me a home is done on branch `feat/find-me-a-home` and waiting for the owner
     - `PriceRange` gains `histogram={false}`, `names` and an optional `form`; page in the sitemap and in `lighthouserc.json`
     - Found and fixed while testing: **"Continue" on the last step could send the request at once**, skipping the review (React reused the button and made it a submit button during the click; separate keys now, and the e2e checks nothing is sent before "Send"); tile inner lines hidden behind the tile background (drawn with `::after`); old step errors stayed after the answer changed (cleared on change)
     - Results: `npm run check` ✅ · `npm test` 266/266 ✅ · `npm run e2e` 152/152 ✅ (axe 0 serious in en/fr/ar on the first step, with step errors, on the review and on the thank-you; budget scale per offer, min above max refused, review edit, no-JavaScript send, metadata and hreflang, sitemap, no sideways scroll at 360/768/1440 on steps 1 and 2 in each language) · Lighthouse mobile (3 runs): performance en 67–98, fr 75–98, ar 70–100 (the slow runs wait on script, LCP 3.5–5.1 s against 1.2 s in the fast ones), **below the 95 target in some runs**; accessibility 100, best practices 96, SEO 100 · checked at 360 (ar) and 1440 (en) by eye, 768 by the e2e
-  - [ ] List your property
+  - [x] **List your property** (branch `feat/list-your-property`, 2026-12-07)
+    - `/[locale]/list-your-property`: hero (H1, valuation button to `#valuation`, WhatsApp link, four numbers, photo) · How it works on the midnight band (Sell / Rent out / Short stays switch, five steps and the fee box change with it) · What you get (six cards) · owner quote · free valuation form · owner FAQ (six questions, link to /faq)
+    - The switch and the form's "I want to" share one choice (`OwnerIntentProvider`); the form: city, type, living area, bedrooms (optional), address or area, name, phone, consent; no photo upload; thank-you on the page; works without JavaScript
+    - Numbers and fees are template values in `content/owners.ts` (owner chose demo numbers); owner questions under `faq.owners` for the FAQ page too; server-action stub logs only intent, city and type
+    - `ChoiceGroup` and `RequestThanks` now shared form components; `Button` keeps `#anchor` links plain; new `formatPercent`
+    - Found and fixed while checking: Arabic quotes were slanted (now upright, also on Find me a home); "استوديو" was cut off in a six-column bedrooms row at 375px (the choices now wrap); the hero photo was taller than the screen at 768px (wide below 1024px)
+    - Results: `npm run check` ✅ · `npm test` 292/292 ✅ · `npm run e2e` 172/172 ✅ (axe 0 serious in en/fr/ar on each offer, with form errors and on the thank-you; switch ↔ form, hero anchor, focus on the first error, send with and without JavaScript, FAQ, metadata, sitemap, no sideways scroll at 360/768/1440 in each language) · Lighthouse mobile (3 runs): performance en 89–98, fr 98–99, ar 95–99 (LCP ≈ 1.1 s), **95+ in all but one run**; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
   - [ ] Cities (`/cities/[slug]`)
   - [ ] About
   - [ ] Contact

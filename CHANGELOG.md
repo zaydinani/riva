@@ -2,6 +2,26 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.9.0] — 2026-12-07 — Step 5: List your property
+
+### Added
+
+- List your property page (`/[locale]/list-your-property`): hero "Sell or rent out your home" with four numbers and a button to the valuation; How it works (midnight band) with a Sell / Rent out / Short stays switch that changes the five steps and the fee box; What you get (six cards); an owner's quote; the free valuation form; the owners' questions with a link to the FAQ.
+- Free valuation form: I want to (follows the switch, and moves it), city, type, living area, bedrooms (optional), address or area, name, phone, consent; no photo upload. Checked in the browser and on the server; a thank-you replaces the form; works without JavaScript.
+- Server-action stub (`lib/forms/valuation.ts`, rules in `lib/forms/valuationRules.ts`): honeypot, 2 s timing check, nothing stored, only the intent, city and type logged.
+- Owner numbers and fees as template content (`content/owners.ts`, checked at load, `getOwnerTerms()`); fees written per language with the new `formatPercent`.
+- Owner questions written once under `faq.owners`, for this page and the coming FAQ page.
+- Components: `OwnerHero`, `OwnerIntent` (shared choice), `OwnerHowItWorks`, `OwnerBenefits`, `OwnerQuote`, `OwnerValuation`, `OwnerFaq` (sections); `ValuationForm`, `ChoiceGroup` and `RequestThanks` (forms; the last two moved out of Find me a home).
+- Page in the sitemap and in the Lighthouse run. Texts in English, French and Arabic.
+
+### Changed
+
+- `Button` keeps links to an anchor on the same page (`#valuation`) as plain links.
+
+### Fixed
+
+- Arabic quotes were slanted (the fonts have no italic); they now stand upright like the highlighted words.
+
 ## [0.8.0] — 2026-12-07 — Step 5: Find me a home
 
 ### Added

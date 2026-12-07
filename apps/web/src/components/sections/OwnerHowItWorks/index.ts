@@ -1,0 +1,1 @@
+export { OwnerHowItWorks } from './OwnerHowItWorks';

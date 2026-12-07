@@ -1,0 +1,146 @@
+@use 'abstracts' as *;
+
+.ownerHow {
+  padding-block: space(20);
+  background: color(accent);
+  color: color(on-accent);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.ownerHowInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+}
+
+.ownerHowHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(8);
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+// Steps on the start side, the fee box on the end side from 1024px.
+.ownerHowBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: start;
+    gap: space(20);
+  }
+}
+
+.ownerHowSteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Number · thin rule · title and text, as in "Why people choose Riva".
+.ownerHowStep {
+  display: grid;
+  grid-template-columns: rem(64px) minmax(0, 1fr);
+  gap: space(5);
+  padding-block: space(6);
+  border-block-end: 1px solid color(on-accent, 0.2);
+
+  &:first-child {
+    padding-block-start: 0;
+  }
+
+  &:last-child {
+    border-block-end: 0;
+  }
+
+  @include mq(md) {
+    grid-template-columns: rem(96px) minmax(0, 1fr);
+    gap: space(8);
+  }
+}
+
+.ownerHowNumber {
+  padding-inline-end: space(5);
+  border-inline-end: 1px solid color(on-accent, 0.3);
+  font-family: font(display);
+  font-size: text-size(3xl);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  @include mq(md) {
+    padding-inline-end: space(8);
+  }
+}
+
+.ownerHowStepTitle {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-weight: 400;
+}
+
+.ownerHowStepText {
+  margin: space(2) 0 0;
+  color: color(on-accent, 0.78);
+  line-height: 1.6;
+}
+
+// White card on the dark band, like the "Visited by us" card.
+.ownerHowFee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(3);
+  padding: space(8);
+  background: color(page);
+  color: color(text);
+
+  > svg {
+    color: color(accent);
+  }
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(8);
+  }
+}
+
+.ownerHowFeeTitle {
+  @include eyebrow;
+  margin: 0;
+}
+
+.ownerHowFeeAmount {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(4xl);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+}
+
+.ownerHowFeeBasis {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ownerHowFeeNote {
+  margin: space(3) 0 0;
+  padding-block-start: space(4);
+  border-block-start: line(border);
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.6;
+}

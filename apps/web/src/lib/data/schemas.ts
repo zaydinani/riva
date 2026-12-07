@@ -190,3 +190,21 @@ export const agencyNumbersSchema = z.object({
   }),
 });
 export type AgencyNumbers = z.infer<typeof agencyNumbersSchema>;
+
+/** "List your property": hero numbers and the fee per offer (template values until the owner sends them). */
+export const ownerTermsSchema = z.object({
+  placeholder: z.boolean(),
+  numbers: z.object({
+    homesSoldOrLet: z.number().int().nonnegative(),
+    daysToSell: z.number().int().positive(),
+    /** Percentage of owners who list with the agency again. */
+    ownersWhoReturn: z.number().min(0).max(100),
+    valuationHours: z.number().int().positive(),
+  }),
+  fees: z.object({
+    sell: z.object({ percent: z.number().positive().max(100) }),
+    rent: z.object({ months: z.number().positive() }),
+    stay: z.object({ percent: z.number().positive().max(100) }),
+  }),
+});
+export type OwnerTerms = z.infer<typeof ownerTermsSchema>;

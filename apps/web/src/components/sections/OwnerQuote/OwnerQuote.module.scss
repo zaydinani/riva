@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+.ownerQuote {
+  padding-block: space(16) space(20);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
+}
+
+.ownerQuoteFigure {
+  @include container(text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(6);
+  margin-block: 0;
+  text-align: center;
+}
+
+.ownerQuoteLine {
+  inline-size: rem(120px);
+  color: color(accent);
+}
+
+.ownerQuoteText {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-style: italic;
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
+
+  @include mq(md) {
+    font-size: text-size(3xl);
+  }
+}
+
+.ownerQuoteBy {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.ownerQuoteName {
+  color: color(text);
+  font-weight: 600;
+}

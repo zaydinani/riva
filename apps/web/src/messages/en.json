@@ -1017,5 +1017,250 @@
       "whatsappMessage": "Hello Riva, I have just sent a request on the Find me a home page.",
       "browse": "Browse homes now"
     }
+  },
+  "listProperty": {
+    "meta": {
+      "title": "List your property · Sell or rent out with Riva",
+      "description": "Sell your home, rent it out or open it to short stays in Tangier, Marrakech or Casablanca. Free valuation, photos and floor plans, one advisor from start to finish."
+    },
+    "hero": {
+      "eyebrow": "For owners",
+      "title": "Sell or rent out your <em>home</em>",
+      "text": "One advisor visits your home, prices it in writing and stays with you until the keys change hands. The valuation is free, and you are not committed.",
+      "cta": "Get a free valuation",
+      "whatsapp": "Or message an advisor on WhatsApp",
+      "whatsappMessage": "Hello Riva, I would like to talk about selling or renting out my home.",
+      "numbersLabel": "Riva in numbers",
+      "numbers": {
+        "homesSoldOrLet": "Homes sold or let last year",
+        "daysToSell": "Days to sell, on average",
+        "ownersWhoReturn": "Owners who list with us again",
+        "valuationHours": "Hours to get your valuation"
+      },
+      "photoLabel": "An advisor measuring a living room",
+      "photoCaption": "Every home is visited and measured"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Five steps, one <em>advisor</em>",
+      "switchLabel": "Sell, rent out or short stays",
+      "modes": {
+        "sell": "Sell",
+        "rent": "Rent out",
+        "stay": "Short stays"
+      },
+      "stepsLabel": "The five steps",
+      "steps": {
+        "sell": {
+          "one": {
+            "title": "Free valuation",
+            "text": "An advisor visits, measures and gives you a price in writing."
+          },
+          "two": {
+            "title": "Photos and floor plans",
+            "text": "Our photographer comes and we draw the plans; you approve the listing before it goes online."
+          },
+          "three": {
+            "title": "Listing and visits",
+            "text": "Your home goes online in three languages. We only show it to buyers we have already spoken to."
+          },
+          "four": {
+            "title": "Offers in writing",
+            "text": "Every offer reaches you in writing, with what we know about the buyer."
+          },
+          "five": {
+            "title": "Notary and keys",
+            "text": "We prepare the file for the notary and stay with you until the keys change hands."
+          }
+        },
+        "rent": {
+          "one": {
+            "title": "Rent valuation",
+            "text": "An advisor visits and tells you, in writing, the rent the home can ask."
+          },
+          "two": {
+            "title": "Photos and floor plans",
+            "text": "Our photographer comes and we draw the plans; you approve the listing before it goes online."
+          },
+          "three": {
+            "title": "Tenants checked",
+            "text": "We meet every candidate and check their income and references before a visit."
+          },
+          "four": {
+            "title": "Lease and inventory",
+            "text": "We write the lease and the inventory, room by room, with photos."
+          },
+          "five": {
+            "title": "Management if you want it",
+            "text": "Rent followed up, repairs arranged and a statement every month."
+          }
+        },
+        "stay": {
+          "one": {
+            "title": "Visit and price per night",
+            "text": "An advisor visits and sets the price per night with you, season by season."
+          },
+          "two": {
+            "title": "Photos and house rules",
+            "text": "Photos, floor plans and house rules, approved by you before going online."
+          },
+          "three": {
+            "title": "Calendar and guests",
+            "text": "We manage the calendar and answer guests within an hour."
+          },
+          "four": {
+            "title": "Check-in and cleaning",
+            "text": "Check-in, cleaning and fresh linen between every stay."
+          },
+          "five": {
+            "title": "Monthly statement",
+            "text": "Each month: nights booked, income and our fee, in writing."
+          }
+        }
+      },
+      "fee": {
+        "title": "Our fee",
+        "sell": {
+          "amount": "{percent}",
+          "basis": "of the sale price, paid at the notary’s signing. Nothing to pay before."
+        },
+        "rent": {
+          "amount": "{months, plural, one {# month} other {# months}} of rent",
+          "basis": "paid once, when the lease is signed."
+        },
+        "stay": {
+          "amount": "{percent}",
+          "basis": "of what the nights earn. Cleaning and guest care included."
+        },
+        "note": "The valuation, photos and floor plans are free in every case."
+      }
+    },
+    "benefits": {
+      "eyebrow": "What you get",
+      "title": "Everything a buyer needs to <em>decide</em>",
+      "items": {
+        "photos": {
+          "title": "Photos by our photographer",
+          "text": "Daylight, wide angles kept honest, every room shown."
+        },
+        "floorPlans": {
+          "title": "Floor plans to scale",
+          "text": "Drawn after we measure, so nobody visits for the wrong size."
+        },
+        "visits": {
+          "title": "Only serious visits",
+          "text": "We speak to every buyer or tenant before they come."
+        },
+        "prices": {
+          "title": "Prices in writing",
+          "text": "The valuation, the offers and our fee, all on paper."
+        },
+        "languages": {
+          "title": "Seen in three languages",
+          "text": "English, French and Arabic, with advisors who also speak Spanish."
+        },
+        "advisor": {
+          "title": "One advisor",
+          "text": "The same person from the first visit to the keys, on WhatsApp."
+        }
+      }
+    },
+    "quote": {
+      "text": "We had tried to sell on our own for a year. Riva priced the flat honestly, showed it to six families, and we signed in nine weeks.",
+      "name": "Karim Bennani",
+      "role": "Sold his apartment in Tangier"
+    },
+    "valuation": {
+      "eyebrow": "Free valuation",
+      "title": "What is your home <em>worth</em>?",
+      "text": "Tell us about the home. An advisor calls you within {hours} hours to agree on a visit. The valuation is free and you are not committed.",
+      "form": {
+        "label": "Free valuation",
+        "homeTitle": "Your home",
+        "youTitle": "You",
+        "intent": "I want to",
+        "intents": {
+          "sell": "Sell",
+          "rent": "Rent out",
+          "stay": "Rent for short stays"
+        },
+        "city": "City",
+        "type": "Type of home",
+        "size": "Living area (m²)",
+        "bedrooms": "Bedrooms",
+        "bedroomsStudio": "Studio",
+        "bedroomsAtLeast": "{count, plural, one {# bedroom or more} other {# bedrooms or more}}",
+        "address": "Address or area",
+        "addressHint": "The street and area are enough; we confirm the exact address by phone.",
+        "name": "Your name",
+        "phone": "Phone or WhatsApp",
+        "consent": "I agree that Riva contacts me about this valuation.",
+        "privacy": "Privacy policy",
+        "submit": "Ask for my valuation",
+        "trap": "Leave this field empty",
+        "errors": {
+          "intent": "Choose sell, rent out or short stays.",
+          "city": "Choose the city.",
+          "type": "Choose the type of home.",
+          "size": "Write the living area in whole square metres (10 to 5,000).",
+          "address": "Write the street or area.",
+          "name": "Write your name.",
+          "phone": "Write a phone number we can reach on WhatsApp.",
+          "consent": "We need your agreement to contact you.",
+          "summary": "Some answers need a look.",
+          "failed": "The request could not be sent. Try again, or message us on WhatsApp."
+        }
+      }
+    },
+    "success": {
+      "title": "Thank you, {name}.",
+      "titleAnonymous": "Thank you.",
+      "text": "An advisor calls you within {hours} hours to agree on a day for the visit.",
+      "next": "What happens next",
+      "steps": {
+        "one": "We call you to agree on a day for the visit.",
+        "two": "The advisor visits, measures and notes what makes the home stand out.",
+        "three": "You get the valuation in writing, then decide what comes next."
+      },
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappMessage": "Hello Riva, I have just asked for a valuation of my home.",
+      "browse": "See how we present homes"
+    },
+    "faq": {
+      "eyebrow": "Owners ask",
+      "title": "Before you <em>list</em>",
+      "all": "All questions"
+    }
+  },
+  "faq": {
+    "owners": {
+      "title": "Owners",
+      "items": {
+        "exclusive": {
+          "question": "Do I have to sign an exclusive mandate?",
+          "answer": "No. An exclusive mandate gets your home our full attention, but a simple mandate is possible; the advisor explains both at the valuation."
+        },
+        "fee": {
+          "question": "When do I pay your fee?",
+          "answer": "For a sale, at the notary’s signing; for a rental, once when the lease is signed; for short stays, on the monthly statement. Nothing before."
+        },
+        "documents": {
+          "question": "Which documents do I need to sell?",
+          "answer": "Your ID, the title deed (titre foncier) or its reference, the latest property tax receipts and, in a building, a certificate from the syndic. We tell you what is missing."
+        },
+        "abroad": {
+          "question": "I live abroad. Can you sell or rent my home?",
+          "answer": "Yes. Many owners we work with live in Europe. Visits, photos and offers are shared on WhatsApp, and the notary can work with a power of attorney."
+        },
+        "ownUse": {
+          "question": "Can I still use my home if you rent it for short stays?",
+          "answer": "Yes. Block the dates you want in the calendar; we only take bookings on the nights left open."
+        },
+        "photos": {
+          "question": "Who takes the photos and draws the plans?",
+          "answer": "Our own photographer and the advisor who measured the home. Both are free, and you approve them before the listing goes online."
+        }
+      }
+    }
   }
 }

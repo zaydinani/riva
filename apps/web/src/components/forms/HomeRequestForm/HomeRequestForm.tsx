@@ -25,6 +25,7 @@ import {
   type HomeRequestField,
   type HomeRequestStep,
 } from '@/lib/forms/homeRequestRules';
+import { RequestThanks } from '../RequestThanks';
 import { SpamGuard } from '../SpamGuard';
 import { HomeRequestReview } from './HomeRequestReview';
 import { StepContact, StepWhat, StepWhere } from './HomeRequestSteps';
@@ -81,17 +82,11 @@ export function HomeRequestForm({ budgetRanges, whatsappHref }: HomeRequestFormP
   const formRef = useRef<HTMLFormElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
-  const doneRef = useRef<HTMLHeadingElement>(null);
 
   // After a step change, move focus to its heading so screen readers hear where they are.
   useEffect(() => {
     if (moved.current) headingRef.current?.focus();
   }, [step]);
-
-  // Sent: the form is replaced, so focus moves to the thank-you.
-  useEffect(() => {
-    if (state.status === 'success') doneRef.current?.focus();
-  }, [state.status]);
 
   // The server refused (rare: the browser checks each step): open the first step with an error.
   // Handled during render, React's pattern for state that follows a new answer.
@@ -149,30 +144,26 @@ export function HomeRequestForm({ budgetRanges, whatsappHref }: HomeRequestFormP
 
   if (state.status === 'success') {
     return (
-      <div className={styles.homeRequestDone} role="status">
-        <h2 ref={doneRef} tabIndex={-1} className={styles.homeRequestDoneTitle}>
-          {state.name ? tSuccess('title', { name: state.name }) : tSuccess('titleAnonymous')}
-        </h2>
-        <p>{tSuccess('text')}</p>
-        <h3 className={styles.homeRequestDoneNext}>{tSuccess('next')}</h3>
-        <ol className={styles.homeRequestDoneSteps}>
-          {(['one', 'two', 'three'] as const).map((key) => (
-            <li key={key}>{tSuccess(`steps.${key}`)}</li>
-          ))}
-        </ol>
-        <div className={styles.homeRequestDoneActions}>
-          <Button href={whatsappHref} iconStart={<Icon icon={MessageCircle} />}>
-            {tSuccess('whatsapp')}
-          </Button>
-          <Button
-            href="/properties"
-            variant="outline"
-            iconEnd={<Icon icon={ArrowRight} mirrorInRtl />}
-          >
-            {tSuccess('browse')}
-          </Button>
-        </div>
-      </div>
+      <RequestThanks
+        title={state.name ? tSuccess('title', { name: state.name }) : tSuccess('titleAnonymous')}
+        text={tSuccess('text')}
+        nextTitle={tSuccess('next')}
+        steps={(['one', 'two', 'three'] as const).map((key) => tSuccess(`steps.${key}`))}
+        actions={
+          <>
+            <Button href={whatsappHref} iconStart={<Icon icon={MessageCircle} />}>
+              {tSuccess('whatsapp')}
+            </Button>
+            <Button
+              href="/properties"
+              variant="outline"
+              iconEnd={<Icon icon={ArrowRight} mirrorInRtl />}
+            >
+              {tSuccess('browse')}
+            </Button>
+          </>
+        }
+      />
     );
   }
 

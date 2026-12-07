@@ -1,4 +1,4 @@
-import { formatArea, formatDate, formatMoney, formatNumber, formatTime } from '.';
+import { formatArea, formatDate, formatMoney, formatNumber, formatPercent, formatTime } from '.';
 
 // Intl output uses no-break spaces; compare with plain spaces.
 const plain = (text: string) => text.replace(/[  ]/g, ' ');
@@ -30,6 +30,12 @@ describe('formatNumber and formatArea', () => {
 
   it('adds m² after the area', () => {
     expect(plain(formatArea(128, 'en'))).toBe('128 m²');
+  });
+
+  it('writes percentages with at most one decimal, in Western digits', () => {
+    expect(formatPercent(2.5, 'en')).toBe('2.5%');
+    expect(plain(formatPercent(2.5, 'fr'))).toBe('2,5 %');
+    expect(formatPercent(20, 'ar')).toMatch(/^20\D*%\D*$/);
   });
 });
 
