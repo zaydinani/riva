@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.ownerFaq {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.ownerFaqInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(24);
+    align-items: start;
+  }
+}
+
+.ownerFaqIntro {
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(8);
+  }
+}
+
+.ownerFaqAll {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}

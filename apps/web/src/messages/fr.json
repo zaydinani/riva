@@ -1017,5 +1017,250 @@
       "whatsappMessage": "Bonjour Riva, je viens d’envoyer une demande sur la page Trouvez-moi un bien.",
       "browse": "Voir les biens maintenant"
     }
+  },
+  "listProperty": {
+    "meta": {
+      "title": "Confier votre bien · Vendre ou louer avec Riva",
+      "description": "Vendez votre bien, louez-le ou ouvrez-le aux courts séjours à Tanger, Marrakech ou Casablanca. Estimation gratuite, photos et plans, un seul conseiller du début à la fin."
+    },
+    "hero": {
+      "eyebrow": "Propriétaires",
+      "title": "Vendez ou louez votre <em>bien</em>",
+      "text": "Un conseiller visite votre bien, l’estime par écrit et vous accompagne jusqu’à la remise des clés. L’estimation est gratuite et sans engagement.",
+      "cta": "Demander une estimation gratuite",
+      "whatsapp": "Ou écrire à un conseiller sur WhatsApp",
+      "whatsappMessage": "Bonjour Riva, j’aimerais parler de la vente ou de la location de mon bien.",
+      "numbersLabel": "Riva en chiffres",
+      "numbers": {
+        "homesSoldOrLet": "Biens vendus ou loués l’an dernier",
+        "daysToSell": "Jours pour vendre, en moyenne",
+        "ownersWhoReturn": "Propriétaires qui nous confient un autre bien",
+        "valuationHours": "Heures pour recevoir votre estimation"
+      },
+      "photoLabel": "Un conseiller mesure un salon",
+      "photoCaption": "Chaque bien est visité et mesuré"
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "Cinq étapes, un seul <em>conseiller</em>",
+      "switchLabel": "Vendre, louer ou courts séjours",
+      "modes": {
+        "sell": "Vendre",
+        "rent": "Louer",
+        "stay": "Courts séjours"
+      },
+      "stepsLabel": "Les cinq étapes",
+      "steps": {
+        "sell": {
+          "one": {
+            "title": "Estimation gratuite",
+            "text": "Un conseiller visite, mesure et vous remet un prix par écrit."
+          },
+          "two": {
+            "title": "Photos et plans",
+            "text": "Notre photographe passe et nous dessinons les plans ; vous validez l’annonce avant sa mise en ligne."
+          },
+          "three": {
+            "title": "Annonce et visites",
+            "text": "Votre bien est en ligne en trois langues. Nous ne le faisons visiter qu’à des acheteurs déjà rencontrés."
+          },
+          "four": {
+            "title": "Offres par écrit",
+            "text": "Chaque offre vous parvient par écrit, avec ce que nous savons de l’acheteur."
+          },
+          "five": {
+            "title": "Notaire et clés",
+            "text": "Nous préparons le dossier du notaire et restons à vos côtés jusqu’à la remise des clés."
+          }
+        },
+        "rent": {
+          "one": {
+            "title": "Estimation du loyer",
+            "text": "Un conseiller visite et vous indique par écrit le loyer que le bien peut demander."
+          },
+          "two": {
+            "title": "Photos et plans",
+            "text": "Notre photographe passe et nous dessinons les plans ; vous validez l’annonce avant sa mise en ligne."
+          },
+          "three": {
+            "title": "Locataires vérifiés",
+            "text": "Nous rencontrons chaque candidat et vérifions revenus et références avant toute visite."
+          },
+          "four": {
+            "title": "Bail et état des lieux",
+            "text": "Nous rédigeons le bail et l’état des lieux, pièce par pièce, photos à l’appui."
+          },
+          "five": {
+            "title": "Gestion si vous le souhaitez",
+            "text": "Loyers suivis, réparations organisées et un relevé chaque mois."
+          }
+        },
+        "stay": {
+          "one": {
+            "title": "Visite et prix par nuit",
+            "text": "Un conseiller visite et fixe avec vous le prix par nuit, saison par saison."
+          },
+          "two": {
+            "title": "Photos et règlement",
+            "text": "Photos, plans et règlement intérieur, validés par vous avant la mise en ligne."
+          },
+          "three": {
+            "title": "Calendrier et voyageurs",
+            "text": "Nous gérons le calendrier et répondons aux voyageurs en moins d’une heure."
+          },
+          "four": {
+            "title": "Accueil et ménage",
+            "text": "Accueil, ménage et linge propre entre chaque séjour."
+          },
+          "five": {
+            "title": "Relevé mensuel",
+            "text": "Chaque mois : nuits réservées, revenus et notre commission, par écrit."
+          }
+        }
+      },
+      "fee": {
+        "title": "Notre commission",
+        "sell": {
+          "amount": "{percent}",
+          "basis": "du prix de vente, réglés à la signature chez le notaire. Rien à payer avant."
+        },
+        "rent": {
+          "amount": "{months, plural, one {# mois} other {# mois}} de loyer",
+          "basis": "réglé une seule fois, à la signature du bail."
+        },
+        "stay": {
+          "amount": "{percent}",
+          "basis": "de ce que rapportent les nuits. Ménage et accueil compris."
+        },
+        "note": "L’estimation, les photos et les plans sont gratuits dans tous les cas."
+      }
+    },
+    "benefits": {
+      "eyebrow": "Ce que vous obtenez",
+      "title": "Tout ce qu’il faut pour <em>décider</em>",
+      "items": {
+        "photos": {
+          "title": "Photos par notre photographe",
+          "text": "À la lumière du jour, sans grand-angle trompeur, chaque pièce montrée."
+        },
+        "floorPlans": {
+          "title": "Plans à l’échelle",
+          "text": "Dessinés après nos mesures : personne ne visite pour une mauvaise surface."
+        },
+        "visits": {
+          "title": "Des visites sérieuses",
+          "text": "Nous parlons à chaque acheteur ou locataire avant sa venue."
+        },
+        "prices": {
+          "title": "Des prix par écrit",
+          "text": "L’estimation, les offres et notre commission, tout sur papier."
+        },
+        "languages": {
+          "title": "Vu en trois langues",
+          "text": "Anglais, français et arabe, avec des conseillers qui parlent aussi espagnol."
+        },
+        "advisor": {
+          "title": "Un seul conseiller",
+          "text": "La même personne de la première visite aux clés, sur WhatsApp."
+        }
+      }
+    },
+    "quote": {
+      "text": "Nous avions essayé de vendre seuls pendant un an. Riva a estimé l’appartement honnêtement, l’a montré à six familles, et nous avons signé en neuf semaines.",
+      "name": "Karim Bennani",
+      "role": "A vendu son appartement à Tanger"
+    },
+    "valuation": {
+      "eyebrow": "Estimation gratuite",
+      "title": "Combien vaut votre <em>bien</em> ?",
+      "text": "Parlez-nous du bien. Un conseiller vous appelle sous {hours} heures pour convenir d’une visite. L’estimation est gratuite et sans engagement.",
+      "form": {
+        "label": "Estimation gratuite",
+        "homeTitle": "Votre bien",
+        "youTitle": "Vous",
+        "intent": "Je souhaite",
+        "intents": {
+          "sell": "Vendre",
+          "rent": "Louer",
+          "stay": "Louer en courts séjours"
+        },
+        "city": "Ville",
+        "type": "Type de bien",
+        "size": "Surface habitable (m²)",
+        "bedrooms": "Chambres",
+        "bedroomsStudio": "Studio",
+        "bedroomsAtLeast": "{count, plural, one {# chambre ou plus} other {# chambres ou plus}}",
+        "address": "Adresse ou quartier",
+        "addressHint": "La rue et le quartier suffisent ; nous confirmons l’adresse exacte par téléphone.",
+        "name": "Votre nom",
+        "phone": "Téléphone ou WhatsApp",
+        "consent": "J’accepte que Riva me contacte au sujet de cette estimation.",
+        "privacy": "Politique de confidentialité",
+        "submit": "Demander mon estimation",
+        "trap": "Laissez ce champ vide",
+        "errors": {
+          "intent": "Choisissez vendre, louer ou courts séjours.",
+          "city": "Choisissez la ville.",
+          "type": "Choisissez le type de bien.",
+          "size": "Indiquez la surface en mètres carrés entiers (10 à 5 000).",
+          "address": "Indiquez la rue ou le quartier.",
+          "name": "Indiquez votre nom.",
+          "phone": "Indiquez un numéro joignable sur WhatsApp.",
+          "consent": "Nous avons besoin de votre accord pour vous contacter.",
+          "summary": "Certaines réponses sont à revoir.",
+          "failed": "La demande n’a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp."
+        }
+      }
+    },
+    "success": {
+      "title": "Merci, {name}.",
+      "titleAnonymous": "Merci.",
+      "text": "Un conseiller vous appelle sous {hours} heures pour convenir d’un jour de visite.",
+      "next": "La suite",
+      "steps": {
+        "one": "Nous vous appelons pour fixer le jour de la visite.",
+        "two": "Le conseiller visite, mesure et note ce qui fait la différence du bien.",
+        "three": "Vous recevez l’estimation par écrit, puis vous décidez de la suite."
+      },
+      "whatsapp": "Nous écrire sur WhatsApp",
+      "whatsappMessage": "Bonjour Riva, je viens de demander une estimation de mon bien.",
+      "browse": "Voir comment nous présentons les biens"
+    },
+    "faq": {
+      "eyebrow": "Les propriétaires demandent",
+      "title": "Avant de nous <em>confier</em> votre bien",
+      "all": "Toutes les questions"
+    }
+  },
+  "faq": {
+    "owners": {
+      "title": "Propriétaires",
+      "items": {
+        "exclusive": {
+          "question": "Dois-je signer un mandat exclusif ?",
+          "answer": "Non. Un mandat exclusif donne à votre bien toute notre attention, mais un mandat simple est possible ; le conseiller vous présente les deux lors de l’estimation."
+        },
+        "fee": {
+          "question": "Quand dois-je payer votre commission ?",
+          "answer": "Pour une vente, à la signature chez le notaire ; pour une location, une fois à la signature du bail ; pour les courts séjours, sur le relevé mensuel. Rien avant."
+        },
+        "documents": {
+          "question": "Quels documents faut-il pour vendre ?",
+          "answer": "Votre pièce d’identité, le titre foncier ou sa référence, les derniers avis de taxe d’habitation et, en immeuble, une attestation du syndic. Nous vous disons ce qui manque."
+        },
+        "abroad": {
+          "question": "J’habite à l’étranger. Pouvez-vous vendre ou louer mon bien ?",
+          "answer": "Oui. Beaucoup de nos propriétaires vivent en Europe. Visites, photos et offres sont partagées sur WhatsApp, et le notaire peut travailler avec une procuration."
+        },
+        "ownUse": {
+          "question": "Puis-je encore profiter de mon bien si vous le louez en courts séjours ?",
+          "answer": "Oui. Bloquez les dates voulues dans le calendrier ; nous ne prenons de réservations que sur les nuits restées libres."
+        },
+        "photos": {
+          "question": "Qui prend les photos et dessine les plans ?",
+          "answer": "Notre propre photographe et le conseiller qui a mesuré le bien. Les deux sont gratuits, et vous les validez avant la mise en ligne."
+        }
+      }
+    }
   }
 }

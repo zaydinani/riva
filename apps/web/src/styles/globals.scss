@@ -112,8 +112,9 @@ a {
 }
 
 // Arabic fonts have no italic and a faked slant reads badly: the highlighted word keeps its
-// colour only.
-:lang(ar) em {
+// colour only, and quotes stand upright.
+:lang(ar) em,
+:lang(ar) blockquote {
   font-style: normal;
 }
 

@@ -1,0 +1,100 @@
+@use 'abstracts' as *;
+
+.ownerHero {
+  padding-block: space(12) space(20);
+
+  @include mq(lg) {
+    padding-block: space(16) space(24);
+  }
+}
+
+// Copy and numbers on the start side, the photo on the end side from 1024px.
+.ownerHeroInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: space(20);
+  }
+}
+
+.ownerHeroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+}
+
+.ownerHeroText {
+  max-inline-size: rem(576px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+  line-height: 1.6;
+}
+
+.ownerHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(4) space(6);
+}
+
+.ownerHeroWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.ownerHeroStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(8) space(6);
+  inline-size: 100%;
+  margin: space(6) 0 0;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ownerHeroStat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: space(2);
+  padding-block-start: space(4);
+  border-block-start: line(border);
+}
+
+.ownerHeroStatLabel {
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.4;
+}
+
+.ownerHeroStatValue {
+  margin: 0;
+  font-size: rem(40px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  @include numbers;
+}
+
+// Wide under the text on phones and tablets, tall beside it from 1024px.
+.ownerHeroPhoto {
+  aspect-ratio: 3 / 2;
+
+  @include mq(lg) {
+    aspect-ratio: 3 / 4;
+    max-block-size: rem(640px);
+  }
+}

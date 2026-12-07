@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { FieldError } from '../Field';
-import styles from './HomeRequestForm.module.scss';
+import styles from './ChoiceGroup.module.scss';
 
 type ChoiceGroupProps = {
   id: string;

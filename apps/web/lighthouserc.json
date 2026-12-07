@@ -22,7 +22,10 @@
         "http://localhost:3100/ar/properties/family-villa-pool-marrakech",
         "http://localhost:3100/en/find-a-home",
         "http://localhost:3100/fr/find-a-home",
-        "http://localhost:3100/ar/find-a-home"
+        "http://localhost:3100/ar/find-a-home",
+        "http://localhost:3100/en/list-your-property",
+        "http://localhost:3100/fr/list-your-property",
+        "http://localhost:3100/ar/list-your-property"
       ],
       "numberOfRuns": 3,
       "settings": {

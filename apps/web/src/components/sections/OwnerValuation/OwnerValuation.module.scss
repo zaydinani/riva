@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.ownerValuation {
+  padding-block: space(20);
+  scroll-margin-block-start: space(4);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.ownerValuationInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: space(20);
+  }
+}
+
+.ownerValuationIntro {
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(8);
+  }
+}
+
+.ownerValuationForm {
+  min-inline-size: 0;
+}

@@ -19,7 +19,7 @@ import { PriceRange } from '../PriceRange';
 import { SelectField } from '../SelectField';
 import { TextAreaField } from '../TextAreaField';
 import { TextField } from '../TextField';
-import { ChoiceGroup } from './ChoiceGroup';
+import { ChoiceGroup } from '../ChoiceGroup';
 
 type StepProps = { errors: HomeRequestErrors };
 

@@ -1,0 +1,1 @@
+export { OwnerQuote } from './OwnerQuote';

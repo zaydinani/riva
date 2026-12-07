@@ -132,13 +132,16 @@ riva/
                        Property page: ListingGallery, ListingSummary, PropertyBlock, ListingAbout,
                        ListingAmenities, ListingFloorPlans, ListingLocation, AdvisorCard,
                        ViewingRequest, BrochureRequest, StayBooking, StayCalendar, BookingCard,
-                       HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro
+                       HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro; List your property:
+                       OwnerHero, OwnerIntent, OwnerHowItWorks, OwnerBenefits, OwnerQuote,
+                       OwnerValuation, OwnerFaq
     src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings and agency numbers (read only through lib/data)
     src/lib/data/      listings repository + zod schemas (demo today, API later); vocabulary.ts and
                        listingQuery.ts (URL filters) have no zod, so the browser can use them
-    src/lib/forms/     server actions (newsletter, property requests, home request), their rules and states
+    src/lib/forms/     server actions (newsletter, property requests, home request, valuation), their rules and states
+    src/lib/owners/    owner intent values (sell, rent, stay)
     src/lib/seo/       canonical/hreflang alternates, JSON-LD builders
     src/i18n/clientMessages.ts  translation namespaces sent to the browser
     tests/unit/        Vitest (brand, messages, routing, env)
@@ -168,6 +171,8 @@ riva/
 
 **Find me a home** (step 5): `/[locale]/find-a-home`. `HomeRequestForm` (`components/forms`, client) holds the three steps (`HomeRequestSteps.tsx`), the review (`HomeRequestReview.tsx`) and `ChoiceGroup` (fieldset of choice tiles: tiles, features, chips or steps layout) in one `<form>`; steps are hidden with `@media (scripting: enabled)`, so without JavaScript all show and a no-script button sends. "Continue" checks the current step with `checkHomeRequest(form, [step])` (`lib/forms/homeRequestRules.ts`, plain TypeScript); the server action `requestHome` (`lib/forms/homeRequest.ts`) checks everything again. The page passes the budget ends per offer (lowest and highest price on offer) and the WhatsApp link. After sending, the thank-you replaces the form and takes the focus.
 
+**List your property** (step 5): `/[locale]/list-your-property`. The page wraps its sections in `OwnerIntentProvider`, so the How it works switch (`OwnerHowItWorks`, client) and the valuation form's "I want to" (`ValuationForm`, client) share one choice. Numbers and fees come from `getOwnerTerms()` (`content/owners.ts`, template values); fees are written with `formatPercent` and ICU plurals. The hero's button is an anchor to `#valuation`. The form is checked by `checkValuation` (`lib/forms/valuationRules.ts`) in the browser and by `requestValuation` (`lib/forms/valuation.ts`) on the server; `RequestThanks` replaces it once sent. The owner questions live in messages under `faq.owners` (`OwnerFaq`), ready for the FAQ page.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
@@ -185,4 +190,4 @@ Express 5 + TypeScript, PostgreSQL (Docker Compose) + Prisma. Serves the same sh
 
 ## 9. Placeholders to replace before going live
 
-Photos (Unsplash or labelled placeholders), team portraits and names, testimonials and the founder quote on Find me a home, statistics and city averages, fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
+Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages, fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".

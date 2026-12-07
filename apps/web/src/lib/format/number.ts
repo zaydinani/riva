@@ -15,3 +15,11 @@ export function formatArea(squareMetres: number, locale: Locale): string {
 export function formatDecimal(value: number, locale: Locale): string {
   return new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 }).format(value);
 }
+
+/** Percentages with at most one decimal: 2.5 → "2.5%" (en), "2,5 %" (fr). */
+export function formatPercent(percent: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: 'percent',
+    maximumFractionDigits: 1,
+  }).format(percent / 100);
+}
