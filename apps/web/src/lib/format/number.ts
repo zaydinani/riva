@@ -10,3 +10,8 @@ export function formatNumber(value: number, locale: Locale): string {
 export function formatArea(squareMetres: number, locale: Locale): string {
   return `${formatNumber(squareMetres, locale)} m²`;
 }
+
+/** Distances with at most one decimal: 1.2 → "1.2" (en), "1,2" (fr). Units come from messages. */
+export function formatDecimal(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 }).format(value);
+}

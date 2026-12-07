@@ -36,3 +36,8 @@ export function listingTag(
   if (listing.status === 'under-offer') return 'under-offer';
   return isNewListing(listing, today) ? 'new' : 'available';
 }
+
+/** Photos of a home: the cover and its gallery. */
+export function photoTotal(listing: Pick<Listing, 'gallery'>): number {
+  return 1 + listing.gallery.length;
+}
