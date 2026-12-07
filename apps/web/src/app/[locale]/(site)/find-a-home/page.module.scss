@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+// Intro on the start side, the form on the end side from 1024px.
+.findHome {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+  padding-block: space(12) space(20);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: space(16);
+    padding-block: space(16) space(24);
+  }
+}
+
+.findHomeForm {
+  min-inline-size: 0;
+  scroll-margin-block-start: space(6);
+}

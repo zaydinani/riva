@@ -2,6 +2,26 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.8.0] — 2026-12-07 — Step 5: Find me a home
+
+### Added
+
+- Find me a home page (`/[locale]/find-a-home`): intro with "How it works" in four steps and a quote from the founder, then a request form in three steps (what → where and budget → how to reach you) and a review screen that lists every answer with an Edit button per step.
+- Step 1: buy, rent or short stay, property types, bedrooms. Step 2: cities, a two-handle budget slider whose scale and label follow the offer (price, per month, per night), must-haves, timing. Step 3: name, phone or WhatsApp, optional email, answer language, notes, "send me new homes", consent.
+- Each step is checked before the next one; errors show under the answer and focus moves to it. After sending, a thank-you replaces the form (what happens next, WhatsApp, "Browse homes now").
+- Works without JavaScript: every step shows at once and one button sends the form.
+- Server-action stub (`lib/forms/homeRequest.ts`) with the same rules as the browser (`lib/forms/homeRequestRules.ts`), honeypot and 2 s timing check; nothing is stored, only the offer, cities and timing are logged.
+- Components: `HomeRequestForm` (forms, with `ChoiceGroup`, the three steps and the review), `HomeRequestIntro` (sections).
+- `/find-a-home` in the sitemap and in the Lighthouse run. Texts in English, French and Arabic.
+
+### Changed
+
+- `PriceRange` can hide its histogram, take other field names and live outside a filter form.
+
+### Fixed
+
+- Clicking "Continue" on the last step could send the request at once, skipping the review (the same button element turned into the send button during the click).
+
 ## [0.7.0] — 2026-12-06 — Step 5: Property page
 
 ### Added

@@ -27,6 +27,9 @@ export const clientMessagePaths = [
   'home.offers',
   'home.chosen',
   'home.newsletter',
+  'features',
+  'findHome.form',
+  'findHome.success',
 ] as const;
 
 /** Copies the listed paths ("home.offers") out of the full messages. */

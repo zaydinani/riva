@@ -881,5 +881,141 @@
       "facts": "{facts}."
     },
     "trap": "Leave this field empty"
+  },
+  "findHome": {
+    "meta": {
+      "title": "Find me a home · Tell us what you need",
+      "description": "Buying, renting or staying in Tangier, Marrakech or Casablanca? Tell us what you need in three short steps and an advisor sends you the homes that match."
+    },
+    "intro": {
+      "eyebrow": "Find me a home",
+      "title": "Tell us what you <em>need</em>",
+      "text": "Not every home we know is online. Describe the one you want and an advisor in your city looks for it, including homes owners have not listed yet.",
+      "howTitle": "How it works",
+      "how": {
+        "one": {
+          "title": "You tell us",
+          "text": "Three short steps: what, where and budget, how to reach you."
+        },
+        "two": {
+          "title": "An advisor reads it",
+          "text": "The same day, in the city you chose."
+        },
+        "three": {
+          "title": "We send matches",
+          "text": "Homes we have visited, on WhatsApp or by email."
+        },
+        "four": {
+          "title": "You visit",
+          "text": "With the advisor, on a day that suits you."
+        }
+      },
+      "quote": "Half of our sales start with a request like this one. Tell us what matters, and we do the searching.",
+      "quoteName": "Yasmine El Amrani",
+      "quoteRole": "Founder, Riva"
+    },
+    "form": {
+      "label": "Your request",
+      "progress": "Step {step} of {count}",
+      "steps": {
+        "what": "What",
+        "where": "Where and budget",
+        "contact": "How to reach you",
+        "review": "Check and send"
+      },
+      "mode": "I want to",
+      "modes": {
+        "buy": "Buy",
+        "rent": "Rent long term",
+        "stay": "Book a short stay"
+      },
+      "types": "Type of home",
+      "typesHint": "Leave empty for any type.",
+      "bedrooms": "Bedrooms",
+      "bedroomsAny": "Any",
+      "bedroomsAtLeast": "At least {count, plural, one {# bedroom} other {# bedrooms}}",
+      "cities": "City",
+      "citiesHint": "Choose one or more.",
+      "budget": {
+        "buy": "Budget",
+        "rent": "Monthly budget",
+        "stay": "Budget per night"
+      },
+      "budgetHint": "In dirhams. Leave a field empty for no limit.",
+      "budgetMin": "From",
+      "budgetMax": "Up to",
+      "budgetAny": "Any",
+      "budgetMinAria": "Lowest budget",
+      "budgetMaxAria": "Highest budget",
+      "mustHaves": "Must-haves",
+      "mustHavesHint": "Only what you can't do without.",
+      "timing": "When",
+      "timings": {
+        "now": "As soon as possible",
+        "3-months": "Within 3 months",
+        "6-months": "Within 6 months",
+        "flexible": "No rush"
+      },
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "email": "Email",
+      "language": "We answer in",
+      "languages": {
+        "en": "English",
+        "fr": "French",
+        "ar": "Arabic",
+        "es": "Spanish"
+      },
+      "notes": "Anything else",
+      "notesHint": "A street you like, a school nearby, a date to move in…",
+      "newListings": "Send me new homes that match, as soon as they are listed",
+      "consent": "I agree that Riva contacts me about this request.",
+      "privacy": "Privacy policy",
+      "next": "Continue",
+      "back": "Back",
+      "reviewText": "Check your answers, then send. An advisor reads every request the same day.",
+      "edit": "Edit",
+      "editStep": "Edit: {step}",
+      "any": "Any",
+      "none": "None",
+      "noLimit": "No limit",
+      "budgetRange": "{min} to {max}",
+      "budgetFrom": "From {min}",
+      "budgetUpTo": "Up to {max}",
+      "newListingsYes": "Yes, send me new homes",
+      "newListingsNo": "No new homes by message",
+      "submit": "Send my request",
+      "trap": "Leave this field empty",
+      "errors": {
+        "mode": "Choose buy, rent or short stay.",
+        "cities": "Choose at least one city.",
+        "budget": "Write whole amounts, the first lower than the second.",
+        "timing": "Choose when you need the home.",
+        "name": "Write your name.",
+        "phone": "Write a phone number we can reach on WhatsApp.",
+        "email": "Write a valid email address, or leave it empty.",
+        "language": "Choose a language.",
+        "notes": "Keep it under 1,000 characters.",
+        "consent": "We need your agreement to contact you.",
+        "summary": "Some answers need a look.",
+        "failed": "The request could not be sent. Try again, or message us on WhatsApp."
+      },
+      "reviewNewListings": "New homes",
+      "notGiven": "Not given"
+    },
+    "success": {
+      "title": "Thank you, {name}.",
+      "titleAnonymous": "Thank you.",
+      "text": "An advisor reads your request today and sends you the first homes that match, usually within a day.",
+      "next": "What happens next",
+      "steps": {
+        "one": "We look through our homes and the ones owners have just told us about.",
+        "two": "You get the matches on WhatsApp, or by email if you prefer.",
+        "three": "You choose which ones to visit; the advisor comes with you."
+      },
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappMessage": "Hello Riva, I have just sent a request on the Find me a home page.",
+      "browse": "Browse homes now"
+    }
   }
 }

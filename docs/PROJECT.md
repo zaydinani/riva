@@ -132,13 +132,13 @@ riva/
                        Property page: ListingGallery, ListingSummary, PropertyBlock, ListingAbout,
                        ListingAmenities, ListingFloorPlans, ListingLocation, AdvisorCard,
                        ViewingRequest, BrochureRequest, StayBooking, StayCalendar, BookingCard,
-                       HouseRules, CancellationPolicy, SimilarHomes
+                       HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro
     src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings and agency numbers (read only through lib/data)
     src/lib/data/      listings repository + zod schemas (demo today, API later); vocabulary.ts and
                        listingQuery.ts (URL filters) have no zod, so the browser can use them
-    src/lib/forms/     server actions (newsletter, property requests), their rules and states
+    src/lib/forms/     server actions (newsletter, property requests, home request), their rules and states
     src/lib/seo/       canonical/hreflang alternates, JSON-LD builders
     src/i18n/clientMessages.ts  translation namespaces sent to the browser
     tests/unit/        Vitest (brand, messages, routing, env)
@@ -166,6 +166,8 @@ riva/
 
 **Property page** (step 5): `/[locale]/properties/[slug]`, built for every slug (`dynamicParams = false`). `getListingPage(slug)` returns the listing, its page content (`content/listingDetails.ts`: description, amenities, nearby places, `sale` / `rent` / `stay` figures) and its advisor; the data layer refuses a home without the figures its offer needs. Stays wrap the page in `StayBookingProvider` so the calendar (in the page) and the booking card (in the side column) share the chosen dates. Requests go to server actions in `lib/forms/propertyRequests.ts` (stubs: checked, logged without personal details, not stored); the rules in `lib/booking` run in the browser and again on the server. Sold and rented homes keep their page but are `noindex`; JSON-LD BreadcrumbList + RealEstateListing.
 
+**Find me a home** (step 5): `/[locale]/find-a-home`. `HomeRequestForm` (`components/forms`, client) holds the three steps (`HomeRequestSteps.tsx`), the review (`HomeRequestReview.tsx`) and `ChoiceGroup` (fieldset of choice tiles: tiles, features, chips or steps layout) in one `<form>`; steps are hidden with `@media (scripting: enabled)`, so without JavaScript all show and a no-script button sends. "Continue" checks the current step with `checkHomeRequest(form, [step])` (`lib/forms/homeRequestRules.ts`, plain TypeScript); the server action `requestHome` (`lib/forms/homeRequest.ts`) checks everything again. The page passes the budget ends per offer (lowest and highest price on offer) and the WhatsApp link. After sending, the thank-you replaces the form and takes the focus.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
@@ -183,4 +185,4 @@ Express 5 + TypeScript, PostgreSQL (Docker Compose) + Prisma. Serves the same sh
 
 ## 9. Placeholders to replace before going live
 
-Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, statistics and city averages, fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
+Photos (Unsplash or labelled placeholders), team portraits and names, testimonials and the founder quote on Find me a home, statistics and city averages, fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
