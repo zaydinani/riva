@@ -23,6 +23,8 @@ type ImagePlaceholderProps = {
   caption?: string;
   /** `dark` = for Midnight bands. */
   tone?: 'default' | 'dark';
+  /** `top` when buttons sit over the bottom of the block (galleries). */
+  captionPosition?: 'bottom' | 'top';
   className?: string;
 };
 
@@ -35,6 +37,7 @@ export function ImagePlaceholder({
   label,
   caption,
   tone = 'default',
+  captionPosition = 'bottom',
   className,
 }: ImagePlaceholderProps) {
   return (
@@ -50,7 +53,13 @@ export function ImagePlaceholder({
       style={{ aspectRatio: ratios[ratio] }}
     >
       {caption && (
-        <span className={styles.imagePlaceholderCaption} aria-hidden="true">
+        <span
+          className={clsx(
+            styles.imagePlaceholderCaption,
+            captionPosition === 'top' && styles.imagePlaceholderCaptionTop,
+          )}
+          aria-hidden="true"
+        >
           {caption}
         </span>
       )}

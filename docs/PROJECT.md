@@ -128,12 +128,17 @@ riva/
                        Footer, WhatsAppButton, CookieBanner
     src/lib/contact/whatsapp.ts  wa.me links; src/lib/consent/consent.ts  cookie answer
     src/components/sections/  home sections, SectionIntro, PropertyCard; Properties: ListingsHeader,
-                       ListingFilters, ListingsToolbar, ListingResults, ListingCard, ListingMap
+                       ListingFilters, ListingsToolbar, ListingResults, ListingCard, ListingMap;
+                       Property page: ListingGallery, ListingSummary, PropertyBlock, ListingAbout,
+                       ListingAmenities, ListingFloorPlans, ListingLocation, AdvisorCard,
+                       ViewingRequest, BrochureRequest, StayBooking, StayCalendar, BookingCard,
+                       HouseRules, CancellationPolicy, SimilarHomes
+    src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings and agency numbers (read only through lib/data)
     src/lib/data/      listings repository + zod schemas (demo today, API later); vocabulary.ts and
                        listingQuery.ts (URL filters) have no zod, so the browser can use them
-    src/lib/forms/     newsletter server action, rules and state
+    src/lib/forms/     server actions (newsletter, property requests), their rules and states
     src/lib/seo/       canonical/hreflang alternates, JSON-LD builders
     src/i18n/clientMessages.ts  translation namespaces sent to the browser
     tests/unit/        Vitest (brand, messages, routing, env)
@@ -158,6 +163,8 @@ riva/
 **Layout** (step 4, moved into `SiteFrame` in step 5): every page renders skip link → `Header` → `<main id="main">` (pages go inside) → `Footer` → floating `WhatsAppButton` → `CookieBanner`. Header: full bar from 1280px, logo · WhatsApp · menu below; `variant="overlay"` for the home hero. The mobile menu is a modal `<dialog>`. Language links keep the path. The cookie answer is stored in localStorage (`riva:consent:v1`); measurement, if ever added, must check `readConsent() === 'accepted'`.
 
 **Properties** (step 5): every filter lives in the URL (`lib/data/listingQuery.ts`: `mode`, `city`, `type`, `minPrice`, `maxPrice`, `beds`, `baths`, `minArea`, `maxArea`, `features`, `listed`, `hideOffer`, `sort`, `view`, `page`; defaults left out, fixed order, lenient reading). The page renders one empty GET `<form id="listing-filters">` (`ListingFilterForm`); inputs anywhere on the page join it with `form="listing-filters"`. With JavaScript a change listener (250 ms) replaces the URL without scrolling; without it the "Show N homes" button submits the form. `searchListings(query)` in `lib/data/listings.ts` filters (sold and rented homes never listed; a price on request never matches a price range), counts each offer tab, gives the prices for the histogram (without the price filter) and pages by 10 ("Show more homes" adds a page). Map view: Leaflet + OpenStreetMap tiles, loaded only in map view (`next/dynamic`, no SSR); pins are buttons. Only `/properties` with an offer and/or a city is indexed; any other filter, sort, view or page is `noindex, follow` with the canonical on the offer + city page. Form controls: `ChoiceTile`, `FilterField`, `PriceRange`, `ListingFilterForm` (`components/forms`); `FilterPanel` (side column from 1024px, bottom sheet below) in `components/ui`.
+
+**Property page** (step 5): `/[locale]/properties/[slug]`, built for every slug (`dynamicParams = false`). `getListingPage(slug)` returns the listing, its page content (`content/listingDetails.ts`: description, amenities, nearby places, `sale` / `rent` / `stay` figures) and its advisor; the data layer refuses a home without the figures its offer needs. Stays wrap the page in `StayBookingProvider` so the calendar (in the page) and the booking card (in the side column) share the chosen dates. Requests go to server actions in `lib/forms/propertyRequests.ts` (stubs: checked, logged without personal details, not stored); the rules in `lib/booking` run in the browser and again on the server. Sold and rented homes keep their page but are `noindex`; JSON-LD BreadcrumbList + RealEstateListing.
 
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 

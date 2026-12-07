@@ -1,0 +1,43 @@
+@use 'abstracts' as *;
+
+.shareButton {
+  position: relative;
+  display: inline-flex;
+}
+
+.shareButtonControl {
+  @include focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  padding-inline: space(4);
+  border: line(border);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  font: inherit;
+  font-size: text-size(sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  @include on-hover {
+    &:hover {
+      border-color: color(accent);
+    }
+  }
+}
+
+// Under the button, on the end side, so it never pushes the breadcrumb around.
+.shareButtonMessage {
+  position: absolute;
+  inset-block-start: calc(100% + #{space(2)});
+  inset-inline-end: 0;
+  color: color(muted);
+  font-size: text-size(sm);
+  white-space: nowrap;
+
+  &:empty {
+    display: none;
+  }
+}

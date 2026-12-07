@@ -596,5 +596,290 @@
       "text": "Un problème est survenu de notre côté. Réessayez, ou écrivez à un conseiller sur WhatsApp.",
       "retry": "Réessayer"
     }
+  },
+  "levels": {
+    "basement": "Sous-sol",
+    "ground": "Rez-de-chaussée",
+    "first": "Premier étage",
+    "second": "Deuxième étage",
+    "apartment": "Appartement",
+    "roof": "Toit-terrasse"
+  },
+  "rooms": {
+    "facade": "Façade",
+    "entrance": "Entrée",
+    "living-room": "Séjour",
+    "kitchen": "Cuisine",
+    "dining": "Salle à manger",
+    "bedroom": "Chambre principale",
+    "bathroom": "Salle de bains",
+    "terrace": "Terrasse",
+    "roof-terrace": "Toit-terrasse",
+    "balcony": "Balcon",
+    "courtyard": "Patio",
+    "pool": "Piscine",
+    "garden": "Jardin",
+    "view": "La vue"
+  },
+  "places": {
+    "beach": "Plage",
+    "medina": "Médina",
+    "school": "École internationale",
+    "supermarket": "Supermarché",
+    "station": "Gare",
+    "airport": "Aéroport",
+    "park": "Parc",
+    "corniche": "Corniche",
+    "golf": "Golf",
+    "tram": "Arrêt de tram"
+  },
+  "amenities": {
+    "groups": {
+      "inside": "Intérieur",
+      "outside": "Extérieur",
+      "services": "Services et sécurité"
+    },
+    "fitted-kitchen": "Cuisine équipée",
+    "air-con": "Climatisation",
+    "central-heating": "Chauffage central",
+    "fireplace": "Cheminée",
+    "double-glazing": "Double vitrage",
+    "laundry": "Buanderie",
+    "washing-machine": "Lave-linge",
+    "storage": "Débarras",
+    "wifi": "Wi-Fi",
+    "linen": "Serviettes et draps",
+    "furnished": "Meublé",
+    "workspace": "Bureau pour travailler",
+    "pool": "Piscine",
+    "garden": "Jardin",
+    "terrace": "Terrasse",
+    "roof-terrace": "Toit-terrasse",
+    "balcony": "Balcon",
+    "sea-view": "Vue mer",
+    "barbecue": "Coin barbecue",
+    "outdoor-shower": "Douche extérieure",
+    "outdoor-dining": "Repas dehors",
+    "sun-loungers": "Transats",
+    "garage": "Garage",
+    "parking": "Parking",
+    "lift": "Ascenseur",
+    "gated": "Entrée sécurisée",
+    "alarm": "Alarme",
+    "guard": "Gardien",
+    "concierge": "Concierge",
+    "solar-water": "Chauffe-eau solaire",
+    "fibre": "Internet fibre",
+    "water-tank": "Réserve d’eau"
+  },
+  "advisorRoles": {
+    "sales": "Ventes",
+    "rentals": "Locations",
+    "stays": "Courts séjours"
+  },
+  "property": {
+    "crumb": {
+      "buy": "Acheter",
+      "rent": "Louer",
+      "stay": "Courts séjours"
+    },
+    "share": {
+      "label": "Partager",
+      "aria": "Partager ce bien",
+      "copied": "Lien copié",
+      "failed": "Copiez le lien dans la barre d’adresse"
+    },
+    "gallery": {
+      "label": "Photos du bien",
+      "all": "{count, plural, one {La photo} other {Les # photos}}",
+      "plans": "Plans",
+      "caption": "Photo · {room}",
+      "alt": "{room}, {title}",
+      "dialog": "Photos : {title}",
+      "close": "Fermer les photos",
+      "position": "{index} sur {count}",
+      "previous": "Photo précédente",
+      "next": "Photo suivante"
+    },
+    "ref": "Réf. {ref}",
+    "summary": {
+      "perM2": "{price} / m² · prix confirmé par écrit le {date}",
+      "rentCharges": "{charges} de charges par mois · caution {months}",
+      "rentIncluded": "Charges comprises · caution {months}",
+      "stayFor": "par nuit, jusqu’à {count, plural, one {# voyageur} other {# voyageurs}}",
+      "visited": "Visité et photographié par {advisor} le {date} · répond en {minutes, plural, =60 {une heure} other {# min}} environ"
+    },
+    "facts": {
+      "label": "L’essentiel",
+      "area": "Surface habitable",
+      "plot": "Terrain",
+      "bedrooms": "Chambres",
+      "bathrooms": "Salles de bains",
+      "floors": "Niveaux",
+      "built": "Construction",
+      "guests": "Voyageurs",
+      "inside": "Intérieur",
+      "pool": "Piscine",
+      "private": "Privée",
+      "minStay": "Séjour minimum",
+      "deposit": "Caution",
+      "charges": "Charges par mois",
+      "included": "Comprises",
+      "minLease": "Bail minimum",
+      "availableFrom": "Disponible à partir du",
+      "shared": "Partagée"
+    },
+    "months": "{count, plural, one {# mois} other {# mois}}",
+    "about": {
+      "home": "À propos de ce bien",
+      "stay": "À propos de ce <em>séjour</em>"
+    },
+    "amenities": {
+      "features": "Équipements",
+      "included": "Ce qui est <em>inclus</em>"
+    },
+    "plans": {
+      "title": "Plans",
+      "label": "Plan : {name}"
+    },
+    "location": {
+      "home": "Emplacement",
+      "stay": "Où il <em>se trouve</em>",
+      "noteViewing": "Zone approximative · adresse exacte une fois la visite réservée",
+      "noteBooking": "Zone approximative · adresse exacte une fois la réservation confirmée",
+      "map": "Carte de la zone approximative du bien",
+      "km": "{km} km",
+      "drive": "{minutes} min en voiture",
+      "walk": "{minutes} min à pied",
+      "named": "{place}, {name}"
+    },
+    "advisor": {
+      "forHome": "Votre conseiller pour ce bien",
+      "languages": "Parle {languages}"
+    },
+    "viewing": {
+      "title": "Réserver une visite",
+      "text": "Six jours sur sept. Confirmation sur WhatsApp dans l’heure.",
+      "day": "Jour",
+      "time": "Heure",
+      "name": "Votre nom",
+      "phone": "Téléphone ou WhatsApp",
+      "submit": "Demander {slot}",
+      "slot": "{day}, {time}",
+      "whatsapp": "Écrire à {advisor} sur WhatsApp",
+      "whatsappMessage": "Bonjour, je souhaite visiter le bien « {title} » ({ref}).",
+      "video": "À l’étranger ? Demandez une visite en vidéo.",
+      "success": "Merci, {name}. {advisor} vous confirme {slot} sur WhatsApp dans l’heure.",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "phone": "Indiquez un numéro joignable sur WhatsApp.",
+        "slot": "Choisissez un jour et une heure.",
+        "failed": "La demande n’a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp."
+      }
+    },
+    "brochure": {
+      "text": "Le prix, les frais et les plans dans un PDF, par e-mail.",
+      "open": "Recevoir le dossier",
+      "email": "Adresse e-mail",
+      "submit": "Envoyer",
+      "success": "Merci. Le dossier part vers {email}.",
+      "errors": {
+        "email": "Indiquez une adresse e-mail valide.",
+        "failed": "L’envoi a échoué. Réessayez dans un instant."
+      }
+    },
+    "calendar": {
+      "title": "Choisissez vos <em>dates</em>",
+      "pickIn": "Choisissez le jour d’arrivée",
+      "pickOut": "Choisissez maintenant le jour de départ ({count, plural, one {# nuit} other {# nuits}} minimum)",
+      "range": "{count, plural, one {# nuit} other {# nuits}} · du {from} au {to}",
+      "previous": "Mois précédents",
+      "next": "Mois suivants",
+      "yours": "Votre séjour",
+      "booked": "Réservé",
+      "free": "Libre",
+      "clear": "Effacer les dates",
+      "dayBooked": "{date}, réservé",
+      "dayOff": "{date}, indisponible",
+      "tooShort": "Les séjours ici durent au moins {count, plural, one {# nuit} other {# nuits}}.",
+      "overlaps": "Des nuits sont déjà réservées entre les deux. Choisissez un autre jour de départ."
+    },
+    "booking": {
+      "label": "Réserver ce séjour",
+      "minimum": "{count, plural, one {# nuit} other {# nuits}} minimum · ménage inclus dans le total",
+      "checkIn": "Arrivée",
+      "checkOut": "Départ",
+      "addDate": "Ajouter une date",
+      "guests": "Voyageurs",
+      "fewer": "Un voyageur de moins",
+      "more": "Un voyageur de plus",
+      "nights": "{price} × {count, plural, one {# nuit} other {# nuits}}",
+      "cleaning": "Ménage, une fois",
+      "agencyFee": "Frais d’agence",
+      "none": "Aucun",
+      "total": "Total",
+      "name": "Votre nom",
+      "phone": "Téléphone ou WhatsApp",
+      "submit": "Demander la réservation",
+      "whatsapp": "Écrire à {advisor} sur WhatsApp",
+      "whatsappMessage": "Bonjour, je souhaite séjourner à « {title} » ({ref}).",
+      "whatsappDates": "Bonjour, je souhaite séjourner à « {title} » ({ref}) du {from} au {to}, {count, plural, one {# voyageur} other {# voyageurs}}.",
+      "payNothing": "Vous ne payez rien maintenant. {advisor} confirme les dates dans l’heure, puis envoie les informations de paiement.",
+      "success": "Merci, {name}. {advisor} vous confirme le séjour du {from} au {to} sur WhatsApp dans l’heure.",
+      "errors": {
+        "dates": "Choisissez d’abord vos dates dans le calendrier.",
+        "name": "Indiquez votre nom.",
+        "phone": "Indiquez un numéro joignable sur WhatsApp.",
+        "failed": "La demande n’a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp."
+      }
+    },
+    "rules": {
+      "title": "Règles de la <em>maison</em>",
+      "checkIn": "Arrivée à partir de {time}",
+      "checkInNote": "{advisor} vous accueille avec les clés",
+      "checkOut": "Départ avant {time}",
+      "checkOutNote": "Départ tardif sur demande",
+      "noParties": "Ni fêtes ni événements",
+      "noPartiesNote": "Calme après 23 h, voisins proches",
+      "smokingOutside": "Non-fumeur à l’intérieur",
+      "smokingOutsideNote": "Possible sur la terrasse et au jardin",
+      "noSmoking": "Non-fumeur",
+      "petsNo": "Animaux non admis",
+      "petsOnRequest": "Animaux sur demande",
+      "petsOnRequestNote": "Demandez avant de réserver",
+      "petsYes": "Animaux bienvenus",
+      "guests": "Jusqu’à {count, plural, one {# voyageur} other {# voyageurs}}",
+      "children": "Enfants et bébés bienvenus, lit bébé disponible",
+      "noChildren": "Peu adapté aux jeunes enfants"
+    },
+    "cancellation": {
+      "title": "Si vos plans <em>changent</em>",
+      "free": "Annulation gratuite jusqu’à 14 jours avant l’arrivée.",
+      "half": "Entre 14 et 7 jours : la moitié du séjour est remboursée.",
+      "late": "Moins de 7 jours : la première nuit est retenue, le reste est remboursé.",
+      "deposit": "Une caution de {amount} est demandée à l’arrivée et rendue au départ, après un tour des lieux avec vous."
+    },
+    "similar": {
+      "eyebrow": {
+        "buy": "Aussi à vendre",
+        "rent": "Aussi à louer",
+        "stay": "Courts séjours"
+      },
+      "title": {
+        "buy": "Biens <em>similaires</em>",
+        "rent": "Biens <em>similaires</em>",
+        "stay": "D’autres lieux où <em>séjourner</em>"
+      },
+      "all": {
+        "buy": "Tous les biens à vendre",
+        "rent": "Tous les biens à louer",
+        "stay": "Tous les courts séjours"
+      }
+    },
+    "meta": {
+      "title": "{title}, {city} · {mode}",
+      "facts": "{facts}."
+    },
+    "trap": "Laissez ce champ vide"
   }
 }

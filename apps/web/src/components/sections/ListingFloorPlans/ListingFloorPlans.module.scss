@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.listingFloorPlans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.listingFloorPlansItem {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin: 0;
+  padding: space(6);
+  border: line(border);
+}
+
+.listingFloorPlansCaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: space(4);
+}
+
+.listingFloorPlansLevel {
+  font-family: font(display);
+  font-size: text-size(xl);
+}
+
+.listingFloorPlansArea {
+  @include numbers;
+  color: color(muted);
+  font-size: text-size(sm);
+}

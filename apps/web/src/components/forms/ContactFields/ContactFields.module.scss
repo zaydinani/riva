@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+.contactFields {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+}
+
+.contactFieldsItem {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+
+  // A phone number typed left to right still sits on the start side of an Arabic page.
+  input[dir='ltr']:placeholder-shown {
+    text-align: start;
+  }
+}
+
+.contactFieldsLabel {
+  @include visually-hidden;
+}

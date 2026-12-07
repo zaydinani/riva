@@ -1,0 +1,178 @@
+@use 'abstracts' as *;
+
+.bookingCard {
+  border: line(text);
+  background: color(page);
+}
+
+.bookingCardHidden {
+  @include visually-hidden;
+}
+
+.bookingCardTop {
+  padding: space(6) space(6) space(6);
+  border-block-end: line(border);
+
+  @include mq(md) {
+    padding: rem(28px) rem(28px) space(6);
+  }
+}
+
+.bookingCardMinimum {
+  margin: space(2) 0 space(5);
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.bookingCardDates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: line(border);
+}
+
+.bookingCardDate {
+  @include focus-ring;
+  padding: space(3) space(4);
+  color: color(text);
+  text-decoration: none;
+
+  & + & {
+    border-inline-start: line(border);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+      text-decoration: none;
+      background: color(surface);
+    }
+  }
+}
+
+.bookingCardSmall {
+  display: block;
+  color: color(muted);
+  font-size: text-size(2xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bookingCardValue {
+  @include numbers;
+  display: block;
+  margin-block-start: space(1);
+  font-size: text-size(base);
+}
+
+.bookingCardGuests {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: space(2) space(4);
+  border: line(border);
+  border-block-start: 0;
+}
+
+.bookingCardStepper {
+  display: flex;
+  gap: space(2);
+}
+
+.bookingCardStep {
+  @include focus-ring;
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: space(10);
+  block-size: space(10);
+  padding: 0;
+  border: line(text);
+  border-radius: radius();
+  background: color(page);
+  color: color(text);
+  cursor: pointer;
+
+  &:disabled {
+    border-color: color(border);
+    color: color(border);
+    cursor: default;
+  }
+}
+
+.bookingCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  padding: space(6);
+
+  @include mq(md) {
+    padding: space(6) rem(28px) rem(28px);
+  }
+}
+
+.bookingCardCosts {
+  margin: 0;
+}
+
+.bookingCardLine,
+.bookingCardTotal {
+  @include numbers;
+  display: flex;
+  justify-content: space-between;
+  gap: space(4);
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+.bookingCardLine {
+  padding-block: space(1);
+  font-size: text-size(base);
+}
+
+.bookingCardLineMuted {
+  color: color(muted);
+}
+
+.bookingCardTotal {
+  align-items: baseline;
+  margin-block-start: space(2);
+  padding-block-start: space(3);
+  border-block-start: line(text);
+  font-weight: 700;
+
+  dd {
+    font-size: text-size(2xl);
+  }
+}
+
+.bookingCardHint {
+  margin: 0;
+  padding-block: space(3);
+  color: color(muted);
+  font-size: text-size(base);
+  line-height: 1.6;
+}
+
+.bookingCardForm {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  margin-block-start: space(2);
+}
+
+.bookingCardNote {
+  margin: space(1) 0 0;
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.6;
+}
+
+.bookingCardAdvisor {
+  padding: space(4) rem(28px);
+  border-block-start: line(border);
+}

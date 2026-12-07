@@ -2,6 +2,28 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.7.0] — 2026-12-06 — Step 5: Property page
+
+### Added
+
+- Property page (`/[locale]/properties/[slug]`) in three variants: sale, rent and short stay. Gallery with a full-screen viewer, summary with price and facts, about, features, floor plans, location map with places nearby, advisor, similar homes, Share (share sheet on phones, copy link on computers).
+- Sale and rent: "Book a viewing" (day, time, name, phone, WhatsApp) and "Send me the details" by email. Rent shows deposit, charges, minimum lease and available from.
+- Short stay: two-month availability calendar, guests, price for the nights + cleaning, "Request to book", house rules and cancellation terms.
+- Server-action stubs for the three requests (`lib/forms/propertyRequests.ts`), with honeypot and timing check; nothing is stored yet.
+- Components: `ListingGallery`, `ListingSummary`, `ListingAbout`, `ListingAmenities`, `ListingFloorPlans`, `ListingLocation`, `AdvisorCard`, `ViewingRequest`, `BrochureRequest`, `StayBooking`, `StayCalendar`, `BookingCard`, `HouseRules`, `CancellationPolicy`, `SimilarHomes`, `PropertyBlock` (sections); `ContactFields`, `SpamGuard` (forms); `ShareButton` (ui).
+- Booking rules in `lib/booking` (stay dates, viewing slots, shop day); page content per home in `src/content/listingDetails.ts` (description, amenities, nearby places, lease or stay rules) and advisors in `src/content/advisors.ts`.
+- SEO: metadata per home, `noindex` for sold or rented homes, BreadcrumbList + RealEstateListing JSON-LD, every home in the sitemap.
+- Texts in English, French and Arabic. Tests: unit tests for the rules, the requests and every new component; e2e for the three variants, gallery, share, forms, calendar, axe and no sideways scroll.
+
+### Changed
+
+- Cards count photos from the gallery (cover + gallery) instead of a separate number.
+- `ImagePlaceholder` can put its caption at the top.
+
+### Fixed
+
+- The Properties error page showed raw translation keys.
+
 ## [0.6.0] — 2026-12-06 — Step 5: Properties
 
 ### Added

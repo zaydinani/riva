@@ -5,10 +5,10 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Step 5 — Properties is done on branch `feat/properties` and waiting for the owner's review. Once approved, merge it into `main`, push, and start the **Property page** (`/[locale]/properties/[slug]`, sale / rent / stay variants) on a new branch `feat/property-page`:
+Step 5 — Property page is done on branch `feat/property-page` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **Find me a home** on a new branch `feat/find-me-a-home`:
 
-1. Cards and map already link to `/properties/<slug>` (404 until this page exists); `listingHref` in `lib/data/listingText.ts` builds the path.
-2. Read the design for the three variants (`docs/PROJECT.md` §4) and extend `lib/data/schemas.ts` only with the fields the page shows.
+1. Read the design (`docs/PROJECT.md` §4: intro + how it works, 3-step form, summary) and `roadmap/03-site-map-and-pages.md`.
+2. Reuse the form pieces of the property page (`ContactFields`, `SpamGuard`, the server-action pattern in `lib/forms/propertyRequests.ts`).
 3. Full definition of done (§5); measure Lighthouse the same way and report.
 4. Ask the owner before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
@@ -64,7 +64,14 @@ Step 5 — Properties is done on branch `feat/properties` and waiting for the ow
     - SEO: offer + city pages indexed, everything else `noindex, follow` with the canonical on the offer + city page; BreadcrumbList JSON-LD; `/properties` in the sitemap; Lighthouse now also checks /en|fr|ar/properties
     - Found and fixed while testing: **the language proxy never ran except on `/`** (its matcher lost a backslash), so `/properties` without a prefix gave 404 and dynamic pages showed English on /fr and /ar; once fixed, the proxy also caught `/icon` (favicon 404) and added hreflang headers with the wrong host (SEO 92), both fixed (icons skipped, `alternateLinks: false`); the offer tabs squeezed their labels to nothing at 360px (now wrap onto two rows); two lint errors (state set in an effect, ref written during render); jsdom has no `matchMedia` (stubbed in the FilterPanel test)
     - Results: `npm run check` ✅ · `npm test` 196/196 ✅ · `npm run e2e` 90/90 ✅ (axe 0 serious on Properties grid and map in en/fr/ar, filters, chips, empty state, paging, map pins and list, phone filter sheet, indexing, language from the URL, prefix redirect, icon, no sideways scroll at 360/768/1440 in each language and view) · Lighthouse mobile (3 runs, noisy machine: Home also dropped 10–20 points against its earlier runs): Properties performance en 57–78, fr 68–73, ar 50–67 (an earlier, quieter run gave en 79–99, fr 88–100, ar 73–94), **below the 95 target**; accessibility 100, best practices 96, SEO 100 · checked at 360 (ar), 768 (fr), 1440 (en, grid and map)
-  - [ ] Property page (sale / rent / stay)
+  - [x] **Property page** (branch `feat/property-page`, 2026-12-06)
+    - `/[locale]/properties/[slug]` for the 12 demo homes (static, unknown slugs 404 page): breadcrumbs + Share, gallery (5 tiles, "All N photos" full-screen viewer with arrows and Escape), summary (city, status, reference, H1, price, facts), about, features (grouped for sales and rentals, one list for stays), floor plans (`FloorPlan` drawings), location (approximate area on a Leaflet map loaded when it comes near the screen, places nearby with distance and time), advisor card, similar homes
+    - Sale and rent: "Book a viewing" card (next 4 viewing days, 4 times, name + phone, WhatsApp link) and "Send me the details" by email; rent shows deposit, charges, minimum lease and available from
+    - Stay: two-month calendar with booked nights (a booked night can still be the check-out morning), minimum stay, guests, nights × price + cleaning = total, "Request to book", house rules, cancellation terms
+    - Requests are server-action stubs like the newsletter (`lib/forms/propertyRequests.ts`): real checks, honeypot, 2 s timing check, thank-you message, nothing stored, only the reference and dates logged
+    - SEO: title "{title}, {city} · {offer}", description from the first paragraph, canonical + hreflang, `noindex` for sold or rented homes, JSON-LD BreadcrumbList + RealEstateListing, every home in the sitemap
+    - Found and fixed while testing: the Properties error page showed raw keys (`properties.error` was not sent to the browser); the viewing day buttons had a name ("10 December 2026") that did not contain their visible text "Thu 10" (axe, WCAG 2.5.3); captions covered the gallery buttons (moved to the top); the map read its bounds before it had a view; "Photo · Photo ·" doubled captions
+    - Results: `npm run check` ✅ · `npm test` 254/254 ✅ · `npm run e2e` 134/134 ✅ (axe 0 serious on sale, rent and stay pages in en/fr/ar, gallery, share, viewing form, calendar booking, not-found, sitemap, no sideways scroll at 360/768/1440 in each language and offer) · Lighthouse mobile (3 runs): property pages performance en 66–90, fr 57–71, ar 49–77 (same run, Home 68–83 and Properties 50–87: a noisy machine; the slow runs wait on script, LCP 3.5–5.3 s against 1.2 s in the fast ones), **below the 95 target**; accessibility 100, best practices 96 (prefetch 404s of pages not built yet), SEO 100 · checked at 360 (ar), 768 and 1440 in LTR and RTL
   - [ ] Find me a home
   - [ ] List your property
   - [ ] Cities (`/cities/[slug]`)
@@ -84,8 +91,9 @@ Step 5 — Properties is done on branch `feat/properties` and waiting for the ow
 
 ## Known issues
 
+- Property page Lighthouse performance is below 95 too (see the step results); the client parts are the gallery viewer, the request cards, the stay calendar and the lazy map.
 - Properties Lighthouse performance is below 95 (see the step results). The largest paint is the page title; the simulated phone waits on the script of the filter controls (tiles, price slider, panel, form are client components). Fewer client components would need behaviour changes (ask the owner first).
-- Property cards and map link to `/properties/<slug>`, which does not exist until the next page; Lighthouse logs those prefetch 404s (best practices 96).
+- An unknown home (`/en/properties/no-such-home`) shows Next's plain "404" page with a `noindex` tag but answers **200**, while other unknown addresses answer 404. Fix it with the site's own 404 page (step "404"): add `[locale]/not-found.tsx` and check the status again.
 - The map uses OpenStreetMap's public tiles; a live site should move to a tile provider with an account (README, "Outside services").
 
 - A stray empty folder tree `C:\c\Users\…\kit` was created by a mistyped path during step 3 (outside the project, three copies of the kit page files). Safe to delete by hand: `Remove-Item -Recurse C:\c`.

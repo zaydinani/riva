@@ -7,7 +7,7 @@ import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Price } from '@/components/ui/Price';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { listingHref, listingTag, localize } from '@/lib/data/listingText';
+import { listingHref, listingTag, localize, photoTotal } from '@/lib/data/listingText';
 import type { Listing } from '@/lib/data/schemas';
 import { formatDate, formatMoney, formatNumber } from '@/lib/format';
 import styles from './ListingCard.module.scss';
@@ -87,7 +87,7 @@ export function ListingCard({
         <span className={styles.listingCardBadges}>
           <span className={styles.listingCardBadge}>
             <Icon icon={Camera} size="sm" />
-            {t('photos', { count: listing.photoCount })}
+            {t('photos', { count: photoTotal(listing) })}
           </span>
           {listing.hasVideo && (
             <span className={styles.listingCardBadge}>

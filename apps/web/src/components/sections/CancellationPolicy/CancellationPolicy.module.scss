@@ -1,0 +1,24 @@
+@use 'abstracts' as *;
+
+.cancellationPolicy {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cancellationPolicyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  font-size: text-size(base);
+  line-height: 1.55;
+}
+
+.cancellationPolicyIcon {
+  flex: none;
+  margin-block-start: rem(3px);
+  color: color(accent);
+}

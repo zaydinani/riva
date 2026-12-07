@@ -1,0 +1,77 @@
+@use 'abstracts' as *;
+
+.listingAmenitiesGroups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.listingAmenitiesGroupTitle {
+  margin-block-end: space(5);
+}
+
+.listingAmenitiesList,
+.listingAmenitiesFlat {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listingAmenitiesList {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+}
+
+.listingAmenitiesFlat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(5) space(6);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.listingAmenitiesItem {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  font-size: text-size(base);
+  line-height: 1.35;
+}
+
+.listingAmenitiesFlat .listingAmenitiesItem {
+  align-items: center;
+}
+
+.listingAmenitiesIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: rem(36px);
+  block-size: rem(36px);
+  margin-block-start: rem(-6px);
+  border: line(border);
+  color: color(accent);
+}
+
+.listingAmenitiesFlat .listingAmenitiesIcon {
+  margin-block-start: 0;
+}
+
+.listingAmenitiesNote {
+  display: block;
+  margin-block-start: space(1);
+  color: color(muted);
+  font-size: text-size(sm);
+}

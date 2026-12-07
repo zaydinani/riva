@@ -1,0 +1,39 @@
+@use 'abstracts' as *;
+
+.houseRules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: space(10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.houseRulesItem {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+  padding-block: space(4);
+  border-block-end: line(border);
+}
+
+.houseRulesIcon {
+  flex: none;
+  color: color(accent);
+}
+
+.houseRulesText {
+  margin: 0;
+  font-size: text-size(base);
+}
+
+.houseRulesNote {
+  display: block;
+  margin-block-start: space(1);
+  color: color(muted);
+  font-size: text-size(sm);
+}

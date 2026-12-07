@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+// Breadcrumb on the start side, Share on the end side.
+.propertyTop {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: space(4) space(6);
+  padding-block: space(6);
+
+  @include mq(lg) {
+    padding-block: rem(28px) space(6);
+  }
+}
+
+// Details on the start side, the viewing or booking card on the end side from 1024px.
+.propertyBody {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+  padding-block: space(12) space(20);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: start;
+    gap: space(16);
+    padding-block: space(16) space(24);
+  }
+
+  @include mq(xl) {
+    gap: rem(88px);
+  }
+}
+
+.propertyMain {
+  min-inline-size: 0;
+}
+
+// Follows the visitor down the page beside the details.
+.propertyAside {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(6);
+  }
+}
