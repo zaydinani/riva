@@ -1,10 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { getListings, listingHref } from '@/lib/data/listings';
+import { cityValues } from '@/lib/data/vocabulary';
 import { alternatesFor } from '@/lib/seo/alternates';
 
 /** Pages that exist today; each new page adds its path here when it is built. */
-const paths = ['/', '/properties', '/find-a-home', '/list-your-property'] as const;
+const paths = [
+  '/',
+  '/properties',
+  '/find-a-home',
+  '/list-your-property',
+  ...cityValues.map((city) => `/cities/${city}`),
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Sold and rented homes keep their page (noindex) but leave the sitemap.

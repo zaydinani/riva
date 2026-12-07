@@ -1232,6 +1232,129 @@
       "all": "All questions"
     }
   },
+  "cityPage": {
+    "meta": {
+      "title": "Living in {city}: homes to buy, rent and stay",
+      "description": "Homes for sale, long lets and short stays in {city}, with average prices, travel times and the advisors who know the city."
+    },
+    "switcher": "Cities",
+    "hero": {
+      "eyebrow": "City guide",
+      "title": "Living in <em>{city}</em>",
+      "photoCaption": "Photo to come",
+      "browse": "See homes in {city}"
+    },
+    "numbers": {
+      "label": "{city} in numbers",
+      "homesListed": "Homes we have listed",
+      "pricePerSquareMetre": "Average price per m² to buy",
+      "averageRent": "Average rent per month",
+      "staysFrom": "Short stays from, per night"
+    },
+    "goodFor": {
+      "eyebrow": "Why live here",
+      "title": "What {city} is <em>good for</em>",
+      "noteTitle": "Worth knowing"
+    },
+    "homes": {
+      "eyebrow": "On offer now",
+      "title": "Homes in <em>{city}</em>",
+      "all": "See all {count, plural, one {# home} other {# homes}} in {city}"
+    },
+    "travel": {
+      "eyebrow": "Getting around",
+      "title": "Getting <em>around</em>",
+      "text": "Usual times door to door, without traffic.",
+      "kinds": {
+        "train": "Train",
+        "airport": "Airport",
+        "coast": "The sea"
+      }
+    },
+    "advisors": {
+      "eyebrow": "Your advisors",
+      "title": "Who knows <em>{city}</em>",
+      "text": "Ask about neighbourhoods, prices or schools. You talk to the same person until the keys change hands.",
+      "sales": "Sales in {city}",
+      "whatsapp": "Message {name} on WhatsApp",
+      "whatsappMessage": "Hello {name}, I am looking at homes in {city}.",
+      "others": "Also in {city}"
+    },
+    "cities": {
+      "tangier": {
+        "intro": "A port city between two seas, an hour from Spain by ferry and two from Casablanca by high-speed train. Prices still sit below Casablanca’s, and new districts keep opening along the bay.",
+        "photoLabel": "The bay of Tangier and the port, seen from the kasbah",
+        "note": "The east wind blows hard on some summer days, and few homes in the old medina have parking.",
+        "travel": {
+          "train": "Al Boraq to Casablanca",
+          "airport": "Ibn Battouta airport",
+          "coast": "The nearest beach"
+        },
+        "goodFor": {
+          "sea": {
+            "title": "The sea, every day",
+            "text": "Beaches on the Atlantic and the Mediterranean, most of them minutes from the centre."
+          },
+          "commute": {
+            "title": "Easy to leave, easy to come back",
+            "text": "High-speed train to Casablanca, ferries to Spain, direct flights to Europe."
+          },
+          "value": {
+            "title": "More space for the price",
+            "text": "A sea view still costs less here than in Casablanca."
+          }
+        }
+      },
+      "marrakech": {
+        "intro": "Red walls, the Atlas on the horizon and sun most of the year. Riads in the medina, villas in the Palmeraie, and visitors in every season for short stays.",
+        "photoLabel": "Riad rooftops in the medina with the Atlas mountains behind",
+        "note": "Summer days pass 40 °C, and cars cannot reach most streets of the medina.",
+        "travel": {
+          "train": "Train to Casablanca",
+          "airport": "Menara airport",
+          "coast": "Essaouira, by road"
+        },
+        "goodFor": {
+          "sun": {
+            "title": "Sun most of the year",
+            "text": "Mild winters for terraces and pools; plan shade and cooling for July and August."
+          },
+          "history": {
+            "title": "Living with history",
+            "text": "Riads around a courtyard, a short walk from the souks and gardens."
+          },
+          "stays": {
+            "title": "Short stays that fill",
+            "text": "Visitors all year keep good homes booked, in season and out."
+          }
+        }
+      },
+      "casablanca": {
+        "intro": "Morocco’s business capital, on the Atlantic. Offices, international schools and the corniche sit close together: flats in Gauthier and Maârif, villas in Anfa and Bouskoura.",
+        "photoLabel": "The Hassan II mosque and the Atlantic, seen from the corniche",
+        "note": "Traffic is heavy at rush hour: live near your work or near the tram.",
+        "travel": {
+          "train": "Al Boraq to Tangier",
+          "airport": "Mohammed V airport",
+          "coast": "Aïn Diab beach"
+        },
+        "goodFor": {
+          "work": {
+            "title": "Close to work",
+            "text": "Head offices, the finance district and the port, linked by tram."
+          },
+          "schools": {
+            "title": "Schools in every language",
+            "text": "French, Spanish, American and British schools across the city."
+          },
+          "sea": {
+            "title": "The corniche",
+            "text": "Aïn Diab’s beaches and cafés, fifteen minutes from the centre."
+          }
+        }
+      }
+    }
+  },
   "faq": {
     "owners": {
       "title": "Owners",

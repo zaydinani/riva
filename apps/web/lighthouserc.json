@@ -25,7 +25,16 @@
         "http://localhost:3100/ar/find-a-home",
         "http://localhost:3100/en/list-your-property",
         "http://localhost:3100/fr/list-your-property",
-        "http://localhost:3100/ar/list-your-property"
+        "http://localhost:3100/ar/list-your-property",
+        "http://localhost:3100/en/cities/tangier",
+        "http://localhost:3100/fr/cities/tangier",
+        "http://localhost:3100/ar/cities/tangier",
+        "http://localhost:3100/en/cities/marrakech",
+        "http://localhost:3100/fr/cities/marrakech",
+        "http://localhost:3100/ar/cities/marrakech",
+        "http://localhost:3100/en/cities/casablanca",
+        "http://localhost:3100/fr/cities/casablanca",
+        "http://localhost:3100/ar/cities/casablanca"
       ],
       "numberOfRuns": 3,
       "settings": {

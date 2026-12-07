@@ -166,6 +166,8 @@ export const advisorSchema = z.object({
   name: z.string().min(1),
   fullName: z.string().min(1),
   role: z.enum(['sales', 'rentals', 'stays']),
+  /** Cities they work in; each city has one sales advisor. */
+  cities: z.array(citySchema).min(1),
   languages: z.array(z.enum(['ar', 'fr', 'en', 'es'])).min(1),
   /** Usual WhatsApp reply time, in minutes. */
   replyMinutes: z.number().int().positive(),
@@ -208,3 +210,43 @@ export const ownerTermsSchema = z.object({
   }),
 });
 export type OwnerTerms = z.infer<typeof ownerTermsSchema>;
+
+/** What a city page says it is good for; each key has an icon and a text per city. */
+export const cityReasonValues = [
+  'sea',
+  'commute',
+  'value',
+  'sun',
+  'history',
+  'stays',
+  'work',
+  'schools',
+] as const;
+export type CityReason = (typeof cityReasonValues)[number];
+
+const minutes = z
+  .number()
+  .int()
+  .positive()
+  .max(24 * 60);
+
+export const cityFactsSchema = z.object({
+  placeholder: z.boolean(),
+  numbers: z.object({
+    homesListed: z.number().int().nonnegative(),
+    /** Average asking price per m² for sale, whole dirhams. */
+    pricePerSquareMetre: z.number().int().positive(),
+    /** Average monthly rent, whole dirhams. */
+    averageRent: z.number().int().positive(),
+    /** Lowest nightly price of a short stay, whole dirhams. */
+    staysFrom: z.number().int().positive(),
+  }),
+  /** Three reasons, in the order shown. */
+  goodFor: z
+    .array(z.enum(cityReasonValues))
+    .length(3)
+    .refine((keys) => new Set(keys).size === keys.length, 'Each reason once'),
+  /** Minutes by the fastest usual way: train to the next big city, airport, the sea. */
+  travel: z.object({ train: minutes, airport: minutes, coast: minutes }),
+});
+export type CityFacts = z.infer<typeof cityFactsSchema>;

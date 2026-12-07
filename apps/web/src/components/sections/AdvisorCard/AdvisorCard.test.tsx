@@ -17,4 +17,11 @@ describe('AdvisorCard', () => {
     renderWithIntl(<AdvisorCard advisor={advisor} variant="compact" />);
     expect(screen.queryByText('Your advisor for this home')).not.toBeInTheDocument();
   });
+
+  it('can say what the advisor does instead', async () => {
+    const { advisor } = (await getListingPage('family-villa-pool-marrakech'))!;
+    renderWithIntl(<AdvisorCard advisor={advisor} roleLabel="Sales in Marrakech" />);
+    expect(screen.getByText('Sales in Marrakech')).toBeInTheDocument();
+    expect(screen.queryByText('Your advisor for this home')).not.toBeInTheDocument();
+  });
 });

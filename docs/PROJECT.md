@@ -134,10 +134,11 @@ riva/
                        ViewingRequest, BrochureRequest, StayBooking, StayCalendar, BookingCard,
                        HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro; List your property:
                        OwnerHero, OwnerIntent, OwnerHowItWorks, OwnerBenefits, OwnerQuote,
-                       OwnerValuation, OwnerFaq
+                       OwnerValuation, OwnerFaq; Cities: CityHero, CityNumbers, CityGoodFor,
+                       CityHomes, CityTravel, CityAdvisors
     src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
-    src/content/       demo listings and agency numbers (read only through lib/data)
+    src/content/       demo listings, advisors, agency, owner and city numbers (read only through lib/data)
     src/lib/data/      listings repository + zod schemas (demo today, API later); vocabulary.ts and
                        listingQuery.ts (URL filters) have no zod, so the browser can use them
     src/lib/forms/     server actions (newsletter, property requests, home request, valuation), their rules and states
@@ -173,6 +174,8 @@ riva/
 
 **List your property** (step 5): `/[locale]/list-your-property`. The page wraps its sections in `OwnerIntentProvider`, so the How it works switch (`OwnerHowItWorks`, client) and the valuation form's "I want to" (`ValuationForm`, client) share one choice. Numbers and fees come from `getOwnerTerms()` (`content/owners.ts`, template values); fees are written with `formatPercent` and ICU plurals. The hero's button is an anchor to `#valuation`. The form is checked by `checkValuation` (`lib/forms/valuationRules.ts`) in the browser and by `requestValuation` (`lib/forms/valuation.ts`) on the server; `RequestThanks` replaces it once sent. The owner questions live in messages under `faq.owners` (`OwnerFaq`), ready for the FAQ page.
 
+**Cities** (step 5): `/[locale]/cities/[slug]` for `tangier`, `marrakech`, `casablanca` (built ahead, any other slug is a 404; in the sitemap). Numbers, the three "good for" reasons and travel times in minutes come from `getCityFacts(city)` (`content/cities.ts`, template values, checked at load); every text is in messages under `cityPage` (shared labels, then `cityPage.cities.<slug>`: intro, photo label, reasons, honest note, travel places). Homes: `getCityListings(city)` (featured first, then newest; sold and rented left out) with a link to `/properties?city=`. Advisors: `getCityAdvisors(city)` reads each advisor's `cities` (sales → rentals → stays); the sales advisor gets the full `AdvisorCard` (new `roleLabel`) and a WhatsApp button, the others a compact line. Travel times use the new `formatDuration` (Intl units). The pages are not linked from the header or footer yet.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
@@ -190,4 +193,4 @@ Express 5 + TypeScript, PostgreSQL (Docker Compose) + Prisma. Serves the same sh
 
 ## 9. Placeholders to replace before going live
 
-Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages, fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
+Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages (`content/cities.ts`: numbers and travel times), the city texts' facts (wind, heat, traffic notes), fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".

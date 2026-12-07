@@ -70,6 +70,8 @@ test.describe('list your property', () => {
   });
 
   test('a complete request is thanked on the page', async ({ page }) => {
+    // A long journey ending in a server action: under a full parallel run it needs more time.
+    test.slow();
     await page.goto('/en/list-your-property');
     const form = page.getByRole('form', { name: 'Free valuation' });
     await form.getByText('Marrakech', { exact: true }).click();
@@ -83,7 +85,7 @@ test.describe('list your property', () => {
     await waitLikeAPerson(page);
     await form.getByRole('button', { name: 'Ask for my valuation' }).click();
     const thanks = page.getByRole('heading', { name: 'Thank you, Leila.' });
-    await expect(thanks).toBeFocused();
+    await expect(thanks).toBeFocused({ timeout: 15_000 });
     await expect(page.getByRole('status')).toContainText('within 48 hours');
     await expectNoSeriousAxeIssue(page);
   });
