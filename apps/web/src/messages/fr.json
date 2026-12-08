@@ -1866,6 +1866,98 @@
       }
     }
   },
+  "thankYouPage": {
+    "meta": {
+      "title": "Merci",
+      "description": "Votre demande est bien arrivée chez Riva."
+    },
+    "eyebrow": "Envoyé",
+    "next": "La suite",
+    "whatsapp": "Nous écrire sur WhatsApp",
+    "whatsappMessage": "Bonjour Riva, je viens d’envoyer une demande depuis le site.",
+    "browse": "Retour aux biens",
+    "home": "Accueil",
+    "forms": {
+      "viewing": {
+        "title": "Votre demande de <em>visite</em> est bien partie",
+        "text": "Le conseiller de ce bien a votre jour et votre heure préférés.",
+        "steps": {
+          "one": "Il confirme un horaire avec vous sur WhatsApp ou par téléphone, en général dans l’heure aux heures d’ouverture.",
+          "two": "Il vous envoie l’adresse et le lieu de rendez-vous.",
+          "three": "Il vous accueille sur place, avec les plans et le prix par écrit."
+        }
+      },
+      "stay": {
+        "title": "Votre demande de <em>séjour</em> est bien partie",
+        "text": "Rien n’est encore réservé ni payé : nous vérifions d’abord le logement pour vos dates.",
+        "steps": {
+          "one": "Nous vérifions les dates et confirmons sur WhatsApp, en général dans l’heure aux heures d’ouverture.",
+          "two": "Vous recevez le total et l’acompte pour bloquer le séjour.",
+          "three": "Avant l’arrivée, nous envoyons les informations d’accueil."
+        }
+      },
+      "request": {
+        "title": "Nous <em>cherchons</em> pour vous",
+        "text": "Un conseiller a votre demande et commence à chercher aujourd’hui.",
+        "steps": {
+          "one": "Il vous appelle ou vous écrit pour faire le point sur vos besoins.",
+          "two": "Il vous envoie les biens qui correspondent, y compris certains pas encore en ligne.",
+          "three": "Il organise les visites que vous choisissez."
+        }
+      },
+      "owner": {
+        "title": "Votre demande d’<em>estimation</em> est bien partie",
+        "text": "Un conseiller qui connaît votre quartier va vous appeler.",
+        "steps": {
+          "one": "Il vous appelle pour convenir d’un jour de visite.",
+          "two": "Il visite, mesure et regarde les ventes récentes autour.",
+          "three": "Vous recevez une estimation écrite, gratuite et sans engagement."
+        }
+      },
+      "contact": {
+        "title": "Votre <em>message</em> est bien parti",
+        "text": "Le conseiller de votre ville le lit aujourd’hui.",
+        "steps": {
+          "one": "Il vous répond comme vous l’avez demandé : WhatsApp, appel ou e-mail.",
+          "two": "En dehors des heures d’ouverture, la réponse arrive le matin du jour ouvré suivant.",
+          "three": "Pour une urgence, WhatsApp reste le plus rapide."
+        }
+      },
+      "general": {
+        "title": "<em>Merci</em>",
+        "text": "Votre demande est bien arrivée à l’équipe.",
+        "steps": {
+          "one": "Un conseiller la lit aujourd’hui.",
+          "two": "Il vous répond sur WhatsApp, par téléphone ou par e-mail.",
+          "three": "En dehors des heures d’ouverture, la réponse arrive le matin du jour ouvré suivant."
+        }
+      }
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page introuvable"
+    },
+    "eyebrow": "Erreur 404",
+    "title": "Cette page a <em>déménagé</em>",
+    "text": "Le bien a peut-être été vendu ou loué, ou le lien a changé. Relancez une recherche, ou demandez à un conseiller : il sait ce qui est disponible aujourd’hui.",
+    "searchLabel": "Chercher un bien",
+    "mode": "Je veux",
+    "anyMode": "Acheter, louer ou séjourner",
+    "city": "Ville",
+    "allCities": "Toutes les villes",
+    "submit": "Chercher",
+    "home": "Retour à l’accueil",
+    "advisor": "Demander à un conseiller",
+    "whatsappMessage": "Bonjour Riva, j’ai suivi un lien qui ne fonctionne plus.",
+    "linksLabel": "Pages les plus consultées",
+    "links": {
+      "buy": "Biens à vendre",
+      "rent": "Biens à louer",
+      "stay": "Courts séjours",
+      "findHome": "Trouvez-moi un logement"
+    }
+  },
   "faq": {
     "buying": {
       "title": "Acheter",

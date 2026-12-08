@@ -1866,6 +1866,98 @@
       }
     }
   },
+  "thankYouPage": {
+    "meta": {
+      "title": "Thank you",
+      "description": "Your request has reached Riva."
+    },
+    "eyebrow": "Sent",
+    "next": "What happens next",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hello Riva, I just sent a request from the website.",
+    "browse": "Back to properties",
+    "home": "Home page",
+    "forms": {
+      "viewing": {
+        "title": "Your viewing <em>request</em> is in",
+        "text": "The advisor for this home has your preferred day and time.",
+        "steps": {
+          "one": "They confirm a time with you on WhatsApp or by phone, usually within the hour during office hours.",
+          "two": "They send the address and where to meet.",
+          "three": "They meet you at the home, with the plans and the price in writing."
+        }
+      },
+      "stay": {
+        "title": "Your stay <em>request</em> is in",
+        "text": "Nothing is booked or paid yet: we first check the home for your dates.",
+        "steps": {
+          "one": "We check the dates and confirm on WhatsApp, usually within the hour during office hours.",
+          "two": "You receive the total and the deposit to secure the stay.",
+          "three": "Before arrival, we send the check-in details."
+        }
+      },
+      "request": {
+        "title": "We are <em>searching</em> for you",
+        "text": "An advisor has your request and starts looking today.",
+        "steps": {
+          "one": "They call or write to go over what you need.",
+          "two": "They send the homes that match, including some not yet online.",
+          "three": "They organise the visits you choose."
+        }
+      },
+      "owner": {
+        "title": "Your valuation <em>request</em> is in",
+        "text": "An advisor who knows your area will call you.",
+        "steps": {
+          "one": "They call to agree a day to visit your home.",
+          "two": "They visit, measure and look at recent sales nearby.",
+          "three": "You receive a written valuation, free and with no commitment."
+        }
+      },
+      "contact": {
+        "title": "Your <em>message</em> is in",
+        "text": "The advisor for your city reads it today.",
+        "steps": {
+          "one": "They answer the way you asked: WhatsApp, a call or an email.",
+          "two": "Outside office hours, the answer comes the next working morning.",
+          "three": "For anything urgent, WhatsApp is the quickest."
+        }
+      },
+      "general": {
+        "title": "Thank <em>you</em>",
+        "text": "Your request has reached the team.",
+        "steps": {
+          "one": "An advisor reads it today.",
+          "two": "They answer on WhatsApp, by phone or by email.",
+          "three": "Outside office hours, the answer comes the next working morning."
+        }
+      }
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page not found"
+    },
+    "eyebrow": "Error 404",
+    "title": "This page has <em>moved</em>",
+    "text": "The home may have been sold or rented, or the link has changed. Search again, or ask an advisor: they know what is on offer today.",
+    "searchLabel": "Search homes",
+    "mode": "I want to",
+    "anyMode": "Buy, rent or stay",
+    "city": "City",
+    "allCities": "All cities",
+    "submit": "Search",
+    "home": "Back to the home page",
+    "advisor": "Ask an advisor",
+    "whatsappMessage": "Hello Riva, I followed a link that no longer works.",
+    "linksLabel": "Popular pages",
+    "links": {
+      "buy": "Homes for sale",
+      "rent": "Homes to rent",
+      "stay": "Short stays",
+      "findHome": "Find me a home"
+    }
+  },
   "faq": {
     "buying": {
       "title": "Buying",
