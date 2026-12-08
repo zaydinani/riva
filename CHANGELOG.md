@@ -2,6 +2,25 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.12.0] — 2026-12-08 — Step 5: Contact, FAQ, Legal pages, Thank you, 404
+
+Built without running tests, at the owner's request; tests come before merging.
+
+### Added
+
+- Contact page (`/[locale]/contact`): "Talk to a person" with WhatsApp, call and email cards; the three offices with photo, address, hours, phone, advisor, directions and WhatsApp; a message form (topic, name, phone, city, email, message, how to answer, consent) beside the train times between the cities.
+- FAQ page (`/[locale]/faq`): Buying, Renting, Short stays and Owners (20 questions) with links to each group, FAQPage JSON-LD, and a WhatsApp / Find me a home ending.
+- Legal pages (`/[locale]/legal/privacy`, `terms`, `stay-terms`, `cookies`, `accessibility`, `notice`): document switch, contents, a "template text" notice and numbered sections; data request form (`/legal/data-request`).
+- Thank-you page (`/[locale]/thank-you?form=…`, `noindex`) with next steps for each form.
+- The site's own 404 for every unknown address and every `notFound()`, in the visitor's language, with a small search and popular links.
+- New helpers `faqJsonLd`, `thankYouForm`, `findLegalDoc`; content `content/contact.ts` (`getContactContent()`).
+- Texts in English, French and Arabic; the new pages in the sitemap (not the thank-you page).
+
+### Changed
+
+- `OfficeCard` takes an optional photo, extra details and actions (long version for Contact).
+- The owners' FAQ order moved to `config/faq.ts` (shared by List your property and the FAQ).
+
 ## [0.11.0] — 2026-12-08 — Step 5: About
 
 ### Added
