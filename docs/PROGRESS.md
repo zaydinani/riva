@@ -9,7 +9,7 @@ Cities is done on branch `feat/cities` and waiting for the owner's review. Once 
 
 1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (About).
 2. Reuse `SectionIntro`, `AdvisorCard` (team), the numbers pattern (`content/*.ts` checked at load, `placeholder: true`); the team and their cities are already in `content/advisors.ts`.
-3. Ask the owner before deciding anything the design leaves open (team portraits, story, offices), and whether the header or footer should link the city pages.
+3. Ask the owner before deciding anything the design leaves open (team portraits, story, offices).
 4. Full definition of done (§5); measure Lighthouse the same way and report. Ask before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
@@ -92,7 +92,8 @@ Cities is done on branch `feat/cities` and waiting for the owner's review. Once 
     - Advisors renamed to the roadmap names (Yasmine El Amrani, Omar Benali, Salma Idrissi, Karim Tahiri) and given their cities as in the brief; `getCityAdvisors`, `getCityListings`, `AdvisorCard` `roleLabel`, `formatDuration`
     - Found and fixed while checking: prices in the numbers block showed twice ("14,500 MA" + "14,500 MAD"): the amount is split from its currency on the no-break space now
     - Long form journeys on Find me a home and List your property get more time in the e2e (`test.slow()`, 15 s for the thank-you): with the city tests added they timed out under the full parallel run while passing alone (8/8 repeated)
-    - Results: `npm run check` ✅ · `npm test` 308/308 ✅ · `npm run e2e` 191/191 ✅ (axe 0 serious in en/fr/ar; sections in order, numbers and note, city switch, homes and the filtered link, advisors and WhatsApp, unknown city 404, metadata and hreflang, sitemap, no sideways scroll on all three cities at 360/768/1440 in each language) · Lighthouse mobile (3 runs per page, en/fr measured twice): performance ar 99–100; en and fr either 100 (blocking 40–60 ms) or 75–77 (one 1.2–1.3 s task Lighthouse can't attribute to any script; page scripts the same in both), **below 95 in most en/fr runs**; LCP 1.2 s in every run; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
+    - Footer: the Explore column lists Tangier, Marrakech and Casablanca after the offers (owner's choice, 2026-12-08)
+    - Results: `npm run check` ✅ · `npm test` 308/308 ✅ · `npm run e2e` 192/192 ✅ (with the footer links) (axe 0 serious in en/fr/ar; sections in order, numbers and note, city switch, homes and the filtered link, advisors and WhatsApp, unknown city 404, metadata and hreflang, sitemap, no sideways scroll on all three cities at 360/768/1440 in each language) · Lighthouse mobile (3 runs per page, en/fr measured twice): performance ar 99–100; en and fr either 100 (blocking 40–60 ms) or 75–77 (one 1.2–1.3 s task Lighthouse can't attribute to any script; page scripts the same in both), **below 95 in most en/fr runs**; LCP 1.2 s in every run; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
   - [ ] About
   - [ ] Contact
   - [ ] FAQ

@@ -11,6 +11,7 @@ All notable changes, one entry per finished step. Format based on Keep a Changel
 - `getCityListings()`, `getCityAdvisors()`, `formatDuration()`; `AdvisorCard` takes an optional `roleLabel`.
 - Components: `CityHero`, `CityNumbers`, `CityGoodFor`, `CityHomes`, `CityTravel`, `CityAdvisors`.
 - Pages in the sitemap and in the Lighthouse run.
+- The footer's Explore column links the three city pages.
 
 ### Changed
 

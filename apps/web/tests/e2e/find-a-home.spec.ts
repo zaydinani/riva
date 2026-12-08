@@ -62,7 +62,7 @@ test.describe('find me a home', () => {
     await expect(page.getByText('Budget per night')).toBeVisible();
     await page.getByRole('textbox', { name: 'From' }).fill('9000');
     await page.getByRole('textbox', { name: 'Up to' }).fill('600');
-    await page.getByText('Tangier', { exact: true }).click();
+    await page.getByRole('form').getByText('Tangier', { exact: true }).click();
     await page.getByText('No rush').click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(

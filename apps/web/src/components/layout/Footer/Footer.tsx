@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import { brand } from '@/brand.config';
 import { Logo } from '@/components/ui/Logo';
 import { Shoreline } from '@/components/ui/Shoreline';
-import { footerAgency, footerExplore, legalNav } from '@/config/navigation';
+import { footerAgency, footerCities, footerExplore, legalNav } from '@/config/navigation';
 import { Link } from '@/i18n/navigation';
 import { whatsappUrl } from '@/lib/contact/whatsapp';
 import { LanguageSwitcher } from '../LanguageSwitcher';
@@ -21,7 +21,8 @@ type FooterProps = {
 };
 
 /**
- * Site footer: the full shoreline, the logo and the agency's promise, Explore / Agency /
+ * Site footer: the full shoreline, the logo and the agency's promise, Explore (offers, then the
+ * city pages) / Agency /
  * Contact columns (offices, WhatsApp, email, hours and social links from brand.config), then ©, legal links
  * and the language switch.
  */
@@ -54,6 +55,13 @@ export function Footer({ year = new Date().getFullYear() }: FooterProps) {
               <li key={link.key}>
                 <Link href={link.href} className={styles.footerLink}>
                   {link.key === 'newListings' ? t('newListings') : tNav(link.key)}
+                </Link>
+              </li>
+            ))}
+            {footerCities.map((link) => (
+              <li key={link.city}>
+                <Link href={link.href} className={styles.footerLink}>
+                  {tCities(link.city)}
                 </Link>
               </li>
             ))}

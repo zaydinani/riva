@@ -80,6 +80,14 @@ test.describe('city pages', () => {
     await expect(page.getByText('Omar Benali')).toBeVisible();
   });
 
+  test('the footer leads to each city', async ({ page }) => {
+    await page.goto('/fr');
+    const explore = page.getByRole('contentinfo').getByRole('navigation', { name: 'Explorer' });
+    await explore.getByRole('link', { name: 'Marrakech' }).click();
+    await expect(page).toHaveURL(/\/fr\/cities\/marrakech$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vivre à Marrakech');
+  });
+
   test('an unknown city is a 404', async ({ page }) => {
     const response = await page.goto('/en/cities/rabat');
     expect(response?.status()).toBe(404);
