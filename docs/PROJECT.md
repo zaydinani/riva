@@ -135,7 +135,9 @@ riva/
                        HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro; List your property:
                        OwnerHero, OwnerIntent, OwnerHowItWorks, OwnerBenefits, OwnerQuote,
                        OwnerValuation, OwnerFaq; Cities: CityHero, CityNumbers, CityGoodFor,
-                       CityHomes, CityTravel, CityAdvisors
+                       CityHomes, CityTravel, CityAdvisors; About: AboutHero, AboutStory,
+                       AboutRules, AboutProcess, AboutTeam, TeamCard, AboutTimeline,
+                       AboutOffices, OfficeCard
     src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings, advisors, agency, owner and city numbers (read only through lib/data)
@@ -176,6 +178,8 @@ riva/
 
 **Cities** (step 5): `/[locale]/cities/[slug]` for `tangier`, `marrakech`, `casablanca` (built ahead, any other slug is a 404; in the sitemap). Numbers, the three "good for" reasons and travel times in minutes come from `getCityFacts(city)` (`content/cities.ts`, template values, checked at load); every text is in messages under `cityPage` (shared labels, then `cityPage.cities.<slug>`: intro, photo label, reasons, honest note, travel places). Homes: `getCityListings(city)` (featured first, then newest; sold and rented left out) with a link to `/properties?city=`. Advisors: `getCityAdvisors(city)` reads each advisor's `cities` (sales → rentals → stays); the sales advisor gets the full `AdvisorCard` (new `roleLabel`) and a WhatsApp button, the others a compact line. Travel times use the new `formatDuration` (Intl units). The footer's Explore column links the three city pages after the offers (`footerCities` in `config/navigation.ts`); the header does not.
 
+**About** (step 5): `/[locale]/about`. Hero numbers come from `getAgencyNumbers()` (the home page's); the timeline from `getAboutContent()` (`content/about.ts`, demo story, checked at load: oldest first, each event once; texts under `aboutPage.timeline.items`). `AboutProcess` uses the shared `Tabs` (client) with four steps per offer; the team is `getAdvisors()` in founder-first order, one `TeamCard` each (cities joined with `formatList`, languages named with `Intl.DisplayNames`, WhatsApp on the agency number with the person's name). Offices come from `brand.offices` through `OfficeCard` (directions = `directionsUrl(address)`, a Google Maps search). Anchors `#how-we-work` and `#team` (footer links) have `scroll-margin` for the sticky header.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
@@ -193,4 +197,4 @@ Express 5 + TypeScript, PostgreSQL (Docker Compose) + Prisma. Serves the same sh
 
 ## 9. Placeholders to replace before going live
 
-Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages (`content/cities.ts`: numbers and travel times), the city texts' facts (wind, heat, traffic notes), fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
+Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages (`content/cities.ts`: numbers and travel times), the city texts' facts (wind, heat, traffic notes), the About story, signature and timeline (`content/about.ts`, `aboutPage`), fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".

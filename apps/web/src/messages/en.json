@@ -1355,6 +1355,173 @@
       }
     }
   },
+  "aboutPage": {
+    "meta": {
+      "title": "About Riva: a small agency in three cities",
+      "description": "Riva is a small agency in Tangier, Marrakech and Casablanca. How we work, the rules we keep, the team and where to find our offices."
+    },
+    "hero": {
+      "eyebrow": "About Riva",
+      "title": "Homes in three cities, shown <em>honestly</em>",
+      "text": "Riva is a small agency in Tangier, Marrakech and Casablanca. We sell, let and host homes we have visited ourselves, with real photos, real prices and one advisor who stays with you.",
+      "numbersLabel": "Riva in numbers",
+      "numbers": {
+        "founded": "Founded",
+        "homesListed": "Homes listed today",
+        "cities": "Cities, one office in each",
+        "languages": "Languages we answer in"
+      },
+      "photoLabel": "The Riva office in Tangier, seen from the street",
+      "photoCaption": "Photo · The Tangier office, morning light"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Started on one <em>street</em>",
+      "paragraphs": {
+        "one": "In 2017 Yasmine El Amrani opened a small office on Boulevard Pasteur in Tangier. She had spent years watching buyers arrive for a visit and find a home that looked nothing like its photos.",
+        "two": "So she made one rule: show every home as it is. Daylight photos, the real size measured on site, the price and the fees in writing, and someone who answers when you write.",
+        "three": "Owners came back, then their friends in Marrakech and Casablanca. Today four advisors keep the same rule in three cities."
+      },
+      "signature": "Yasmine El Amrani, founder",
+      "photoLabel": "Yasmine at the desk of the first office",
+      "photoCaption": "Photo · The first office, 2017"
+    },
+    "rules": {
+      "eyebrow": "Our rules",
+      "title": "What we always do, and what we <em>never</em> do",
+      "always": "We always",
+      "never": "We never",
+      "alwaysItems": {
+        "visit": "Visit and photograph every home ourselves.",
+        "measure": "Give the real living area, measured on site.",
+        "fees": "Write the price and our fee before any visit.",
+        "reply": "Answer within the hour during opening hours."
+      },
+      "neverItems": {
+        "fake": "Show a photo of a home we are not offering.",
+        "pressure": "Push you to sign on the day of a visit.",
+        "hidden": "Add a fee that was not in writing.",
+        "keys": "Hand over keys before the papers are checked."
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "Four steps, one <em>advisor</em>",
+      "tabsLabel": "What are you looking for?",
+      "tabs": {
+        "buy": "Buying",
+        "rent": "Renting",
+        "stay": "Short stay"
+      },
+      "steps": {
+        "buy": {
+          "one": {
+            "title": "Tell us what you need",
+            "text": "Budget, areas, rooms and timing, on WhatsApp or through the form."
+          },
+          "two": {
+            "title": "Visit with your advisor",
+            "text": "Viewings six days a week, with the floor plan and the papers in hand."
+          },
+          "three": {
+            "title": "Offer and checks",
+            "text": "We write your offer and check the title deed and the building’s accounts."
+          },
+          "four": {
+            "title": "Notary and keys",
+            "text": "Your advisor comes with you to the notary and hands you the keys."
+          }
+        },
+        "rent": {
+          "one": {
+            "title": "Tell us what you need",
+            "text": "Areas, budget per month, furnished or not, and when you move."
+          },
+          "two": {
+            "title": "Visit with your advisor",
+            "text": "We only show homes whose owners have already agreed the rent."
+          },
+          "three": {
+            "title": "Lease and inventory",
+            "text": "A written lease, the deposit and a room-by-room inventory with photos."
+          },
+          "four": {
+            "title": "Keys and follow-up",
+            "text": "Keys on the day, and one number to call if something breaks."
+          }
+        },
+        "stay": {
+          "one": {
+            "title": "Choose your dates",
+            "text": "See the calendar on each home and send a request to book."
+          },
+          "two": {
+            "title": "Confirmed within the hour",
+            "text": "We check with the owner and confirm the full price, cleaning included."
+          },
+          "three": {
+            "title": "Check-in",
+            "text": "Someone meets you at the door, shows you the home and leaves the Wi-Fi code."
+          },
+          "four": {
+            "title": "Here during your stay",
+            "text": "Write any time; we answer from 8 am to 10 pm."
+          }
+        }
+      },
+      "advisor": "The same advisor answers you from the first message to the last key.",
+      "cta": "Talk to an advisor",
+      "whatsappMessage": "Hello Riva, I would like to talk to an advisor."
+    },
+    "team": {
+      "eyebrow": "The team",
+      "title": "Four people who know the <em>street</em>",
+      "text": "Each advisor works in one or more cities and answers in your language.",
+      "role": "{role} · {cities}",
+      "languages": "Speaks {languages}",
+      "whatsapp": "Message {name}",
+      "whatsappLabel": "Message {name} on WhatsApp",
+      "whatsappMessage": "Hello {name}, I found you on the Riva website.",
+      "photoLabel": "Portrait of {name}",
+      "photoCaption": "Portrait to come"
+    },
+    "timeline": {
+      "eyebrow": "Since {year}",
+      "title": "A few <em>dates</em>",
+      "items": {
+        "opened": {
+          "title": "The first office",
+          "text": "Yasmine opens on Boulevard Pasteur in Tangier."
+        },
+        "marrakech": {
+          "title": "Marrakech",
+          "text": "Omar joins and opens the Marrakech office, near the medina."
+        },
+        "stays": {
+          "title": "Short stays",
+          "text": "Owners ask us to host their guests; Salma starts the short-stay service."
+        },
+        "casablanca": {
+          "title": "Casablanca",
+          "text": "Karim opens the Casablanca office for long-term rentals."
+        },
+        "online": {
+          "title": "Every home online",
+          "text": "This website, in English, French and Arabic, with every home we offer."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Visit us",
+      "title": "Our three <em>offices</em>",
+      "text": "Come by during opening hours, no appointment needed, or write first and we will be expecting you.",
+      "address": "{street}, {postalCode} {city}",
+      "hours": "Opening hours",
+      "directions": "Directions",
+      "directionsLabel": "Directions to the {city} office (opens Google Maps)",
+      "contact": "All contact details"
+    }
+  },
   "faq": {
     "owners": {
       "title": "Owners",

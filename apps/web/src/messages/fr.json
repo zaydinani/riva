@@ -1355,6 +1355,173 @@
       }
     }
   },
+  "aboutPage": {
+    "meta": {
+      "title": "À propos de Riva : une petite agence dans trois villes",
+      "description": "Riva est une petite agence à Tanger, Marrakech et Casablanca. Notre façon de travailler, nos règles, l’équipe et nos bureaux."
+    },
+    "hero": {
+      "eyebrow": "À propos de Riva",
+      "title": "Des biens dans trois villes, montrés <em>honnêtement</em>",
+      "text": "Riva est une petite agence à Tanger, Marrakech et Casablanca. Nous vendons, louons et accueillons des biens que nous avons visités nous-mêmes, avec de vraies photos, de vrais prix et un conseiller qui vous suit du début à la fin.",
+      "numbersLabel": "Riva en chiffres",
+      "numbers": {
+        "founded": "Fondée en",
+        "homesListed": "Biens proposés aujourd’hui",
+        "cities": "Villes, un bureau dans chacune",
+        "languages": "Langues dans lesquelles nous répondons"
+      },
+      "photoLabel": "Le bureau Riva de Tanger, vu de la rue",
+      "photoCaption": "Photo · Le bureau de Tanger, lumière du matin"
+    },
+    "story": {
+      "eyebrow": "Notre histoire",
+      "title": "Tout a commencé dans une <em>rue</em>",
+      "paragraphs": {
+        "one": "En 2017, Yasmine El Amrani ouvre un petit bureau boulevard Pasteur, à Tanger. Pendant des années, elle avait vu des acheteurs arriver à une visite et découvrir un bien qui ne ressemblait en rien à ses photos.",
+        "two": "Elle se fixe donc une règle : montrer chaque bien tel qu’il est. Des photos en lumière du jour, la vraie surface mesurée sur place, le prix et les frais par écrit, et quelqu’un qui répond quand vous écrivez.",
+        "three": "Les propriétaires sont revenus, puis leurs amis de Marrakech et de Casablanca. Aujourd’hui, quatre conseillers appliquent la même règle dans trois villes."
+      },
+      "signature": "Yasmine El Amrani, fondatrice",
+      "photoLabel": "Yasmine au bureau de la première agence",
+      "photoCaption": "Photo · Le premier bureau, 2017"
+    },
+    "rules": {
+      "eyebrow": "Nos règles",
+      "title": "Ce que nous faisons toujours, et ce que nous ne faisons <em>jamais</em>",
+      "always": "Toujours",
+      "never": "Jamais",
+      "alwaysItems": {
+        "visit": "Visiter et photographier chaque bien nous-mêmes.",
+        "measure": "Donner la vraie surface habitable, mesurée sur place.",
+        "fees": "Écrire le prix et nos honoraires avant toute visite.",
+        "reply": "Répondre dans l’heure pendant les horaires d’ouverture."
+      },
+      "neverItems": {
+        "fake": "Montrer la photo d’un bien que nous ne proposons pas.",
+        "pressure": "Vous pousser à signer le jour d’une visite.",
+        "hidden": "Ajouter des frais qui n’étaient pas écrits.",
+        "keys": "Remettre les clés avant d’avoir vérifié les papiers."
+      }
+    },
+    "process": {
+      "eyebrow": "Notre méthode",
+      "title": "Quatre étapes, un seul <em>conseiller</em>",
+      "tabsLabel": "Que cherchez-vous ?",
+      "tabs": {
+        "buy": "Acheter",
+        "rent": "Louer",
+        "stay": "Séjour court"
+      },
+      "steps": {
+        "buy": {
+          "one": {
+            "title": "Dites-nous ce qu’il vous faut",
+            "text": "Budget, quartiers, pièces et calendrier, sur WhatsApp ou par le formulaire."
+          },
+          "two": {
+            "title": "Visitez avec votre conseiller",
+            "text": "Des visites six jours sur sept, plan et papiers en main."
+          },
+          "three": {
+            "title": "Offre et vérifications",
+            "text": "Nous rédigeons votre offre et vérifions le titre foncier et les comptes de la copropriété."
+          },
+          "four": {
+            "title": "Notaire et clés",
+            "text": "Votre conseiller vous accompagne chez le notaire et vous remet les clés."
+          }
+        },
+        "rent": {
+          "one": {
+            "title": "Dites-nous ce qu’il vous faut",
+            "text": "Quartiers, budget mensuel, meublé ou non, et date d’arrivée."
+          },
+          "two": {
+            "title": "Visitez avec votre conseiller",
+            "text": "Nous ne montrons que des biens dont le loyer est déjà validé par le propriétaire."
+          },
+          "three": {
+            "title": "Bail et état des lieux",
+            "text": "Un bail écrit, le dépôt de garantie et un état des lieux pièce par pièce, photos à l’appui."
+          },
+          "four": {
+            "title": "Clés et suivi",
+            "text": "Les clés le jour J, et un seul numéro à appeler en cas de panne."
+          }
+        },
+        "stay": {
+          "one": {
+            "title": "Choisissez vos dates",
+            "text": "Consultez le calendrier de chaque bien et envoyez une demande de réservation."
+          },
+          "two": {
+            "title": "Confirmé dans l’heure",
+            "text": "Nous vérifions avec le propriétaire et confirmons le prix total, ménage compris."
+          },
+          "three": {
+            "title": "Arrivée",
+            "text": "Quelqu’un vous accueille, vous fait visiter et vous laisse le code Wi-Fi."
+          },
+          "four": {
+            "title": "Présents pendant votre séjour",
+            "text": "Écrivez-nous à tout moment ; nous répondons de 8 h à 22 h."
+          }
+        }
+      },
+      "advisor": "Le même conseiller vous répond du premier message à la remise des clés.",
+      "cta": "Parler à un conseiller",
+      "whatsappMessage": "Bonjour Riva, je souhaite parler à un conseiller."
+    },
+    "team": {
+      "eyebrow": "L’équipe",
+      "title": "Quatre personnes qui connaissent la <em>rue</em>",
+      "text": "Chaque conseiller travaille dans une ou plusieurs villes et vous répond dans votre langue.",
+      "role": "{role} · {cities}",
+      "languages": "Parle {languages}",
+      "whatsapp": "Écrire à {name}",
+      "whatsappLabel": "Écrire à {name} sur WhatsApp",
+      "whatsappMessage": "Bonjour {name}, je vous ai trouvé sur le site de Riva.",
+      "photoLabel": "Portrait de {name}",
+      "photoCaption": "Portrait à venir"
+    },
+    "timeline": {
+      "eyebrow": "Depuis {year}",
+      "title": "Quelques <em>dates</em>",
+      "items": {
+        "opened": {
+          "title": "Le premier bureau",
+          "text": "Yasmine ouvre boulevard Pasteur, à Tanger."
+        },
+        "marrakech": {
+          "title": "Marrakech",
+          "text": "Omar nous rejoint et ouvre le bureau de Marrakech, près de la médina."
+        },
+        "stays": {
+          "title": "Les séjours courts",
+          "text": "Des propriétaires nous confient leurs hôtes ; Salma lance le service de séjours courts."
+        },
+        "casablanca": {
+          "title": "Casablanca",
+          "text": "Karim ouvre le bureau de Casablanca pour la location à l’année."
+        },
+        "online": {
+          "title": "Tous nos biens en ligne",
+          "text": "Ce site, en anglais, en français et en arabe, avec chaque bien que nous proposons."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Venez nous voir",
+      "title": "Nos trois <em>bureaux</em>",
+      "text": "Passez pendant les horaires d’ouverture, sans rendez-vous, ou écrivez-nous avant et nous vous attendrons.",
+      "address": "{street}, {postalCode} {city}",
+      "hours": "Horaires",
+      "directions": "Itinéraire",
+      "directionsLabel": "Itinéraire vers le bureau de {city} (ouvre Google Maps)",
+      "contact": "Toutes nos coordonnées"
+    }
+  },
   "faq": {
     "owners": {
       "title": "Propriétaires",

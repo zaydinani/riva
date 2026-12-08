@@ -34,7 +34,10 @@
         "http://localhost:3100/ar/cities/marrakech",
         "http://localhost:3100/en/cities/casablanca",
         "http://localhost:3100/fr/cities/casablanca",
-        "http://localhost:3100/ar/cities/casablanca"
+        "http://localhost:3100/ar/cities/casablanca",
+        "http://localhost:3100/en/about",
+        "http://localhost:3100/fr/about",
+        "http://localhost:3100/ar/about"
       ],
       "numberOfRuns": 3,
       "settings": {

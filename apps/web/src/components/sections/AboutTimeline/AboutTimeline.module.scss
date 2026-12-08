@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+.aboutTimeline {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.aboutTimelineInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+}
+
+// A line on the start side with a dot per year; from 1024px the line runs along the top.
+.aboutTimelineList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: line(border);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: space(6);
+    border-inline-start: 0;
+    border-block-start: line(border);
+  }
+}
+
+.aboutTimelineItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  padding-block: 0 space(10);
+  padding-inline-start: space(8);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: space(3);
+    inset-inline-start: rem(-5px);
+    inline-size: space(2);
+    block-size: space(2);
+    background: color(accent);
+  }
+
+  @include mq(lg) {
+    padding-block: space(8) 0;
+    padding-inline-start: 0;
+
+    &::before {
+      inset-block-start: rem(-5px);
+      inset-inline-start: 0;
+    }
+  }
+}
+
+.aboutTimelineYear {
+  font-size: rem(32px);
+  font-weight: 600;
+  line-height: 1;
+  @include numbers;
+}
+
+.aboutTimelineTitle {
+  margin: space(2) 0 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-weight: 400;
+}
+
+.aboutTimelineText {
+  margin: 0;
+  color: color(muted);
+  line-height: 1.6;
+}

@@ -2,6 +2,20 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.11.0] — 2026-12-08 — Step 5: About
+
+### Added
+
+- About page (`/[locale]/about`): hero "Homes in three cities, shown honestly" with four numbers and a photo; the story with the founder's signature; the rules we keep (midnight band, "We always" / "We never"); how we work (Buying / Renting / Short stay tabs, four steps each, an advisor bar with WhatsApp); the team (four cards with a WhatsApp button each); a few dates (2017 → 2026); the three offices with hours and directions; the two doors.
+- Demo story and timeline as template content (`content/about.ts`, checked at load, `getAboutContent()`); texts in English, French and Arabic.
+- `getAdvisors()`, `formatList()`.
+- Components: `AboutHero`, `AboutStory`, `AboutRules`, `AboutProcess`, `AboutTeam`, `TeamCard`, `AboutTimeline`, `AboutOffices`, `OfficeCard`.
+- Page in the sitemap and in the Lighthouse run; the footer's "Meet the team" and "How we work" links land on their sections.
+
+### Changed
+
+- Advisors are listed founder first (Yasmine, Omar, Salma, Karim).
+
 ## [0.10.0] — 2026-12-07 — Step 5: Cities
 
 ### Added

@@ -1,0 +1,40 @@
+@use 'abstracts' as *;
+
+// Portrait, text, then the button pinned to the bottom so buttons line up in a row of cards.
+.teamCard {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  block-size: 100%;
+}
+
+.teamCardText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.teamCardName {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-weight: 400;
+}
+
+.teamCardRole {
+  margin: 0;
+  font-size: text-size(sm);
+  font-weight: 600;
+}
+
+.teamCardLanguages {
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.5;
+}
+
+.teamCardButton {
+  align-self: flex-start;
+}

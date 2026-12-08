@@ -135,6 +135,11 @@ export async function getStaysByCity(
   });
 }
 
+/** The whole team, in content order (About page). */
+export async function getAdvisors(): Promise<readonly Advisor[]> {
+  return allAdvisors;
+}
+
 const roleOrder: Record<Advisor['role'], number> = { sales: 0, rentals: 1, stays: 2 };
 
 /** The advisors who work in a city: sales first, then rentals, then stays. */

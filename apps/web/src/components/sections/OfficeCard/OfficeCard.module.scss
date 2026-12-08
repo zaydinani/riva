@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.officeCard {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  block-size: 100%;
+  padding: space(8) space(6);
+  border: line(border);
+}
+
+.officeCardCity {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(2xl);
+  font-weight: 400;
+}
+
+.officeCardAddress {
+  color: color(muted);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.officeCardLabel {
+  margin: 0 0 space(1);
+  color: color(muted);
+  font-size: text-size(xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.officeCardHours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.6;
+  @include numbers;
+}
+
+// Pinned to the bottom so the links line up across a row of cards.
+.officeCardLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: space(2);
+  min-block-size: var(--touch-target);
+  margin-block-start: auto;
+  font-size: text-size(sm);
+  font-weight: 600;
+}

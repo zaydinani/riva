@@ -5,11 +5,11 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Cities is done on branch `feat/cities` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **About** (`/about`) on a new branch `feat/about`:
+About is done on branch `feat/about` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **Contact** (`/contact`) on a new branch `feat/contact`:
 
-1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (About).
-2. Reuse `SectionIntro`, `AdvisorCard` (team), the numbers pattern (`content/*.ts` checked at load, `placeholder: true`); the team and their cities are already in `content/advisors.ts`.
-3. Ask the owner before deciding anything the design leaves open (team portraits, story, offices).
+1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (Contact).
+2. Reuse `OfficeCard` (built for About, short version) and give it the longer version Contact needs; the agency numbers, WhatsApp and hours are in `brand.config.ts` and `content/agency.ts`.
+3. Ask the owner before deciding anything the design leaves open (form fields, map or no map, where the form goes).
 4. Full definition of done (§5); measure Lighthouse the same way and report. Ask before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
@@ -94,7 +94,12 @@ Cities is done on branch `feat/cities` and waiting for the owner's review. Once 
     - Long form journeys on Find me a home and List your property get more time in the e2e (`test.slow()`, 15 s for the thank-you): with the city tests added they timed out under the full parallel run while passing alone (8/8 repeated)
     - Footer: the Explore column lists Tangier, Marrakech and Casablanca after the offers (owner's choice, 2026-12-08)
     - Results: `npm run check` ✅ · `npm test` 308/308 ✅ · `npm run e2e` 192/192 ✅ (with the footer links) (axe 0 serious in en/fr/ar; sections in order, numbers and note, city switch, homes and the filtered link, advisors and WhatsApp, unknown city 404, metadata and hreflang, sitemap, no sideways scroll on all three cities at 360/768/1440 in each language) · Lighthouse mobile (3 runs per page, en/fr measured twice): performance ar 99–100; en and fr either 100 (blocking 40–60 ms) or 75–77 (one 1.2–1.3 s task Lighthouse can't attribute to any script; page scripts the same in both), **below 95 in most en/fr runs**; LCP 1.2 s in every run; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
-  - [ ] About
+  - [x] **About** (branch `feat/about`, 2026-12-08)
+    - `/[locale]/about`: hero "Homes in three cities, shown _honestly_" with four numbers and a photo · the story (photo, three paragraphs, the founder's signature) · the rules (midnight band: "We always" / "We never", four each) · how we work (tabs Buying / Renting / Short stay, four steps each, an advisor bar with a WhatsApp button; anchor `#how-we-work`) · the team (four cards founder first: portrait, name, role and cities, languages, "Message <name>" on WhatsApp; anchor `#team`) · a few dates (2017 → 2026) · the three offices (address, hours, directions) · the two doors
+    - Demo story and timeline (owner's choice): `content/about.ts` (`placeholder: true`, checked at load, `getAboutContent()`); texts in `aboutPage` (en/fr/ar); numbers reused from `content/agency.ts`; team from `content/advisors.ts` (`getAdvisors()`, now in founder-first order)
+    - New: `AboutHero`, `AboutStory`, `AboutRules`, `AboutProcess`, `AboutTeam`, `TeamCard`, `AboutTimeline`, `AboutOffices`, `OfficeCard` (+ `directionsUrl`), `formatList`; page in the sitemap and Lighthouse run
+    - Found and fixed while checking by eye: at 768 the advisor bar's button wrapped onto two lines (the bar is a row from 1024 now); the team started with Omar (advisors reordered founder first)
+    - Results: `npm run check` ✅ · `npm test` ✅ · `npm run e2e` 205/205 ✅ (axe 0 serious in en/fr/ar; sections in order, numbers and timeline, tabs by click and arrow key, footer anchors to `#team` and `#how-we-work`, team order and WhatsApp, office directions, metadata and hreflang, sitemap, no sideways scroll at 360/768/1440 in each language) · Lighthouse not run (owner asked to move on to the remaining pages) · checked by eye at 360 (ar), 768 (fr), 1440 (en)
   - [ ] Contact
   - [ ] FAQ
   - [ ] Legal pages
