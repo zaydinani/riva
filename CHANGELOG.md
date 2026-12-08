@@ -2,6 +2,21 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.10.0] — 2026-12-07 — Step 5: Cities
+
+### Added
+
+- City pages (`/[locale]/cities/tangier`, `/marrakech`, `/casablanca`): links between the three cities, hero "Living in <city>" with an intro, a button to the city's homes and a full-width photo; four numbers; what the city is good for (three cards and one honest note); three homes and a link to all of them; getting around (train, airport, the sea); the city's advisors with a WhatsApp button.
+- City numbers and travel times as template content (`content/cities.ts`, checked at load, `getCityFacts()`); texts in English, French and Arabic.
+- `getCityListings()`, `getCityAdvisors()`, `formatDuration()`; `AdvisorCard` takes an optional `roleLabel`.
+- Components: `CityHero`, `CityNumbers`, `CityGoodFor`, `CityHomes`, `CityTravel`, `CityAdvisors`.
+- Pages in the sitemap and in the Lighthouse run.
+- The footer's Explore column links the three city pages.
+
+### Changed
+
+- Advisors use their full roadmap names (Yasmine El Amrani, Karim Tahiri) and list the cities they work in.
+
 ## [0.9.0] — 2026-12-07 — Step 5: List your property
 
 ### Added

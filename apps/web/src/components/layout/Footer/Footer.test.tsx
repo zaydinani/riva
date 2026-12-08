@@ -19,6 +19,11 @@ describe('Footer', () => {
       'href',
       '/en/properties?sort=newest',
     );
+    expect(within(explore).getByRole('link', { name: 'Marrakech' })).toHaveAttribute(
+      'href',
+      '/en/cities/marrakech',
+    );
+    expect(within(explore).getAllByRole('link')).toHaveLength(7);
     const agency = screen.getByRole('navigation', { name: 'Agency' });
     expect(within(agency).getAllByRole('link')).toHaveLength(4);
     const legal = screen.getByRole('navigation', { name: 'Legal' });

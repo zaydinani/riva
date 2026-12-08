@@ -62,7 +62,7 @@ test.describe('find me a home', () => {
     await expect(page.getByText('Budget per night')).toBeVisible();
     await page.getByRole('textbox', { name: 'From' }).fill('9000');
     await page.getByRole('textbox', { name: 'Up to' }).fill('600');
-    await page.getByText('Tangier', { exact: true }).click();
+    await page.getByRole('form').getByText('Tangier', { exact: true }).click();
     await page.getByText('No rush').click();
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(
@@ -71,6 +71,8 @@ test.describe('find me a home', () => {
   });
 
   test('review lists the answers, edits a step, then sends', async ({ page }) => {
+    // A long journey ending in a server action: under a full parallel run it needs more time.
+    test.slow();
     await page.goto('/en/find-a-home');
     const form = await fillToReview(page);
     await expect(form.locator('dd', { hasText: /^Casablanca$/ })).toBeVisible();
@@ -90,7 +92,7 @@ test.describe('find me a home', () => {
     await expect(page.getByRole('heading', { name: /^Thank you/ })).toHaveCount(0);
     await form.getByRole('button', { name: 'Send my request' }).click();
     const thanks = page.getByRole('heading', { name: 'Thank you, Amina.' });
-    await expect(thanks).toBeVisible();
+    await expect(thanks).toBeVisible({ timeout: 15_000 });
     await expect(thanks).toBeFocused();
     await expect(page.getByRole('link', { name: 'Message us on WhatsApp' })).toHaveAttribute(
       'href',

@@ -1232,6 +1232,129 @@
       "all": "Toutes les questions"
     }
   },
+  "cityPage": {
+    "meta": {
+      "title": "Vivre à {city} : biens à vendre, à louer et en séjour",
+      "description": "Biens à vendre, locations à l’année et séjours courts à {city}, avec les prix moyens, les temps de trajet et les conseillers qui connaissent la ville."
+    },
+    "switcher": "Villes",
+    "hero": {
+      "eyebrow": "Guide de la ville",
+      "title": "Vivre à <em>{city}</em>",
+      "photoCaption": "Photo à venir",
+      "browse": "Voir les biens à {city}"
+    },
+    "numbers": {
+      "label": "{city} en chiffres",
+      "homesListed": "Biens que nous avons proposés",
+      "pricePerSquareMetre": "Prix moyen du m² à l’achat",
+      "averageRent": "Loyer moyen par mois",
+      "staysFrom": "Séjours courts dès, la nuit"
+    },
+    "goodFor": {
+      "eyebrow": "Pourquoi y vivre",
+      "title": "Ce que {city} a de <em>bon</em>",
+      "noteTitle": "Bon à savoir"
+    },
+    "homes": {
+      "eyebrow": "À saisir",
+      "title": "Biens à <em>{city}</em>",
+      "all": "Voir {count, plural, one {le bien} other {les # biens}} à {city}"
+    },
+    "travel": {
+      "eyebrow": "Se déplacer",
+      "title": "Se <em>déplacer</em>",
+      "text": "Temps habituels de porte à porte, hors embouteillages.",
+      "kinds": {
+        "train": "Train",
+        "airport": "Aéroport",
+        "coast": "La mer"
+      }
+    },
+    "advisors": {
+      "eyebrow": "Vos conseillers",
+      "title": "Qui connaît <em>{city}</em>",
+      "text": "Posez vos questions sur les quartiers, les prix ou les écoles. Vous gardez le même interlocuteur jusqu’à la remise des clés.",
+      "sales": "Vente à {city}",
+      "whatsapp": "Écrire à {name} sur WhatsApp",
+      "whatsappMessage": "Bonjour {name}, je cherche un bien à {city}.",
+      "others": "Aussi à {city}"
+    },
+    "cities": {
+      "tangier": {
+        "intro": "Une ville portuaire entre deux mers, à une heure de l’Espagne en ferry et à deux heures de Casablanca en TGV. Les prix restent sous ceux de Casablanca, et de nouveaux quartiers s’ouvrent le long de la baie.",
+        "photoLabel": "La baie de Tanger et le port, vus depuis la kasbah",
+        "note": "Le vent d’est souffle fort certains jours d’été, et peu de maisons de la médina ont un parking.",
+        "travel": {
+          "train": "Al Boraq vers Casablanca",
+          "airport": "Aéroport Ibn Battouta",
+          "coast": "La plage la plus proche"
+        },
+        "goodFor": {
+          "sea": {
+            "title": "La mer au quotidien",
+            "text": "Des plages sur l’Atlantique et la Méditerranée, la plupart à quelques minutes du centre."
+          },
+          "commute": {
+            "title": "Facile d’en partir, facile d’y revenir",
+            "text": "TGV vers Casablanca, ferries vers l’Espagne, vols directs vers l’Europe."
+          },
+          "value": {
+            "title": "Plus d’espace pour le prix",
+            "text": "Une vue mer coûte encore moins cher ici qu’à Casablanca."
+          }
+        }
+      },
+      "marrakech": {
+        "intro": "Des murs ocre, l’Atlas à l’horizon et du soleil presque toute l’année. Des riads dans la médina, des villas dans la Palmeraie, et des visiteurs en toute saison pour les séjours courts.",
+        "photoLabel": "Les terrasses des riads de la médina, l’Atlas en arrière-plan",
+        "note": "L’été dépasse 40 °C, et les voitures n’entrent pas dans la plupart des ruelles de la médina.",
+        "travel": {
+          "train": "Train vers Casablanca",
+          "airport": "Aéroport Ménara",
+          "coast": "Essaouira, par la route"
+        },
+        "goodFor": {
+          "sun": {
+            "title": "Du soleil presque toute l’année",
+            "text": "Des hivers doux pour les terrasses et les piscines ; prévoyez ombre et fraîcheur en juillet et août."
+          },
+          "history": {
+            "title": "Vivre avec l’histoire",
+            "text": "Des riads autour d’un patio, à quelques pas des souks et des jardins."
+          },
+          "stays": {
+            "title": "Des séjours qui se remplissent",
+            "text": "Des visiteurs toute l’année : les beaux biens restent réservés, en saison comme hors saison."
+          }
+        }
+      },
+      "casablanca": {
+        "intro": "La capitale économique du Maroc, sur l’Atlantique. Bureaux, écoles internationales et corniche sont proches : appartements à Gauthier et au Maârif, villas à Anfa et à Bouskoura.",
+        "photoLabel": "La mosquée Hassan II et l’Atlantique, vues depuis la corniche",
+        "note": "La circulation est dense aux heures de pointe : vivez près de votre travail ou du tramway.",
+        "travel": {
+          "train": "Al Boraq vers Tanger",
+          "airport": "Aéroport Mohammed V",
+          "coast": "Plage d’Aïn Diab"
+        },
+        "goodFor": {
+          "work": {
+            "title": "Près du travail",
+            "text": "Sièges sociaux, quartier financier et port, reliés par le tramway."
+          },
+          "schools": {
+            "title": "Des écoles dans toutes les langues",
+            "text": "Écoles françaises, espagnoles, américaines et britanniques dans toute la ville."
+          },
+          "sea": {
+            "title": "La corniche",
+            "text": "Les plages et cafés d’Aïn Diab, à quinze minutes du centre."
+          }
+        }
+      }
+    }
+  },
   "faq": {
     "owners": {
       "title": "Propriétaires",

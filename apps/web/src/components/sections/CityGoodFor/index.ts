@@ -1,0 +1,1 @@
+export { CityGoodFor } from './CityGoodFor';

@@ -1,3 +1,5 @@
+import { cityValues } from '@/lib/data/vocabulary';
+
 /**
  * Links of the header, mobile menu and footer. Labels are message keys under `layout`, so the
  * same list serves every language. Slugs stay in English in all three languages.
@@ -28,6 +30,9 @@ export const footerExplore = [
   { key: 'stays', href: '/properties?mode=stay' },
   { key: 'newListings', href: '/properties?sort=newest' },
 ] as const satisfies readonly NavLink[];
+
+/** City pages, listed under Explore after the offers (labels come from `cities`). */
+export const footerCities = cityValues.map((city) => ({ city, href: `/cities/${city}` }));
 
 export const footerAgency = [
   { key: 'aboutRiva', href: '/about' },

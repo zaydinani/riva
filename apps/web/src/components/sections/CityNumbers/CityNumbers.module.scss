@@ -1,0 +1,47 @@
+@use 'abstracts' as *;
+
+.cityNumbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(8) space(6);
+  margin: 0;
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// Value above its label (the label comes first in the HTML for screen readers).
+.cityNumbersItem {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: space(2);
+  padding-block-start: space(4);
+  border-block-start: line(border);
+}
+
+.cityNumbersLabel {
+  color: color(muted);
+  font-size: text-size(sm);
+  line-height: 1.4;
+}
+
+.cityNumbersValue {
+  margin: 0;
+  font-size: rem(32px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  @include numbers;
+
+  @include mq(md) {
+    font-size: rem(40px);
+  }
+}
+
+.cityNumbersCurrency {
+  font-size: text-size(sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}

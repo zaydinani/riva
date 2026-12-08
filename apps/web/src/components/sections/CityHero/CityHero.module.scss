@@ -1,0 +1,83 @@
+@use 'abstracts' as *;
+
+.cityHero {
+  display: flex;
+  flex-direction: column;
+  gap: space(12);
+  padding-block: space(8) 0;
+
+  @include mq(lg) {
+    gap: space(16);
+    padding-block-start: space(10);
+  }
+}
+
+.cityHeroInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(10);
+}
+
+// The three cities as a row of links; the current one is underlined in Midnight.
+.cityHeroSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1) space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: line(border);
+}
+
+.cityHeroSwitchLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  margin-block-end: rem(-1px);
+  border-block-end: rem(2px) solid transparent;
+  color: color(muted);
+  font-size: text-size(sm);
+  font-weight: 600;
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+.cityHeroSwitchLinkIsCurrent {
+  border-block-end-color: color(accent);
+  color: color(text);
+}
+
+.cityHeroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+}
+
+.cityHeroText {
+  max-inline-size: rem(640px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+  line-height: 1.6;
+}
+
+// Full width: 4:3 on phones, 16:9 on tablets, a wide band from 1024px.
+.cityHeroPhoto {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+
+  @include mq(md) {
+    aspect-ratio: 16 / 9;
+  }
+
+  @include mq(lg) {
+    aspect-ratio: 16 / 7;
+  }
+}

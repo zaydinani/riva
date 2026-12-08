@@ -104,6 +104,20 @@ export async function getFeaturedListings(limit = 3): Promise<Listing[]> {
     .slice(0, limit);
 }
 
+/**
+ * Homes a visitor can still get in one city ("Homes in Tangier"): featured first, then newest.
+ * `total` counts every such home, for the "See all" link.
+ */
+export async function getCityListings(
+  city: City,
+  limit = 3,
+): Promise<{ items: Listing[]; total: number }> {
+  const homes = allListings
+    .filter((listing) => listing.city === city && searchableStatuses.has(listing.status))
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || byNewest(a, b));
+  return { items: homes.slice(0, limit), total: homes.length };
+}
+
 /** The newest home for sale or rent ("Just listed"). */
 export async function getNewestListing(): Promise<Listing | undefined> {
   return [...allListings]
@@ -119,6 +133,15 @@ export async function getStaysByCity(
     const stay = allListings.find((listing) => listing.mode === 'stay' && listing.city === city);
     return stay ? [stay] : [];
   });
+}
+
+const roleOrder: Record<Advisor['role'], number> = { sales: 0, rentals: 1, stays: 2 };
+
+/** The advisors who work in a city: sales first, then rentals, then stays. */
+export async function getCityAdvisors(city: City): Promise<Advisor[]> {
+  return allAdvisors
+    .filter((advisor) => advisor.cities.includes(city))
+    .sort((a, b) => roleOrder[a.role] - roleOrder[b.role]);
 }
 
 export async function getAgencyNumbers(): Promise<AgencyNumbers> {

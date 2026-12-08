@@ -5,11 +5,11 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-List your property is done on branch `feat/list-your-property` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **Cities** (`/cities/[slug]`) on a new branch `feat/cities`:
+Cities is done on branch `feat/cities` and waiting for the owner's review. Once approved, merge it into `main`, push, and start **About** (`/about`) on a new branch `feat/about`:
 
-1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (Cities).
-2. Reuse `SectionIntro`, `ListingCard` / `PropertyCard`, `AdvisorCard`, the agency numbers pattern (`content/*.ts` checked at load, `placeholder: true`).
-3. Ask the owner before deciding anything the design leaves open (city photos, numbers, getting around).
+1. Read the design (`docs/PROJECT.md` §4) and `roadmap/03-site-map-and-pages.md` (About).
+2. Reuse `SectionIntro`, `AdvisorCard` (team), the numbers pattern (`content/*.ts` checked at load, `placeholder: true`); the team and their cities are already in `content/advisors.ts`.
+3. Ask the owner before deciding anything the design leaves open (team portraits, story, offices).
 4. Full definition of done (§5); measure Lighthouse the same way and report. Ask before adding any package. Update this file, `DECISIONS.md` and `CHANGELOG.md` in the same commit.
 
 ## Steps
@@ -86,7 +86,14 @@ List your property is done on branch `feat/list-your-property` and waiting for t
     - `ChoiceGroup` and `RequestThanks` now shared form components; `Button` keeps `#anchor` links plain; new `formatPercent`
     - Found and fixed while checking: Arabic quotes were slanted (now upright, also on Find me a home); "استوديو" was cut off in a six-column bedrooms row at 375px (the choices now wrap); the hero photo was taller than the screen at 768px (wide below 1024px)
     - Results: `npm run check` ✅ · `npm test` 292/292 ✅ · `npm run e2e` 172/172 ✅ (axe 0 serious in en/fr/ar on each offer, with form errors and on the thank-you; switch ↔ form, hero anchor, focus on the first error, send with and without JavaScript, FAQ, metadata, sitemap, no sideways scroll at 360/768/1440 in each language) · Lighthouse mobile (3 runs): performance en 89–98, fr 98–99, ar 95–99 (LCP ≈ 1.1 s), **95+ in all but one run**; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
-  - [ ] Cities (`/cities/[slug]`)
+  - [x] **Cities** (branch `feat/cities`, 2026-12-07)
+    - `/[locale]/cities/[slug]` for Tangier, Marrakech and Casablanca: links between the three cities · hero "Living in _<city>_" with intro, a button to the city's homes and a full-width photo · four numbers (homes listed, price per m², average rent, short stays from) · what the city is good for (three icon cards + one honest note) · three homes + "See all" to `/properties?city=` · getting around (train, airport, the sea, with times) · the city's advisors
+    - Numbers and travel times are template values in `content/cities.ts` (owner's choice); texts in `cityPage` (en/fr/ar); unknown cities are 404; pages in the sitemap and Lighthouse run
+    - Advisors renamed to the roadmap names (Yasmine El Amrani, Omar Benali, Salma Idrissi, Karim Tahiri) and given their cities as in the brief; `getCityAdvisors`, `getCityListings`, `AdvisorCard` `roleLabel`, `formatDuration`
+    - Found and fixed while checking: prices in the numbers block showed twice ("14,500 MA" + "14,500 MAD"): the amount is split from its currency on the no-break space now
+    - Long form journeys on Find me a home and List your property get more time in the e2e (`test.slow()`, 15 s for the thank-you): with the city tests added they timed out under the full parallel run while passing alone (8/8 repeated)
+    - Footer: the Explore column lists Tangier, Marrakech and Casablanca after the offers (owner's choice, 2026-12-08)
+    - Results: `npm run check` ✅ · `npm test` 308/308 ✅ · `npm run e2e` 192/192 ✅ (with the footer links) (axe 0 serious in en/fr/ar; sections in order, numbers and note, city switch, homes and the filtered link, advisors and WhatsApp, unknown city 404, metadata and hreflang, sitemap, no sideways scroll on all three cities at 360/768/1440 in each language) · Lighthouse mobile (3 runs per page, en/fr measured twice): performance ar 99–100; en and fr either 100 (blocking 40–60 ms) or 75–77 (one 1.2–1.3 s task Lighthouse can't attribute to any script; page scripts the same in both), **below 95 in most en/fr runs**; LCP 1.2 s in every run; accessibility 100, best practices 96, SEO 100 · checked by eye at 360 (ar), 768 (fr), 1440 (en)
   - [ ] About
   - [ ] Contact
   - [ ] FAQ
@@ -103,6 +110,7 @@ List your property is done on branch `feat/list-your-property` and waiting for t
 
 ## Known issues
 
+- Lighthouse on this machine gives most pages either ~100 or ~75 with nothing changed between runs: the slow runs carry one long task (≈1.2 s) that Lighthouse can't attribute to any script (seen clearly on the city pages, where LCP stays 1.2 s). Measure on another machine or with PageSpeed Insights once deployed before changing code for it.
 - Property page Lighthouse performance is below 95 too (see the step results); the client parts are the gallery viewer, the request cards, the stay calendar and the lazy map.
 - Properties Lighthouse performance is below 95 (see the step results). The largest paint is the page title; the simulated phone waits on the script of the filter controls (tiles, price slider, panel, form are client components). Fewer client components would need behaviour changes (ask the owner first).
 - An unknown home (`/en/properties/no-such-home`) shows Next's plain "404" page with a `noindex` tag but answers **200**, while other unknown addresses answer 404. Fix it with the site's own 404 page (step "404"): add `[locale]/not-found.tsx` and check the status again.
