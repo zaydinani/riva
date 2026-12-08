@@ -1,0 +1,1 @@
+export { FaqGroup } from './FaqGroup';

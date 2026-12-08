@@ -1626,7 +1626,98 @@
       "browse": "Browse homes"
     }
   },
+  "faqPage": {
+    "meta": {
+      "title": "Questions about buying, renting and short stays in Morocco",
+      "description": "Fees, documents, deposits, leases, stay confirmations and what owners ask: answers from Riva's advisors in Tangier, Marrakech and Casablanca."
+    },
+    "hero": {
+      "eyebrow": "FAQ",
+      "title": "Questions, <em>answered</em>",
+      "text": "What people ask us most, grouped by what you want to do. If yours is not here, an advisor answers on WhatsApp.",
+      "navLabel": "Question groups"
+    },
+    "groupCount": "{count, plural, one {# question} other {# questions}}",
+    "cta": {
+      "title": "Still a <em>question</em>?",
+      "text": "Ask an advisor on WhatsApp, or tell us what you are looking for and we search for you.",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappMessage": "Hello Riva, I have a question that is not in the FAQ.",
+      "findHome": "Find me a home"
+    }
+  },
   "faq": {
+    "buying": {
+      "title": "Buying",
+      "items": {
+        "visitFee": {
+          "question": "Do I pay anything to visit a home?",
+          "answer": "No. Visits are free, and so is the advisor's time before you make an offer."
+        },
+        "fees": {
+          "question": "What fees do I pay when buying?",
+          "answer": "Our fee is [FEE] % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
+        },
+        "foreigners": {
+          "question": "Can I buy as a foreigner or a Moroccan living abroad?",
+          "answer": "Yes. You need a passport (or Moroccan ID), and for most homes the purchase money comes from abroad through a Moroccan bank, which keeps it transferable later. The notary checks the rest."
+        },
+        "documents": {
+          "question": "Which documents should I check before signing?",
+          "answer": "The title deed (titre foncier) and a recent certificate of ownership, the building's syndic certificate, and that property tax is paid. Your advisor asks for them before the promise of sale."
+        },
+        "timing": {
+          "question": "How long from offer to keys?",
+          "answer": "Usually six to ten weeks: the promise of sale with a deposit, the notary's checks, then the final deed and the keys."
+        }
+      }
+    },
+    "renting": {
+      "title": "Renting",
+      "items": {
+        "deposit": {
+          "question": "How much is the deposit?",
+          "answer": "Usually one or two months of rent, written in each listing. It comes back at the end of the lease once the inventory is checked."
+        },
+        "lease": {
+          "question": "How long is a long-term lease?",
+          "answer": "Usually one year, renewable. The notice period is written in the lease and in the listing."
+        },
+        "documents": {
+          "question": "What do I need to rent?",
+          "answer": "An ID or passport and proof of income (payslips, an employment contract or bank statements). Some owners ask for a guarantor; the listing says so."
+        },
+        "fee": {
+          "question": "Is there an agency fee for tenants?",
+          "answer": "Yes: [FEE] of one month's rent, paid once when the lease is signed. Nothing before."
+        }
+      }
+    },
+    "stays": {
+      "title": "Short stays",
+      "items": {
+        "confirm": {
+          "question": "How is a stay request confirmed?",
+          "answer": "You send a request with your dates; we check the home and confirm on WhatsApp, usually within the hour during office hours. Nothing is paid before the confirmation."
+        },
+        "cleaning": {
+          "question": "What does the cleaning fee cover?",
+          "answer": "A full cleaning before you arrive, fresh linen and towels. It is paid once per stay and shown next to the nightly price."
+        },
+        "checkin": {
+          "question": "How do check-in and check-out work?",
+          "answer": "Check-in from 15:00, check-out by 11:00. Someone from our team meets you with the keys; tell us your arrival time on WhatsApp."
+        },
+        "cancel": {
+          "question": "Can I cancel?",
+          "answer": "Yes. Each home shows its cancellation terms before you send the request; most are free up to seven days before arrival."
+        },
+        "minimum": {
+          "question": "Is there a minimum stay?",
+          "answer": "Usually two or three nights, shown on each home. Longer stays get a lower nightly price."
+        }
+      }
+    },
     "owners": {
       "title": "Owners",
       "items": {

@@ -44,6 +44,19 @@ export function homeJsonLd({
   ];
 }
 
+/** FAQPage for the FAQ: every question with its answer, in the page's language. */
+export function faqJsonLd(items: readonly { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
 /** Safe <script type="application/ld+json"> content (no closing tag can slip in). */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');

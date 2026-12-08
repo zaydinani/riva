@@ -12,6 +12,7 @@ const paths = [
   '/list-your-property',
   '/about',
   '/contact',
+  '/faq',
   ...cityValues.map((city) => `/cities/${city}`),
 ];
 

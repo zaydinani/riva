@@ -1626,7 +1626,98 @@
       "browse": "Voir les biens"
     }
   },
+  "faqPage": {
+    "meta": {
+      "title": "Questions sur l’achat, la location et les courts séjours au Maroc",
+      "description": "Frais, documents, caution, bail, confirmation des séjours et questions des propriétaires : les réponses des conseillers Riva à Tanger, Marrakech et Casablanca."
+    },
+    "hero": {
+      "eyebrow": "FAQ",
+      "title": "Vos questions, nos <em>réponses</em>",
+      "text": "Ce qu’on nous demande le plus, classé selon votre projet. Si la vôtre n’y est pas, un conseiller vous répond sur WhatsApp.",
+      "navLabel": "Groupes de questions"
+    },
+    "groupCount": "{count, plural, one {# question} other {# questions}}",
+    "cta": {
+      "title": "Encore une <em>question</em> ?",
+      "text": "Posez-la à un conseiller sur WhatsApp, ou dites-nous ce que vous cherchez et nous cherchons pour vous.",
+      "whatsapp": "Demander sur WhatsApp",
+      "whatsappMessage": "Bonjour Riva, j’ai une question qui n’est pas dans la FAQ.",
+      "findHome": "Trouvez-moi un logement"
+    }
+  },
   "faq": {
+    "buying": {
+      "title": "Acheter",
+      "items": {
+        "visitFee": {
+          "question": "Faut-il payer pour visiter un bien ?",
+          "answer": "Non. Les visites sont gratuites, tout comme le temps du conseiller avant votre offre."
+        },
+        "fees": {
+          "question": "Quels frais paie-t-on à l’achat ?",
+          "answer": "Nos honoraires sont de [FEE] % du prix de vente, payés à la signature. Les frais de notaire et les droits d’enregistrement s’ajoutent ; nous vous donnons chaque montant par écrit avant votre offre."
+        },
+        "foreigners": {
+          "question": "Puis-je acheter en tant qu’étranger ou MRE ?",
+          "answer": "Oui. Il faut un passeport (ou une CIN), et pour la plupart des biens l’argent de l’achat vient de l’étranger par une banque marocaine, ce qui permet de le retransférer plus tard. Le notaire vérifie le reste."
+        },
+        "documents": {
+          "question": "Quels documents vérifier avant de signer ?",
+          "answer": "Le titre foncier et un certificat de propriété récent, l’attestation du syndic de l’immeuble et le paiement de la taxe d’habitation. Votre conseiller les demande avant le compromis."
+        },
+        "timing": {
+          "question": "Combien de temps entre l’offre et les clés ?",
+          "answer": "En général six à dix semaines : le compromis avec un acompte, les vérifications du notaire, puis l’acte définitif et la remise des clés."
+        }
+      }
+    },
+    "renting": {
+      "title": "Louer",
+      "items": {
+        "deposit": {
+          "question": "Quel est le montant de la caution ?",
+          "answer": "En général un ou deux mois de loyer, indiqués dans chaque annonce. Elle est rendue en fin de bail après l’état des lieux."
+        },
+        "lease": {
+          "question": "Quelle est la durée d’un bail longue durée ?",
+          "answer": "En général un an, renouvelable. Le préavis est écrit dans le bail et dans l’annonce."
+        },
+        "documents": {
+          "question": "Que faut-il pour louer ?",
+          "answer": "Une pièce d’identité ou un passeport et des justificatifs de revenus (bulletins de salaire, contrat de travail ou relevés bancaires). Certains propriétaires demandent un garant ; l’annonce le précise."
+        },
+        "fee": {
+          "question": "Y a-t-il des frais d’agence pour le locataire ?",
+          "answer": "Oui : [FEE] d’un mois de loyer, payés une fois à la signature du bail. Rien avant."
+        }
+      }
+    },
+    "stays": {
+      "title": "Courts séjours",
+      "items": {
+        "confirm": {
+          "question": "Comment une demande de séjour est-elle confirmée ?",
+          "answer": "Vous envoyez une demande avec vos dates ; nous vérifions le logement et confirmons sur WhatsApp, en général dans l’heure aux heures d’ouverture. Rien n’est payé avant la confirmation."
+        },
+        "cleaning": {
+          "question": "Que comprennent les frais de ménage ?",
+          "answer": "Un ménage complet avant votre arrivée, des draps et des serviettes propres. Ils sont payés une fois par séjour et affichés à côté du prix par nuit."
+        },
+        "checkin": {
+          "question": "Comment se passent l’arrivée et le départ ?",
+          "answer": "Arrivée à partir de 15 h, départ avant 11 h. Quelqu’un de l’équipe vous accueille avec les clés ; donnez-nous votre heure d’arrivée sur WhatsApp."
+        },
+        "cancel": {
+          "question": "Puis-je annuler ?",
+          "answer": "Oui. Chaque logement affiche ses conditions d’annulation avant l’envoi de la demande ; la plupart sont gratuites jusqu’à sept jours avant l’arrivée."
+        },
+        "minimum": {
+          "question": "Y a-t-il une durée minimale ?",
+          "answer": "En général deux ou trois nuits, indiquées sur chaque logement. Les longs séjours ont un prix par nuit plus bas."
+        }
+      }
+    },
     "owners": {
       "title": "Propriétaires",
       "items": {

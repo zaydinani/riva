@@ -1,0 +1,70 @@
+@use 'abstracts' as *;
+
+.faqHero {
+  padding-block: space(12) space(10);
+
+  @include mq(lg) {
+    padding-block: space(16) space(12);
+  }
+}
+
+.faqHeroInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+}
+
+.faqHeroText {
+  max-inline-size: rem(576px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+  line-height: 1.6;
+}
+
+// Two links a row on phones, four from 768px; lines drawn by 1px gaps over the border colour.
+.faqHeroNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  inline-size: 100%;
+  margin: space(6) 0 0;
+  padding: 0;
+  border: line(border);
+  background: color(border);
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.faqHeroLink {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  block-size: 100%;
+  padding: space(5);
+  background: color(page);
+  color: inherit;
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      background: color(surface);
+    }
+  }
+}
+
+.faqHeroLinkTitle {
+  font-family: font(display);
+  font-size: text-size(xl);
+}
+
+.faqHeroLinkCount {
+  color: color(muted);
+  font-size: text-size(sm);
+  @include numbers;
+}
