@@ -1,13 +1,23 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { brand } from '@/brand.config';
 import { Icon } from '@/components/ui/Icon';
+import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import type { City } from '@/lib/data/schemas';
 import styles from './OfficeCard.module.scss';
 
 type Office = { city: City; street: string; postalCode: string };
 
-type OfficeCardProps = { office: Office };
+type OfficeCardProps = {
+  office: Office;
+  /** Long version (Contact): a photo of the office on top. */
+  photo?: { label: string; caption?: string };
+  /** Long version: more details after the hours (phone, advisor). */
+  children?: ReactNode;
+  /** Long version: buttons at the bottom, after the directions link (WhatsApp). */
+  actions?: ReactNode;
+};
 
 /** brand.config day ranges → message keys (shared with the footer). */
 const dayKeys = { 'mon-fri': 'monFri', sat: 'sat' } as const;
@@ -19,9 +29,9 @@ export function directionsUrl(address: string): string {
 
 /**
  * One office: city, address, opening hours and a directions link. Short version for About;
- * the Contact page adds the photo, phone and advisor.
+ * the Contact page passes a photo, more details (phone, advisor) and actions (WhatsApp).
  */
-export function OfficeCard({ office }: OfficeCardProps) {
+export function OfficeCard({ office, photo, children, actions }: OfficeCardProps) {
   const t = useTranslations('aboutPage.offices');
   const tDays = useTranslations('layout.footer.days');
   const tCities = useTranslations('cities');
@@ -30,6 +40,14 @@ export function OfficeCard({ office }: OfficeCardProps) {
 
   return (
     <article className={styles.officeCard}>
+      {photo && (
+        <ImagePlaceholder
+          ratio="3:2"
+          label={photo.label}
+          caption={photo.caption}
+          className={styles.officeCardPhoto}
+        />
+      )}
       <h3 className={styles.officeCardCity}>{city}</h3>
       <address className={styles.officeCardAddress}>{address}</address>
       <div>
@@ -45,6 +63,7 @@ export function OfficeCard({ office }: OfficeCardProps) {
           ))}
         </ul>
       </div>
+      {children}
       <a
         href={directionsUrl(
           `${office.street}, ${office.postalCode} ${tCities(office.city)}, Morocco`,
@@ -57,6 +76,7 @@ export function OfficeCard({ office }: OfficeCardProps) {
         {t('directions')}
         <Icon icon={ArrowUpRight} size="sm" mirrorInRtl />
       </a>
+      {actions && <div className={styles.officeCardActions}>{actions}</div>}
     </article>
   );
 }

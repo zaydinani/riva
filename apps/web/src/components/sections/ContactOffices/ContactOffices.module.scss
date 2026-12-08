@@ -1,0 +1,56 @@
+@use 'abstracts' as *;
+
+.contactOffices {
+  padding-block: space(16) space(20);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
+}
+
+.contactOfficesInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(10);
+}
+
+.contactOfficesList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > li {
+    background: color(page);
+  }
+}
+
+// Label above its value, like the hours.
+.contactOfficesDetails {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  margin: 0;
+
+  dt {
+    margin-block-end: space(1);
+    color: color(muted);
+    font-size: text-size(xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.6;
+  }
+}

@@ -1522,6 +1522,110 @@
       "contact": "Toutes nos coordonnées"
     }
   },
+  "contactPage": {
+    "meta": {
+      "title": "Contacter Riva : WhatsApp, téléphone et nos trois agences",
+      "description": "Parlez à une vraie personne chez Riva : WhatsApp, téléphone, e-mail ou passage dans nos agences de Tanger, Marrakech et Casablanca."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Parlez à une <em>personne</em>",
+      "text": "Ni centre d’appels ni robot. Écrivez, appelez ou passez nous voir : un conseiller à Tanger, Marrakech ou Casablanca vous répond, en général dans l’heure aux heures d’ouverture.",
+      "channelsLabel": "Nous joindre",
+      "whatsappMessage": "Bonjour Riva, j’ai une question.",
+      "channels": {
+        "whatsapp": {
+          "title": "WhatsApp",
+          "text": "Le plus rapide. Envoyez une référence d’annonce ou votre question."
+        },
+        "call": {
+          "title": "Appeler",
+          "text": "Un conseiller décroche aux heures d’ouverture."
+        },
+        "email": {
+          "title": "E-mail",
+          "text": "Pour les documents et les questions plus longues."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Nos agences",
+      "title": "Trois agences, une <em>équipe</em>",
+      "text": "Passez prendre un café et regarder les plans. Écrivez-nous avant, pour que votre conseiller soit là.",
+      "photoLabel": "L’agence de {city}",
+      "photoCaption": "Photo à venir",
+      "phone": "Téléphone",
+      "advisor": "Votre conseiller",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Écrire à l’agence de {city} sur WhatsApp",
+      "whatsappMessage": "Bonjour, j’aimerais passer à l’agence de {city}."
+    },
+    "message": {
+      "eyebrow": "Écrivez-nous",
+      "title": "Envoyez un <em>message</em>",
+      "text": "Dites-nous de quoi il s’agit : le bon conseiller vous répond, comme vous le préférez.",
+      "trains": {
+        "title": "Entre nos villes",
+        "route": "{from} – {to}",
+        "note": "En train, durées approximatives."
+      }
+    },
+    "form": {
+      "label": "Nous envoyer un message",
+      "topic": "De quoi s’agit-il ?",
+      "topics": {
+        "buy": "Acheter",
+        "rent": "Louer",
+        "stay": "Un court séjour",
+        "sell": "Vendre ou mettre en location",
+        "other": "Autre chose"
+      },
+      "name": "Votre nom",
+      "phone": "Téléphone ou WhatsApp",
+      "city": "Quelle ville ?",
+      "cityAny": "Je ne sais pas encore",
+      "email": "E-mail",
+      "emailHint": "Utile seulement si vous voulez une réponse par e-mail.",
+      "message": "Votre message",
+      "messageHint": "Au moins {min} caractères.",
+      "answer": "Comment vous répondre ?",
+      "answers": {
+        "whatsapp": "WhatsApp",
+        "call": "Un appel",
+        "email": "E-mail"
+      },
+      "consent": "J’accepte que Riva utilise ces informations pour me répondre.",
+      "privacy": "Politique de confidentialité",
+      "trap": "Laissez ce champ vide",
+      "submit": "Envoyer le message",
+      "errors": {
+        "summary": "Quelques réponses sont à revoir avant l’envoi.",
+        "topic": "Choisissez le sujet.",
+        "name": "Écrivez votre nom (2 à 80 caractères).",
+        "phone": "Écrivez un numéro où vous joindre, avec l’indicatif s’il n’est pas marocain.",
+        "email": "Vérifiez l’adresse e-mail.",
+        "emailNeeded": "Ajoutez votre e-mail pour recevoir la réponse par e-mail.",
+        "message": "Écrivez quelques mots (au moins 10 caractères).",
+        "answer": "Choisissez comment vous répondre.",
+        "consent": "Cochez la case pour que nous puissions vous répondre.",
+        "failed": "Le message n’a pas pu partir. Réessayez, ou écrivez-nous sur WhatsApp."
+      }
+    },
+    "success": {
+      "title": "Merci, {name}.",
+      "titleAnonymous": "Merci.",
+      "text": "Votre message est bien arrivé à l’équipe.",
+      "next": "La suite",
+      "steps": {
+        "one": "Le conseiller de votre ville le lit aujourd’hui.",
+        "two": "Il vous répond comme vous l’avez demandé : WhatsApp, appel ou e-mail.",
+        "three": "En dehors des heures d’ouverture, la réponse arrive le matin du jour ouvré suivant."
+      },
+      "whatsapp": "Nous écrire sur WhatsApp",
+      "whatsappMessage": "Bonjour Riva, je viens d’envoyer un message depuis le site.",
+      "browse": "Voir les biens"
+    }
+  },
   "faq": {
     "owners": {
       "title": "Propriétaires",

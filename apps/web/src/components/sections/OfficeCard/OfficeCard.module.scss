@@ -50,3 +50,14 @@
   font-size: text-size(sm);
   font-weight: 600;
 }
+
+// The photo reaches the card's edges (long version).
+.officeCardPhoto {
+  margin: calc(-1 * space(8)) calc(-1 * space(6)) space(2);
+}
+
+.officeCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}

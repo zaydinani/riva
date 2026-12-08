@@ -279,3 +279,17 @@ export const aboutContentSchema = z.object({
     ),
 });
 export type AboutContent = z.infer<typeof aboutContentSchema>;
+
+/** Contact page: train times between the cities (template values). */
+export const contactContentSchema = z.object({
+  placeholder: z.boolean(),
+  trains: z
+    .array(
+      z
+        .object({ from: citySchema, to: citySchema, minutes: z.number().int().min(10).max(1440) })
+        .refine((route) => route.from !== route.to, 'Two different cities'),
+    )
+    .min(1),
+});
+
+export type ContactContent = z.infer<typeof contactContentSchema>;

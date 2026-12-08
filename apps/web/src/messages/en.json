@@ -1522,6 +1522,110 @@
       "contact": "All contact details"
     }
   },
+  "contactPage": {
+    "meta": {
+      "title": "Contact Riva: WhatsApp, phone and our three offices",
+      "description": "Talk to a person at Riva: WhatsApp, phone, email or a visit to our offices in Tangier, Marrakech and Casablanca."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to a <em>person</em>",
+      "text": "No call centre and no bots. Write, call or come by: an advisor in Tangier, Marrakech or Casablanca answers, usually within the hour during office hours.",
+      "channelsLabel": "Ways to reach us",
+      "whatsappMessage": "Hello Riva, I have a question.",
+      "channels": {
+        "whatsapp": {
+          "title": "WhatsApp",
+          "text": "The quickest way. Send a listing reference or your question."
+        },
+        "call": {
+          "title": "Call",
+          "text": "An advisor picks up during office hours."
+        },
+        "email": {
+          "title": "Email",
+          "text": "For documents and longer questions."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Our offices",
+      "title": "Three offices, one <em>team</em>",
+      "text": "Come by for a coffee and a look at the plans. Send a message first, so your advisor is there.",
+      "photoLabel": "The {city} office",
+      "photoCaption": "Photo coming soon",
+      "phone": "Phone",
+      "advisor": "Your advisor",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Message the {city} office on WhatsApp",
+      "whatsappMessage": "Hello, I would like to visit the {city} office."
+    },
+    "message": {
+      "eyebrow": "Write to us",
+      "title": "Send a <em>message</em>",
+      "text": "Tell us what it is about and the right advisor answers, the way you prefer.",
+      "trains": {
+        "title": "Between our cities",
+        "route": "{from} – {to}",
+        "note": "By train, approximate times."
+      }
+    },
+    "form": {
+      "label": "Send us a message",
+      "topic": "What is it about?",
+      "topics": {
+        "buy": "Buying",
+        "rent": "Renting",
+        "stay": "A short stay",
+        "sell": "Selling or renting out",
+        "other": "Something else"
+      },
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "city": "Which city?",
+      "cityAny": "Not sure yet",
+      "email": "Email",
+      "emailHint": "Needed only if you want an answer by email.",
+      "message": "Your message",
+      "messageHint": "At least {min} characters.",
+      "answer": "How should we answer?",
+      "answers": {
+        "whatsapp": "WhatsApp",
+        "call": "A call",
+        "email": "Email"
+      },
+      "consent": "I agree that Riva uses these details to answer me.",
+      "privacy": "Privacy policy",
+      "trap": "Leave this field empty",
+      "submit": "Send the message",
+      "errors": {
+        "summary": "Some answers need a look before we can send.",
+        "topic": "Choose what it is about.",
+        "name": "Write your name (2 to 80 characters).",
+        "phone": "Write a phone number we can reach, with the country code if it is not Moroccan.",
+        "email": "Check the email address.",
+        "emailNeeded": "Add your email, so we can answer by email.",
+        "message": "Write a few words (at least 10 characters).",
+        "answer": "Choose how we should answer.",
+        "consent": "Tick the box so we can use your details to answer.",
+        "failed": "The message could not be sent. Try again, or write to us on WhatsApp."
+      }
+    },
+    "success": {
+      "title": "Thank you, {name}.",
+      "titleAnonymous": "Thank you.",
+      "text": "Your message has reached the team.",
+      "next": "What happens next",
+      "steps": {
+        "one": "The advisor for your city reads it today.",
+        "two": "They answer the way you asked: WhatsApp, a call or an email.",
+        "three": "Outside office hours, the answer comes the next working morning."
+      },
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappMessage": "Hello Riva, I just sent a message from the website.",
+      "browse": "Browse homes"
+    }
+  },
   "faq": {
     "owners": {
       "title": "Owners",
