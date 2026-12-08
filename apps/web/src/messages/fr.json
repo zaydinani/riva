@@ -1646,6 +1646,226 @@
       "findHome": "Trouvez-moi un logement"
     }
   },
+  "legalPage": {
+    "shared": {
+      "metaDescription": "{title} de Riva, agence immobilière à Tanger, Marrakech et Casablanca.",
+      "eyebrow": "Mentions légales",
+      "noticeTitle": "Texte modèle",
+      "notice": "Ce document est un modèle. Les mots entre [crochets] doivent être remplacés, et l’ensemble relu par un avocat marocain, avant la mise en ligne du site.",
+      "updated": "Dernière mise à jour : {date}",
+      "date": "[DATE]",
+      "switchLabel": "Documents légaux",
+      "contents": "Sur cette page",
+      "dataRequest": "Demande sur vos données",
+      "dataRequestCta": "Faire une demande sur mes données"
+    },
+    "docs": {
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "intro": "Comment Riva collecte, utilise et protège vos données personnelles, conformément à la loi marocaine 09-08 relative à la protection des données à caractère personnel.",
+        "sections": {
+          "who": {
+            "title": "Qui nous sommes",
+            "text": "[RAISON SOCIALE], sous le nom commercial Riva, [ADRESSE], est responsable des données personnelles collectées sur ce site. Notre déclaration auprès de la CNDP porte le numéro [NUMÉRO CNDP]."
+          },
+          "data": {
+            "title": "Ce que nous collectons",
+            "text": "Seulement ce que vous saisissez dans nos formulaires : votre nom, votre numéro de téléphone, votre e-mail et ce que vous nous dites du logement que vous cherchez ou que vous possédez. Rien d’autre, sauf si vous acceptez les cookies."
+          },
+          "use": {
+            "title": "Pourquoi nous l’utilisons",
+            "text": "Pour répondre à votre demande, organiser visites et séjours, envoyer la lettre d’information si vous y êtes inscrit, et respecter nos obligations légales. Nous ne vendons jamais vos données."
+          },
+          "keep": {
+            "title": "Combien de temps nous les gardons",
+            "text": "Les demandes sans suite sont supprimées après [12] mois. Les données liées à une vente, un bail ou un séjour sont conservées le temps exigé par la loi, puis supprimées."
+          },
+          "share": {
+            "title": "Qui y a accès",
+            "text": "Seulement le conseiller Riva qui traite votre demande et, si une vente ou un bail l’exige, le notaire ou le propriétaire. Notre hébergeur, [HÉBERGEUR], stocke les données du site pour notre compte."
+          },
+          "rights": {
+            "title": "Vos droits",
+            "text": "Vous pouvez demander à consulter, corriger ou supprimer vos données, et vous opposer à leur usage pour nos actualités et offres. Utilisez le formulaire de demande ou écrivez à [E-MAIL CONFIDENTIALITÉ] ; nous répondons sous [30] jours."
+          },
+          "contact": {
+            "title": "Contact",
+            "text": "Pour toute question sur vos données : [E-MAIL CONFIDENTIALITÉ], ou par courrier au [ADRESSE]. Vous pouvez aussi saisir la CNDP (www.cndp.ma)."
+          }
+        }
+      },
+      "terms": {
+        "title": "Conditions d’utilisation",
+        "intro": "Les règles d’utilisation du site Riva. En utilisant le site, vous les acceptez.",
+        "sections": {
+          "site": {
+            "title": "Le site",
+            "text": "Ce site est édité par [RAISON SOCIALE] pour présenter des biens à vendre, à louer et en court séjour à Tanger, Marrakech et Casablanca, et vous permettre de contacter nos conseillers."
+          },
+          "listings": {
+            "title": "Les annonces",
+            "text": "Nous visitons chaque bien avant de l’annoncer et le décrivons aussi fidèlement que possible. Une annonce est une information, pas une offre : seuls engagent le compromis, le bail ou la confirmation de séjour."
+          },
+          "prices": {
+            "title": "Les prix",
+            "text": "Les prix sont indiqués en dirhams marocains. Les honoraires et taxes sont détaillés à part et confirmés par écrit avant tout engagement."
+          },
+          "ip": {
+            "title": "Les contenus",
+            "text": "Les textes, photos, plans ainsi que le nom et le logo Riva appartiennent à [RAISON SOCIALE] ou à leurs auteurs. Ne les reproduisez pas sans autorisation écrite."
+          },
+          "liability": {
+            "title": "Responsabilité",
+            "text": "Nous faisons de notre mieux pour que le site soit exact et disponible, sans pouvoir garantir l’absence d’erreurs ou d’interruptions. Les liens vers d’autres sites sont donnés par commodité ; leur contenu ne nous engage pas."
+          },
+          "law": {
+            "title": "Droit applicable",
+            "text": "Ces conditions relèvent du droit marocain. Tout litige est porté devant les tribunaux de [VILLE], après une tentative de règlement à l’amiable."
+          }
+        }
+      },
+      "stayTerms": {
+        "title": "Conditions des courts séjours",
+        "intro": "Les conditions et le règlement intérieur de tout court séjour réservé avec Riva. Chaque logement peut ajouter ses propres règles, indiquées sur sa page.",
+        "sections": {
+          "booking": {
+            "title": "Demande et confirmation",
+            "text": "Une demande de séjour n’est pas une réservation. Le séjour est réservé une fois confirmé par écrit (WhatsApp ou e-mail) et l’acompte de [X] % reçu."
+          },
+          "payment": {
+            "title": "Paiement",
+            "text": "Le solde est réglé [à l’arrivée / X jours avant l’arrivée]. Le prix par nuit, les frais de ménage et la taxe de séjour figurent dans la confirmation."
+          },
+          "arrival": {
+            "title": "Arrivée et départ",
+            "text": "Arrivée à partir de 15 h, départ avant 11 h, sauf accord contraire. Les voyageurs présentent une pièce d’identité ou un passeport à l’arrivée, comme l’exige la loi marocaine."
+          },
+          "rules": {
+            "title": "Règlement intérieur",
+            "text": "Ni fête ni événement, pas de tabac à l’intérieur, calme après 22 h. Le nombre de voyageurs ne peut dépasser celui confirmé. Animaux seulement si le logement les accepte."
+          },
+          "cancel": {
+            "title": "Annulation",
+            "text": "Chaque logement affiche ses conditions d’annulation avant l’envoi de la demande. Sauf mention contraire : gratuite jusqu’à [7] jours avant l’arrivée ; ensuite, l’acompte est conservé."
+          },
+          "damage": {
+            "title": "Dégâts",
+            "text": "Les voyageurs répondent des dégâts causés pendant le séjour. Une caution de [MONTANT] MAD peut être demandée à l’arrivée et rendue après l’état des lieux de départ."
+          }
+        }
+      },
+      "cookies": {
+        "title": "Politique cookies",
+        "intro": "Les cookies utilisés par le site Riva, et comment vous choisissez.",
+        "sections": {
+          "what": {
+            "title": "Qu’est-ce qu’un cookie ?",
+            "text": "Un petit fichier qu’un site enregistre dans votre navigateur, pour retenir un choix ou mesurer les visites."
+          },
+          "ours": {
+            "title": "Nos cookies",
+            "text": "Par défaut, seulement les nécessaires : votre langue et votre choix sur les cookies. Les cookies de mesure ([OUTIL DE MESURE]) ne sont déposés que si vous les acceptez dans le bandeau."
+          },
+          "choice": {
+            "title": "Votre choix",
+            "text": "Le bandeau vous le demande à la première visite. Refuser ne change rien au fonctionnement du site."
+          },
+          "change": {
+            "title": "Changer d’avis",
+            "text": "Supprimez les cookies dans les réglages de votre navigateur : le bandeau vous reposera la question à la visite suivante."
+          }
+        }
+      },
+      "accessibility": {
+        "title": "Déclaration d’accessibilité",
+        "intro": "Riva veut que chacun puisse trouver un logement sur ce site, quels que soient son appareil, sa vue ou sa façon de naviguer.",
+        "sections": {
+          "aim": {
+            "title": "Notre objectif",
+            "text": "Le site vise le niveau AA des WCAG 2.2 : contrastes lisibles, accès au clavier, focus visible, alternatives textuelles et respect du mouvement réduit, en anglais, en français et en arabe (de droite à gauche)."
+          },
+          "status": {
+            "title": "Où nous en sommes",
+            "text": "Les pages sont vérifiées avec des outils automatiques et à la main à chaque mise en ligne. Dernier audit complet : [DATE]."
+          },
+          "known": {
+            "title": "Limites connues",
+            "text": "Certaines photos de démonstration sont des emplacements sans description complète, et la carte n’indique qu’une zone approximative. [AUTRES LIMITES CONNUES]."
+          },
+          "contact": {
+            "title": "Signalez-le-nous",
+            "text": "Si quelque chose vous empêche d’utiliser le site, écrivez à [E-MAIL] ou sur WhatsApp. Nous répondons sous [5] jours ouvrés et vous proposons un autre moyen d’obtenir l’information."
+          }
+        }
+      },
+      "notice": {
+        "title": "Mentions légales",
+        "intro": "Qui édite et héberge le site Riva.",
+        "sections": {
+          "publisher": {
+            "title": "Éditeur",
+            "text": "[RAISON SOCIALE], [FORME JURIDIQUE] au capital de [MONTANT] MAD, [ADRESSE]. Directeur de la publication : [NOM]."
+          },
+          "registration": {
+            "title": "Immatriculation",
+            "text": "RC [VILLE] n° [NUMÉRO] · ICE [NUMÉRO] · IF [NUMÉRO] · Autorisation professionnelle [NUMÉRO]."
+          },
+          "host": {
+            "title": "Hébergeur",
+            "text": "[NOM DE L’HÉBERGEUR], [ADRESSE DE L’HÉBERGEUR]."
+          },
+          "ip": {
+            "title": "Propriété intellectuelle",
+            "text": "Le nom, le logo, les textes, photos et plans Riva sont protégés. Toute réutilisation demande l’autorisation écrite de [RAISON SOCIALE]."
+          }
+        }
+      }
+    },
+    "dataRequest": {
+      "meta": {
+        "title": "Demande sur vos données",
+        "description": "Demandez à Riva de consulter, corriger ou supprimer vos données personnelles."
+      },
+      "title": "Vos <em>données</em>, vos droits",
+      "text": "Consultez ce que nous savons de vous, corrigez-le, supprimez-le, ou demandez-nous de ne plus l’utiliser pour nos actualités et offres. Nous répondons sous [30] jours.",
+      "form": {
+        "label": "Demande sur vos données",
+        "type": "Que souhaitez-vous ?",
+        "types": {
+          "access": "Voir les données que vous avez sur moi",
+          "correct": "Corriger mes données",
+          "delete": "Supprimer mes données",
+          "object": "Ne plus utiliser mes données pour vos actualités et offres"
+        },
+        "name": "Votre nom",
+        "email": "E-mail",
+        "emailHint": "Nous répondons à cette adresse et pouvons vous demander de confirmer qu’elle est à vous.",
+        "details": "Précisions",
+        "detailsHint": "Facultatif : que faut-il corriger, ou de quelle demande s’agit-il ?",
+        "trap": "Laissez ce champ vide",
+        "submit": "Envoyer la demande",
+        "errors": {
+          "summary": "Quelques réponses sont à revoir avant l’envoi.",
+          "type": "Choisissez votre demande.",
+          "name": "Écrivez votre nom (2 à 80 caractères).",
+          "email": "Vérifiez l’adresse e-mail.",
+          "details": "Gardez les précisions sous 1 000 caractères.",
+          "failed": "La demande n’a pas pu partir. Réessayez, ou écrivez-nous par e-mail."
+        }
+      },
+      "success": {
+        "title": "Demande reçue.",
+        "text": "Nous avons bien votre demande et y répondons sous [30] jours.",
+        "next": "La suite",
+        "steps": {
+          "one": "Nous vérifions par e-mail que l’adresse est bien la vôtre.",
+          "two": "Nous retrouvons toutes les données qui y sont liées.",
+          "three": "Nous vous répondons, et donnons suite à votre demande si elle s’applique."
+        },
+        "home": "Retour à l’accueil"
+      }
+    }
+  },
   "faq": {
     "buying": {
       "title": "Acheter",
