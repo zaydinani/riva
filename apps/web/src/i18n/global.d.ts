@@ -1,10 +1,11 @@
 import type messages from '../messages/en.json';
-import type { routing } from './routing';
+import type { Locale } from './routing';
 
 // Typed locales and message keys: a missing or misspelled key is a TypeScript error.
 declare module 'next-intl' {
   interface AppConfig {
-    Locale: (typeof routing.locales)[number];
+    // Every language the texts exist in; the site serves only `routing.locales`.
+    Locale: Locale;
     Messages: typeof messages;
   }
 }

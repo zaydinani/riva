@@ -15,6 +15,7 @@ Built without running the test suites, like step 5; `npm run check` passes and t
 
 ### Changed
 
+- Arabic is switched off for now: the site serves `/en` and `/fr` only (`/ar` gives the 404). The Arabic texts and right-to-left styles stay in the code (`contentLocales`), so adding `'ar'` back to `routing.locales` brings it back.
 - `TeamCard` and `OfficeCard` wrap their photo in a frame so it can zoom inside it; the hero video caption is no longer shown (it is the iframe's title).
 
 ## [0.12.0] — 2026-12-08 — Step 5: Contact, FAQ, Legal pages, Thank you, 404

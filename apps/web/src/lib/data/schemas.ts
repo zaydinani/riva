@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { routing, type Locale } from '@/i18n/routing';
+import { contentLocales, type Locale } from '@/i18n/routing';
 import {
   amenityValues,
   cityValues,
@@ -27,7 +27,7 @@ export type {
 
 /** One text in every language of the site. */
 export const localizedSchema = z.object(
-  Object.fromEntries(routing.locales.map((locale) => [locale, z.string().min(1)])) as Record<
+  Object.fromEntries(contentLocales.map((locale) => [locale, z.string().min(1)])) as Record<
     Locale,
     z.ZodString
   >,

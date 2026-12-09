@@ -14,6 +14,8 @@ Every page of step 5 is built. Branches, each made from the one before and pushe
 
 Motion (2026-12-09, branch `feat/motion`, not committed yet): hover, press and scroll-in effects on every page and a muted YouTube video behind the home hero. Only `npm run check` and the touched component tests were run; the full suite, e2e (which should run with `reducedMotion: 'reduce'`) and Lighthouse come with the step 5 tests.
 
+Arabic is switched off since 2026-12-09 (`routing.locales` = `en`, `fr`); the e2e specs still visit `/ar` and must be updated (or Arabic switched back on) before the next e2e run.
+
 Next after that: the backend (`apps/api`).
 
 ## Steps

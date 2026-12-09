@@ -1,7 +1,7 @@
 import ar from '@/messages/ar.json';
 import en from '@/messages/en.json';
 import fr from '@/messages/fr.json';
-import type { routing } from '@/i18n/routing';
+import type { Locale } from '@/i18n/routing';
 
 type Messages = { [key: string]: string | Messages };
 
@@ -16,7 +16,7 @@ function flatten(messages: Messages, prefix = ''): Map<string, string> {
   return entries;
 }
 
-const byLocale = { en, fr, ar } satisfies Record<(typeof routing.locales)[number], Messages>;
+const byLocale = { en, fr, ar } satisfies Record<Locale, Messages>;
 const reference = flatten(en);
 
 describe.each(Object.entries(byLocale))('messages/%s.json', (_locale, messages) => {

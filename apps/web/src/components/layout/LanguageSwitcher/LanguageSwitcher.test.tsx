@@ -19,7 +19,8 @@ describe('LanguageSwitcher', () => {
     expect(english).toHaveAttribute('hreflang', 'en');
     expect(english).toHaveAttribute('lang', 'en');
 
-    expect(screen.getByRole('link', { name: /العربية/ })).toHaveAttribute('href', '/ar/about');
+    // Arabic is switched off for now.
+    expect(screen.queryByRole('link', { name: /العربية/ })).not.toBeInTheDocument();
   });
 
   it('marks the current language', () => {
@@ -32,7 +33,7 @@ describe('LanguageSwitcher', () => {
     const onSelect = vi.fn();
     renderWithIntl(<LanguageSwitcher onSelect={onSelect} />, { locale: 'fr' });
     expect(screen.getByText('EN')).toBeInTheDocument();
-    expect(screen.getByText('ع')).toBeInTheDocument();
+    expect(screen.getByText('FR')).toBeInTheDocument();
     const english = screen.getByRole('link', { name: /English/ });
     english.addEventListener('click', (event) => event.preventDefault());
     fireEvent.click(english);
