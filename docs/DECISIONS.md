@@ -2,6 +2,15 @@
 
 Every decision with what, why and when. Newest first within each date. Earlier planning decisions are also logged at the end of each file in `roadmap/`.
 
+## 2026-12-09
+
+| What                                                                                                                                                                                                                            | Why                                                                    | Who               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------- |
+| Motion on every element: hover, focus, press and scroll-in effects, built from shared tokens and mixins; everything is off (or instant) with `prefers-reduced-motion`.                                                          | Owner asked for satisfying animations and hover effects everywhere.    | owner, 2026-12-09 |
+| Movement uses transform, `translate`, `scale` and opacity; colour and border transitions are kept where the code already used them. Nudges use the `translate` property so the RTL mirror (`scaleX(-1)`) on icons is kept.      | Keeps the brief's performance rule and works in Arabic.                | 2026-12-09        |
+| Scroll reveal only marks elements that start below the fold, and removes its attributes once done; no JavaScript, reduced motion or no IntersectionObserver means everything is simply shown.                                   | Nothing visible ever flashes or stays hidden.                          | 2026-12-09        |
+| Hero video: muted, looping YouTube embed from `youtube-nocookie.com`, decorative (`aria-hidden`, not focusable), id in `config/media.ts`; placeholder video "Tangier, Morocco 4K" (`OKtSJxXoxts`) until the agency has its own. | Owner asked for any YouTube video for now, as a muted background loop. | owner, 2026-12-09 |
+
 ## 2026-12-07
 
 | What                                                                                                                                                                                                                                    | Why                                                                                                                   | Who               |

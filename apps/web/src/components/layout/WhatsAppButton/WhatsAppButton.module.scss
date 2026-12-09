@@ -26,16 +26,40 @@
   block-size: rem(56px);
   background: color(accent);
   color: color(on-accent);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-base) var(--ease-out);
+  @include press(var(--hover-lift));
 
   .whatsAppButtonIcon {
     inline-size: rem(26px);
     block-size: rem(26px);
+    transition: transform var(--duration-slow) var(--ease-spring);
+  }
+
+  // A ring that ripples out a few times after the page opens, then rests.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: calc(var(--border-width) * 2) solid color(accent);
+    opacity: 0;
+    pointer-events: none;
   }
 
   @include on-hover {
     &:hover {
       background: color(accent-hover);
+    }
+
+    &:hover .whatsAppButtonIcon {
+      transform: rotate(-12deg) scale(1.1);
+    }
+  }
+
+  @include motion-safe {
+    animation: whatsAppIn var(--duration-slow) var(--ease-spring) 600ms backwards;
+
+    &::after {
+      animation: whatsAppRipple 1.8s var(--ease-out) 2s 3;
     }
   }
 
@@ -59,4 +83,23 @@
 .whatsAppButtonInverse {
   color: color(on-accent);
   @include focus-ring(on-accent);
+}
+
+@keyframes whatsAppIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes whatsAppRipple {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
 }

@@ -22,13 +22,34 @@
   color: color(text);
   font-weight: 600;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
 
   svg {
     flex: none;
     color: color(accent);
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      color var(--duration-base) var(--ease-out);
+  }
+}
+
+.choiceTile:active .choiceTileFace {
+  transform: scale(var(--press-scale));
+}
+
+// A newly picked tile's icon gives a small hop.
+@include motion-safe {
+  .choiceTileInput:checked + .choiceTileFace svg {
+    animation: choiceTileHop var(--duration-slow) var(--ease-spring);
+  }
+}
+
+@keyframes choiceTileHop {
+  40% {
+    transform: translateY(calc(var(--space-1) * -1)) scale(1.15);
   }
 }
 
@@ -135,7 +156,7 @@
   background: color(text);
 
   @include motion-safe {
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-slow) var(--ease-spring);
   }
 }
 
@@ -163,5 +184,13 @@
   .choiceTileTab .choiceTileFace:hover,
   .choiceTileType .choiceTileFace:hover {
     background: color(surface);
+  }
+
+  .choiceTileFace:hover svg {
+    transform: scale(1.15);
+  }
+
+  .choiceTileType .choiceTileFace:hover svg {
+    transform: translateY(calc(var(--space-1) * -1)) scale(1.15);
   }
 }

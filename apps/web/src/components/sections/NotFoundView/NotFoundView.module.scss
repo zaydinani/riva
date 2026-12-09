@@ -39,6 +39,9 @@
   @include mq(lg) {
     font-size: rem(200px);
   }
+  @include motion-safe {
+    animation: notFoundFloat 6s ease-in-out infinite;
+  }
 }
 
 .notFoundLine {
@@ -113,4 +116,11 @@
   color: inherit;
   font-weight: 600;
   text-decoration: none;
+  @include link-motion;
+}
+
+@keyframes notFoundFloat {
+  50% {
+    translate: 0 calc(var(--space-2) * -1);
+  }
 }

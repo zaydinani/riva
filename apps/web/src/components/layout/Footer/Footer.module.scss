@@ -48,6 +48,13 @@
   color: color(text);
   text-decoration: none;
   @include focus-ring;
+  transition: opacity var(--duration-base) var(--ease-out);
+
+  @include on-hover {
+    &:hover {
+      opacity: 0.75;
+    }
+  }
 }
 
 .footerPromise {
@@ -108,10 +115,10 @@
   min-block-size: rem(33px);
   color: color(text);
   font-size: rem(14px);
-  text-decoration: none;
-  text-underline-offset: 0.3em;
   @include numbers;
   @include focus-ring;
+  @include underline-grow($bottom: calc(50% - 0.9em));
+  transition: translate var(--duration-base) var(--ease-spring);
 
   @media (pointer: coarse) {
     min-block-size: var(--touch-target);
@@ -119,7 +126,7 @@
 
   @include on-hover {
     &:hover {
-      text-decoration: underline;
+      translate: var(--nudge) 0;
     }
   }
 }
@@ -161,13 +168,13 @@
   align-items: center;
   min-block-size: var(--touch-target);
   color: color(muted);
-  text-decoration: none;
   @include focus-ring;
+  @include underline-grow($bottom: calc(50% - 0.9em));
+  transition: color var(--duration-base) var(--ease-out);
 
   @include on-hover {
     &:hover {
       color: color(text);
-      text-decoration: underline;
     }
   }
 }

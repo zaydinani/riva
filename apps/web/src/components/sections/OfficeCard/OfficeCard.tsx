@@ -41,12 +41,9 @@ export function OfficeCard({ office, photo, children, actions }: OfficeCardProps
   return (
     <article className={styles.officeCard}>
       {photo && (
-        <ImagePlaceholder
-          ratio="3:2"
-          label={photo.label}
-          caption={photo.caption}
-          className={styles.officeCardPhoto}
-        />
+        <div className={styles.officeCardPhoto}>
+          <ImagePlaceholder ratio="3:2" label={photo.label} caption={photo.caption} />
+        </div>
       )}
       <h3 className={styles.officeCardCity}>{city}</h3>
       <address className={styles.officeCardAddress}>{address}</address>

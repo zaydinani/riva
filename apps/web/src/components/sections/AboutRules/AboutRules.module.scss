@@ -60,6 +60,7 @@
   &:first-child {
     border-block-start: 1px solid color(on-accent, 0.2);
   }
+  @include icon-pop('.aboutRulesIcon');
 }
 
 .aboutRulesIcon {

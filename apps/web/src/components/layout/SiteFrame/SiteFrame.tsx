@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CookieBanner } from '../CookieBanner';
 import { Footer } from '../Footer';
 import { Header } from '../Header';
+import { MotionObserver } from '../MotionObserver';
 import { SkipLink } from '../SkipLink';
 import { WhatsAppButton } from '../WhatsAppButton';
 
@@ -13,7 +14,7 @@ type SiteFrameProps = {
 
 /**
  * Everything around a page: skip link, header, <main id="main"> (pages render inside it),
- * footer, the floating WhatsApp button and the cookie notice.
+ * footer, the floating WhatsApp button, the cookie notice and the scroll-in animations.
  */
 export function SiteFrame({ headerVariant = 'default', children }: SiteFrameProps) {
   return (
@@ -27,6 +28,7 @@ export function SiteFrame({ headerVariant = 'default', children }: SiteFrameProp
       <Footer />
       <WhatsAppButton />
       <CookieBanner />
+      <MotionObserver />
     </>
   );
 }

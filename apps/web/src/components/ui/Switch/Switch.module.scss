@@ -32,15 +32,19 @@
   border-radius: radius();
   background: color(page);
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
 }
 
 .switchThumb {
   inline-size: rem(14px);
   block-size: rem(14px);
   background: color(text);
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.switchRow:active:not(:disabled) .switchThumb {
+  scale: 1.3 0.8;
 }
 
 .switchRowIsOn {

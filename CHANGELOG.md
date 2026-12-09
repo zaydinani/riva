@@ -2,6 +2,21 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.13.0] — 2026-12-09 — Motion and hero video
+
+Built without running the test suites, like step 5; `npm run check` passes and the touched component tests pass.
+
+### Added
+
+- Motion across the whole site: buttons fill from the reading side and press down, cards lift with a soft shadow and zoom their photo, links grow an underline and nudge their arrow, icons hop, inputs shake when invalid, checkboxes and radios spring, tabs and accordions slide their content in, the mobile menu staggers its links, the floating WhatsApp button ripples.
+- Scroll reveal (`MotionObserver`): text, cards and photos below the fold rise in as they enter the screen, one after the other; the first section of each page and the header play their own entrance.
+- Hero background video (`BackgroundVideo`): a muted YouTube loop (youtube-nocookie) behind the home hero, faded in once loaded; not loaded with reduced motion or data saver. The video id lives in `config/media.ts` (template value).
+- Motion tokens (`--ease-spring`, `--duration-reveal`, `--hover-lift`, `--hover-zoom`, `--press-scale`, `--nudge`…) and mixins (`hover-raise`, `media-zoom`, `underline-grow`, `press`, `nudge-on-hover`, `accent-line`, `icon-card`, `icon-pop`, `link-motion`), global keyframes in `styles/_motion.scss`.
+
+### Changed
+
+- `TeamCard` and `OfficeCard` wrap their photo in a frame so it can zoom inside it; the hero video caption is no longer shown (it is the iframe's title).
+
 ## [0.12.0] — 2026-12-08 — Step 5: Contact, FAQ, Legal pages, Thank you, 404
 
 Built without running tests, at the owner's request; tests come before merging.

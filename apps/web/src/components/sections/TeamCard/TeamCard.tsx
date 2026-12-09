@@ -28,11 +28,13 @@ export function TeamCard({ advisor, whatsappHref }: TeamCardProps) {
 
   return (
     <article className={styles.teamCard}>
-      <ImagePlaceholder
-        ratio="1:1"
-        label={t('photoLabel', { name: advisor.fullName })}
-        caption={t('photoCaption')}
-      />
+      <div className={styles.teamCardPortrait}>
+        <ImagePlaceholder
+          ratio="1:1"
+          label={t('photoLabel', { name: advisor.fullName })}
+          caption={t('photoCaption')}
+        />
+      </div>
       <div className={styles.teamCardText}>
         <h3 className={styles.teamCardName}>{advisor.fullName}</h3>
         <p className={styles.teamCardRole}>

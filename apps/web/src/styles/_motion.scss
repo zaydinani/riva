@@ -1,0 +1,66 @@
+@use 'abstracts' as *;
+
+// Site-wide motion: the first screen's entrance and the scroll-in of everything below it.
+// Only transform-family properties and opacity move. Reduced motion: nothing here applies.
+
+@keyframes riva-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
+
+@keyframes riva-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes riva-drop {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+@include motion-safe {
+  // The header slides down once when a page is first opened.
+  body > header {
+    animation: riva-drop var(--duration-slow) var(--ease-out) both;
+  }
+
+  // First section of every page: its parts rise one after the other on load (CSS only, so it
+  // also works before the page's JavaScript has run). When the section wraps everything in one
+  // container, that container's children move instead. Decorative layers (aria-hidden) stay
+  // put; a section with its own entrance says so with `data-entrance`.
+  $first: 'main > section:first-child:not([data-entrance])';
+
+  #{$first} > :not(:only-child):not([aria-hidden='true']),
+  #{$first} > :only-child > :not([aria-hidden='true']) {
+    animation: riva-rise var(--duration-reveal) var(--ease-out) both;
+  }
+
+  @for $i from 2 through 6 {
+    #{$first} > :not(:only-child):nth-child(#{$i}),
+    #{$first} > :only-child > :nth-child(#{$i}) {
+      animation-delay: calc(var(--reveal-stagger) * #{$i * 1.5 - 1.5});
+    }
+  }
+
+  // Scroll-in (MotionObserver marks only what starts below the screen, so nothing visible
+  // ever disappears). `html:root` outranks component classes, which keep their own
+  // transform transitions through the list below.
+  @media (scripting: enabled) {
+    html:root [data-reveal='pending'] {
+      opacity: 0;
+      translate: 0 var(--reveal-distance);
+    }
+
+    html:root [data-reveal='shown'] {
+      transition:
+        opacity var(--duration-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+        translate var(--duration-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+        transform var(--duration-slow) var(--ease-out);
+    }
+  }
+}

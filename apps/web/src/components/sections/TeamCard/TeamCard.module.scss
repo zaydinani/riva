@@ -2,6 +2,13 @@
 
 // Portrait, text, then the button pinned to the bottom so buttons line up in a row of cards.
 .teamCard {
+  @include media-zoom-active('.teamCardPortrait');
+
+  @include on-hover {
+    &:hover .teamCardName {
+      color: color(accent);
+    }
+  }
   display: flex;
   flex-direction: column;
   gap: space(5);
@@ -16,6 +23,7 @@
 }
 
 .teamCardName {
+  transition: color var(--duration-base) var(--ease-out);
   margin: 0;
   font-family: font(display);
   font-size: text-size(2xl);
@@ -37,4 +45,9 @@
 
 .teamCardButton {
   align-self: flex-start;
+}
+
+// Frame around the portrait, so it grows inside its square.
+.teamCardPortrait {
+  @include media-zoom;
 }

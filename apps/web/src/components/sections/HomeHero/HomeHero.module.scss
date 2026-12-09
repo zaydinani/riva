@@ -13,32 +13,78 @@
   }
 }
 
-// Photo / video area with two tints so white text stays readable (as in the design).
+// Film area: the video under two tints, so white text stays readable (as in the design).
 .homeHeroMedia {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to var(--hero-tint-side, right), color(overlay, 0.6), color(overlay, 0) 62%),
-    linear-gradient(color(overlay, 0.42), color(overlay, 0.42)), color(accent-hover);
+  background: color(accent-hover);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to var(--hero-tint-side, right), color(overlay, 0.6), color(overlay, 0) 62%),
+      linear-gradient(color(overlay, 0.42), color(overlay, 0.42));
+  }
 }
 
 :global([dir='rtl']) .homeHeroMedia {
   --hero-tint-side: left;
 }
 
-.homeHeroMediaCaption {
-  position: absolute;
-  inset-block-start: calc(var(--header-height) + #{space(6)});
-  inset-inline-end: var(--gutter);
-  display: none;
-  color: color(on-accent, 0.75);
-  font-size: rem(11px);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-distance);
+  }
+}
 
-  @include mq(lg) {
-    display: block;
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+}
+
+// Entrance: the copy, the numbers, the featured home and the search rise one after the other.
+@include motion-safe {
+  .homeHeroMedia {
+    animation: heroFade 1.4s var(--ease-out) both;
+  }
+
+  .homeHeroCopy > *,
+  .homeHeroStat,
+  .homeHeroFeatured,
+  .homeHeroInner > form {
+    animation: heroRise 1s var(--ease-out) both;
+  }
+
+  .homeHeroCopy > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .homeHeroCopy > :nth-child(3) {
+    animation-delay: 260ms;
+  }
+
+  .homeHeroStat {
+    animation-delay: 420ms;
+  }
+
+  .homeHeroStat:nth-child(2) {
+    animation-delay: 500ms;
+  }
+
+  .homeHeroStat:nth-child(3) {
+    animation-delay: 580ms;
+  }
+
+  .homeHeroFeatured {
+    animation-delay: 680ms;
+  }
+
+  .homeHeroInner > form {
+    animation-delay: 800ms;
   }
 }
 
@@ -126,16 +172,19 @@
   text-decoration: none;
   backdrop-filter: blur(12px);
   @include focus-ring(on-accent);
+  @include hover-raise;
+  @include nudge-on-hover('.homeHeroFeaturedArrow');
 
   @include on-hover {
-    &:hover .homeHeroFeaturedCta {
-      text-decoration: underline;
+    &:hover .homeHeroFeaturedPhoto {
+      transform: scale(var(--hover-zoom));
     }
   }
 }
 
 .homeHeroFeaturedPhoto {
   flex: none;
+  transition: transform var(--duration-zoom) var(--ease-out);
   inline-size: rem(120px);
 
   @include mq(sm) {

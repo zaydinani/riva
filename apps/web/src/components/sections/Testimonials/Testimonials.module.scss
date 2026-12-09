@@ -44,6 +44,16 @@
 }
 
 .testimonialsCard {
+  @include hover-raise(after);
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+
+  @include on-hover {
+    &:hover {
+      border-color: color(accent);
+    }
+  }
   display: flex;
   flex-direction: column;
   gap: space(5);

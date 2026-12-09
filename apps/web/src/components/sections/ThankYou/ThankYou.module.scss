@@ -51,6 +51,7 @@
   padding-block: space(4);
   border-block-start: line(border);
   line-height: 1.6;
+  @include icon-pop('.thankYouNumber');
 }
 
 .thankYouNumber {

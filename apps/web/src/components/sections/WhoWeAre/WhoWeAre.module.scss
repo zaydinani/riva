@@ -67,6 +67,7 @@
   min-block-size: var(--touch-target);
   font-size: text-size(sm);
   font-weight: 600;
+  @include link-motion;
 }
 
 .whoWeAreFigure {

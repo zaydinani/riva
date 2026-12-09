@@ -46,6 +46,7 @@
       color: color(text);
     }
   }
+  @include link-motion;
 }
 
 .cityHeroSwitchLinkIsCurrent {

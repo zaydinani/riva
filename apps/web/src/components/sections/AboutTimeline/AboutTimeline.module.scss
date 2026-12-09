@@ -59,6 +59,7 @@
       inset-inline-start: 0;
     }
   }
+  @include icon-pop('.aboutTimelineYear');
 }
 
 .aboutTimelineYear {

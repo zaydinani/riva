@@ -12,6 +12,8 @@ Every page of step 5 is built. Branches, each made from the one before and pushe
 3. Run the full definition of done (`npm run check`, `npm test`, `npm run e2e`, Lighthouse) and fix what it finds.
 4. Merge `feat/thank-you-404` into `main` (it contains the four branches before it) and push.
 
+Motion (2026-12-09, branch `feat/motion`, not committed yet): hover, press and scroll-in effects on every page and a muted YouTube video behind the home hero. Only `npm run check` and the touched component tests were run; the full suite, e2e (which should run with `reducedMotion: 'reduce'`) and Lighthouse come with the step 5 tests.
+
 Next after that: the backend (`apps/api`).
 
 ## Steps
@@ -115,6 +117,9 @@ Next after that: the backend (`apps/api`).
     - `/[locale]/thank-you?form=viewing|stay|request|owner|contact` (anything else: a general thank-you): title, three next steps, WhatsApp, back to properties; `noindex`. The forms still thank people in place; this page is ready for links and the API step
   - [x] **404** (branch `feat/thank-you-404`, 2026-12-08) — built, **not tested yet**
     - `[locale]/not-found.tsx` with the header and footer, plus `[locale]/[...rest]` so every unknown address gets it: big 404 over the broken shoreline, "This page has _moved_", a small search (mode, city → `/properties`), home, ask an advisor, four popular pages. In dev an unknown home (`/en/properties/no-such-home`) now shows it with status 404 (production build not checked)
+- [x] **Motion + hero video** (branch `feat/motion`, 2026-12-09) — built, full tests not run
+  - Shared motion tokens and mixins, `MotionObserver` (scroll reveal), first-section and header entrances, hover/focus/press effects on buttons, cards, links, chips, form controls, tabs, accordions, menus; `BackgroundVideo` in the home hero
+  - Checked in the browser: hero video in English and Arabic, scroll reveal, card hover; `npm run check` ✅
 - [ ] Backend (`apps/api`) — after the front end
 
 ## Open questions
@@ -130,6 +135,7 @@ Next after that: the backend (`apps/api`).
 - Properties Lighthouse performance is below 95 (see the step results). The largest paint is the page title; the simulated phone waits on the script of the filter controls (tiles, price slider, panel, form are client components). Fewer client components would need behaviour changes (ask the owner first).
 - An unknown home (`/en/properties/no-such-home`) answered **200** with Next's plain 404. The site's own 404 is built (2026-12-08) and the dev server now answers 404 with it; check the status again on a production build.
 - Contact, FAQ, Legal pages, Thank you and 404 have **no tests yet** (no component tests, unit tests or e2e) and were not measured with Lighthouse: built without tests at the owner's request (2026-12-08). See "Next action".
+- The hero video comes from YouTube (`youtube-nocookie.com`), which can still store data in the visitor's browser; the cookie banner does not hold it back. Decide before going live: wait for consent, or host the video on the site.
 - The map uses OpenStreetMap's public tiles; a live site should move to a tile provider with an account (README, "Outside services").
 
 - A stray empty folder tree `C:\c\Users\…\kit` was created by a mistyped path during step 3 (outside the project, three copies of the kit page files). Safe to delete by hand: `Remove-Item -Recurse C:\c`.

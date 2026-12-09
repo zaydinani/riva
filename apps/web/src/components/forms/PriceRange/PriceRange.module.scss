@@ -13,10 +13,12 @@
 }
 
 .priceRangeBarIn {
+  transition: fill var(--duration-base) var(--ease-out);
   fill: color(accent);
 }
 
 .priceRangeBarOut {
+  transition: fill var(--duration-base) var(--ease-out);
   fill: color(border);
 }
 
@@ -54,6 +56,9 @@
 
   &::-webkit-slider-thumb {
     appearance: none;
+    transition:
+      transform var(--duration-base) var(--ease-spring),
+      background-color var(--duration-base) var(--ease-out);
     inline-size: rem(18px);
     block-size: rem(18px);
     border: rem(1.5px) solid color(accent);
@@ -64,6 +69,9 @@
   }
 
   &::-moz-range-thumb {
+    transition:
+      transform var(--duration-base) var(--ease-spring),
+      background-color var(--duration-base) var(--ease-out);
     inline-size: rem(18px);
     block-size: rem(18px);
     border: rem(1.5px) solid color(accent);
@@ -71,6 +79,27 @@
     background: color(page);
     cursor: grab;
     pointer-events: auto;
+  }
+
+  // Thumbs grow under the pointer and fill while dragged.
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+
+  &:active::-webkit-slider-thumb {
+    background: color(accent);
+    cursor: grabbing;
+    transform: scale(1.35);
+  }
+
+  &:hover::-moz-range-thumb {
+    transform: scale(1.25);
+  }
+
+  &:active::-moz-range-thumb {
+    background: color(accent);
+    cursor: grabbing;
+    transform: scale(1.35);
   }
 
   &:focus-visible {

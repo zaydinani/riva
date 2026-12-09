@@ -109,3 +109,200 @@
   font-family: font(text);
   font-variant-numeric: tabular-nums lining-nums;
 }
+
+// ── Motion helpers. Every effect moves only transform and opacity, and stays still for
+// visitors who ask for reduced motion (the global rule in globals.scss shortens them to 0).
+
+// Cards: rise on hover or keyboard focus inside, and a soft shadow fades in underneath.
+// The shadow sits on a pseudo-element so only its opacity animates. Pass `after` when the
+// card already uses ::before.
+@mixin hover-raise($pseudo: before, $lift: var(--hover-lift)) {
+  position: relative;
+  isolation: isolate;
+  transition: transform var(--duration-slow) var(--ease-out);
+
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: shadow();
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover {
+      transform: translateY($lift);
+    }
+
+    &:hover::#{$pseudo} {
+      opacity: 1;
+    }
+  }
+
+  &:has(:focus-visible),
+  &:focus-visible {
+    transform: translateY($lift);
+  }
+}
+
+// Photos inside cards grow slowly in their frame while the card is hovered or focused.
+// `media-zoom` goes on the frame (it clips), `media-zoom-active($frame)` on the card.
+$zoomable: ':is([role="img"], img, picture, video)';
+
+@mixin media-zoom {
+  overflow: hidden;
+
+  > #{$zoomable} {
+    transition: transform var(--duration-zoom) var(--ease-out);
+  }
+}
+
+@mixin media-zoom-active($frame) {
+  @include on-hover {
+    &:hover #{$frame} > #{$zoomable} {
+      transform: scale(var(--hover-zoom));
+    }
+  }
+
+  &:has(:focus-visible) #{$frame} > #{$zoomable} {
+    transform: scale(var(--hover-zoom));
+  }
+}
+
+// Links: a 1px line grows under the text from the reading side.
+// $bottom moves the line up for links taller than their text (touch-sized rows).
+@mixin underline-grow($pseudo: before, $color: currentColor, $bottom: -0.15em) {
+  position: relative;
+  text-decoration: none;
+
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: $bottom;
+    block-size: var(--border-width);
+    background: $color;
+    transform: scaleX(0);
+    transform-origin: var(--origin-start);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover::#{$pseudo} {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible::#{$pseudo},
+  &[aria-current='page']::#{$pseudo} {
+    transform: scaleX(1);
+  }
+}
+
+// Controls: lift a little on hover, sink when pressed.
+@mixin press($lift: var(--hover-lift-sm)) {
+  transition: transform var(--duration-base) var(--ease-spring);
+
+  @include on-hover {
+    &:hover:not(:disabled) {
+      transform: translateY($lift);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--duration-fast);
+  }
+}
+
+// An arrow or icon inside a link that moves towards the reading direction on hover. Uses the
+// `translate` property, so icons mirrored in RTL (transform) keep their mirror.
+@mixin nudge-on-hover($target) {
+  #{$target} {
+    display: inline-block;
+    transition: translate var(--duration-base) var(--ease-spring);
+  }
+
+  @include on-hover {
+    &:hover #{$target} {
+      translate: var(--nudge) 0;
+    }
+  }
+
+  &:focus-visible #{$target} {
+    translate: var(--nudge) 0;
+  }
+}
+
+// A Midnight line that grows across the top of a card from the reading side on hover.
+@mixin accent-line($pseudo: before) {
+  position: relative;
+
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--border-width) * -1);
+    block-size: calc(var(--border-width) * 2);
+    background: color(accent);
+    transform: scaleX(0);
+    transform-origin: var(--origin-start);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover::#{$pseudo} {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-within::#{$pseudo} {
+    transform: scaleX(1);
+  }
+}
+
+// Feature cards with an icon square: the line grows, the square fills with Midnight and tilts.
+@mixin icon-card($icon) {
+  @include accent-line;
+
+  #{$icon} {
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover #{$icon} {
+      background: color(accent);
+      color: color(on-accent);
+      transform: rotate(-6deg) scale(1.08);
+    }
+  }
+}
+
+// List rows and steps with an icon or number: it hops a little when the row is hovered.
+@mixin icon-pop($icon) {
+  #{$icon} {
+    transition:
+      transform var(--duration-slow) var(--ease-spring),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover #{$icon} {
+      transform: translateY(var(--hover-lift-sm)) scale(1.12) rotate(-4deg);
+    }
+  }
+}
+
+// Text links in touch-sized rows: the line grows under the text and the arrow nudges.
+@mixin link-motion {
+  @include underline-grow($bottom: calc(50% - 0.9em));
+  @include nudge-on-hover('svg');
+  align-self: flex-start;
+  inline-size: fit-content;
+}

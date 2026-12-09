@@ -10,6 +10,31 @@
 }
 
 .twoDoorsHalf {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  // A soft wash slides in from the reading side behind the door's content.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0;
+    transform: scaleX(0.2);
+    transform-origin: var(--origin-start);
+    transition:
+      transform var(--duration-zoom) var(--ease-out),
+      opacity var(--duration-zoom) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover::before {
+      opacity: 0.04;
+      transform: scaleX(1);
+    }
+  }
   --door-edge: var(--gutter);
   display: flex;
   flex-direction: column;

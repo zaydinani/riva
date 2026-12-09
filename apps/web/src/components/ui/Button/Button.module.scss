@@ -16,10 +16,34 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  @include press;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+  @include nudge-on-hover('> svg:last-child');
+
+  // Hover fill that sweeps in from the reading side (variants set its colour).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--button-sweep, transparent);
+    transform: scaleX(0);
+    transform-origin: var(--origin-start);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover:not(:disabled)::before {
+      transform: scaleX(1);
+    }
+  }
 
   &:disabled {
     cursor: not-allowed;
@@ -46,12 +70,12 @@
 }
 
 .buttonPrimary {
+  --button-sweep: #{color(text)};
   background: color(accent);
   color: color(on-accent);
 
   @include on-hover {
     &:hover:not(:disabled) {
-      background: color(text);
       border-color: color(text);
       color: color(on-accent);
     }
@@ -59,18 +83,19 @@
 }
 
 .buttonOutline {
+  --button-sweep: #{color(accent)};
   background: transparent;
   color: color(accent);
 
   @include on-hover {
     &:hover:not(:disabled) {
-      background: color(accent);
       color: color(on-accent);
     }
   }
 }
 
 .buttonInverse {
+  --button-sweep: #{color(surface)};
   background: color(page);
   border-color: color(page);
   color: color(accent);
@@ -78,13 +103,13 @@
 
   @include on-hover {
     &:hover:not(:disabled) {
-      background: color(surface);
       border-color: color(surface);
     }
   }
 }
 
 .buttonOutlineInverse {
+  --button-sweep: #{color(on-accent)};
   background: transparent;
   border-color: color(on-accent);
   color: color(on-accent);
@@ -92,7 +117,6 @@
 
   @include on-hover {
     &:hover:not(:disabled) {
-      background: color(on-accent);
       color: color(accent);
     }
   }
@@ -103,15 +127,25 @@
   padding-inline: 0;
   border-color: transparent;
   background: transparent;
+  overflow: visible;
   color: color(accent);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
+
+  &::before {
+    display: none;
+  }
+
+  .buttonLabel {
+    @include underline-grow;
+  }
 
   @include on-hover {
-    &:hover {
-      text-decoration-color: currentColor;
+    &:hover .buttonLabel::before {
+      transform: scaleX(1);
     }
+  }
+
+  &:focus-visible .buttonLabel::before {
+    transform: scaleX(1);
   }
 }
 

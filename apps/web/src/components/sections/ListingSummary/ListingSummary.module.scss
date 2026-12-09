@@ -127,6 +127,7 @@
       border-inline-start: line(border);
     }
   }
+  @include icon-pop('svg');
 }
 
 .listingSummaryFactValue {

@@ -102,6 +102,7 @@
   min-block-size: var(--touch-target);
   font-size: text-size(sm);
   font-weight: 600;
+  @include link-motion;
 }
 
 // Photo, then the strips: under it on phones, beside it from md.
@@ -129,6 +130,9 @@
 .offerShowcasePhoto {
   position: absolute;
   inset: 0;
+  @include motion-safe {
+    animation: offerShowcasePhotoIn var(--duration-reveal) var(--ease-out);
+  }
 }
 
 .offerShowcaseBadge {
@@ -202,6 +206,8 @@
       color: color(accent);
     }
   }
+  transition: color var(--duration-base) var(--ease-out);
+  @include icon-pop('.offerShowcaseStripNumber');
 }
 
 .offerShowcaseStripText {
@@ -236,5 +242,13 @@
 
   @include mq(md) {
     font-size: text-size(lg);
+  }
+}
+
+// A new offer's photo settles in when the switch changes it.
+@keyframes offerShowcasePhotoIn {
+  from {
+    opacity: 0;
+    scale: 1.04;
   }
 }

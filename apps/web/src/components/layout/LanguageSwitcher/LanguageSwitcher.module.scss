@@ -29,6 +29,8 @@
       color: color(accent);
     }
   }
+  @include underline-grow($bottom: calc(50% - 0.9em));
+  transition: color var(--duration-base) var(--ease-out);
 }
 
 .languageSwitcherLinkArabic {

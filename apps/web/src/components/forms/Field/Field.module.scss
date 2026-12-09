@@ -35,6 +35,9 @@
   svg {
     margin-block-start: 0.15em;
   }
+  @include motion-safe {
+    animation: fieldErrorIn var(--duration-base) var(--ease-out);
+  }
 }
 
 // Shared look of text inputs, text areas and selects (they import this class).
@@ -48,7 +51,9 @@
   color: color(text);
   font-size: text-size(base);
   line-height: 1.4;
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
 
   &::placeholder {
     color: color(muted);
@@ -75,5 +80,29 @@
 
   &[aria-invalid='true'] {
     border-color: color(danger);
+  }
+
+  // A field that just turned invalid gives a small shake.
+  @include motion-safe {
+    &[aria-invalid='true'] {
+      animation: fieldShake 400ms var(--ease-out);
+    }
+  }
+}
+
+@keyframes fieldShake {
+  25% {
+    translate: calc(var(--space-1) * -1) 0;
+  }
+
+  75% {
+    translate: var(--space-1) 0;
+  }
+}
+
+@keyframes fieldErrorIn {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--space-1) * -1);
   }
 }

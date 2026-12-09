@@ -62,9 +62,17 @@
     grid-template-columns: minmax(0, 1fr) auto rem(84px) space(5);
   }
 
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+
   @include on-hover {
     &:hover {
       background: color(page);
+    }
+
+    &:hover .chosenRowName {
+      transform: translateX(var(--nudge));
     }
   }
 }
@@ -77,6 +85,7 @@
 }
 
 .chosenRowName {
+  transition: transform var(--duration-base) var(--ease-spring);
   overflow: hidden;
   font-weight: 600;
   text-overflow: ellipsis;

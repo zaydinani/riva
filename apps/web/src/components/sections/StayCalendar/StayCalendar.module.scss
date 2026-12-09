@@ -38,6 +38,12 @@
       border-color: color(accent);
     }
   }
+  @include press;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
 .stayCalendarMonths {

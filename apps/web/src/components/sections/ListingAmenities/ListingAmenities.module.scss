@@ -47,6 +47,7 @@
   gap: space(3);
   font-size: text-size(base);
   line-height: 1.35;
+  @include icon-pop('.listingAmenitiesIcon');
 }
 
 .listingAmenitiesFlat .listingAmenitiesItem {

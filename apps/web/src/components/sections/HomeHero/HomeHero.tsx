@@ -1,9 +1,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { brand } from '@/brand.config';
+import { BackgroundVideo } from '@/components/ui/BackgroundVideo';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading, emphasis } from '@/components/ui/Heading';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Price } from '@/components/ui/Price';
+import { heroVideo } from '@/config/media';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { listingHref, localize } from '@/lib/data/listings';
@@ -21,8 +23,9 @@ type HomeHeroProps = {
 const cities = ['tangier', 'marrakech', 'casablanca'] as const;
 
 /**
- * Home hero: dark coast photo (a video later) under the transparent header, the H1, three
- * numbers, a featured home, the search form, and the wide shoreline as its lower edge.
+ * Home hero: a muted coast film (dark background until it plays) under the transparent header,
+ * the H1, three numbers, a featured home, the search form, and the wide shoreline as its lower
+ * edge. Its parts rise in one after the other on load (`data-entrance="custom"`).
  */
 export function HomeHero({ numbers, featured }: HomeHeroProps) {
   const t = useTranslations('home.hero');
@@ -37,10 +40,13 @@ export function HomeHero({ numbers, featured }: HomeHeroProps) {
   ] as const;
 
   return (
-    <section className={styles.homeHero} aria-labelledby="home-hero-title">
-      {/* The video goes here once the owner sends it; until then a dark placeholder. */}
+    <section className={styles.homeHero} aria-labelledby="home-hero-title" data-entrance="custom">
       <div className={styles.homeHeroMedia} aria-hidden="true">
-        <span className={styles.homeHeroMediaCaption}>{t('videoCaption')}</span>
+        <BackgroundVideo
+          youtubeId={heroVideo.youtubeId}
+          start={heroVideo.start}
+          title={t('videoCaption')}
+        />
       </div>
 
       <div className={styles.homeHeroInner}>
@@ -83,7 +89,10 @@ export function HomeHero({ numbers, featured }: HomeHeroProps) {
                   className={styles.homeHeroFeaturedPrice}
                 />
                 <span className={styles.homeHeroFeaturedCta}>
-                  {t('seeHome')} <span aria-hidden="true">→</span>
+                  {t('seeHome')}{' '}
+                  <span aria-hidden="true" className={styles.homeHeroFeaturedArrow}>
+                    →
+                  </span>
                 </span>
               </span>
             </Link>
