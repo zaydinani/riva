@@ -1,8 +1,8 @@
 import { localeDirection, routing } from '@/i18n/routing';
 
 describe('routing', () => {
-  it('serves English, French and Arabic, English by default, always with a prefix', () => {
-    expect(routing.locales).toEqual(['en', 'fr', 'ar']);
+  it('serves English and French (Arabic switched off), English by default, always with a prefix', () => {
+    expect(routing.locales).toEqual(['en', 'fr']);
     expect(routing.defaultLocale).toBe('en');
     expect(routing.localePrefix).toBe('always');
   });

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { routing, type Locale } from '@/i18n/routing';
+import { contentLocales, type Locale } from '@/i18n/routing';
 import {
   amenityValues,
   cityValues,
@@ -27,7 +27,7 @@ export type {
 
 /** One text in every language of the site. */
 export const localizedSchema = z.object(
-  Object.fromEntries(routing.locales.map((locale) => [locale, z.string().min(1)])) as Record<
+  Object.fromEntries(contentLocales.map((locale) => [locale, z.string().min(1)])) as Record<
     Locale,
     z.ZodString
   >,
@@ -250,3 +250,46 @@ export const cityFactsSchema = z.object({
   travel: z.object({ train: minutes, airport: minutes, coast: minutes }),
 });
 export type CityFacts = z.infer<typeof cityFactsSchema>;
+
+/** Events of the About timeline; each key has a title and a text in the messages. */
+export const timelineEventValues = [
+  'opened',
+  'marrakech',
+  'stays',
+  'casablanca',
+  'online',
+] as const;
+
+export const aboutContentSchema = z.object({
+  placeholder: z.boolean(),
+  /** Oldest first; years never go backwards and each event appears once. */
+  timeline: z
+    .array(
+      z.object({ year: z.number().int().min(1900).max(2100), key: z.enum(timelineEventValues) }),
+    )
+    .min(1)
+    .refine(
+      (events) =>
+        events.every((event, index) => index === 0 || event.year >= events[index - 1]!.year),
+      'Oldest first',
+    )
+    .refine(
+      (events) => new Set(events.map((event) => event.key)).size === events.length,
+      'Each event once',
+    ),
+});
+export type AboutContent = z.infer<typeof aboutContentSchema>;
+
+/** Contact page: train times between the cities (template values). */
+export const contactContentSchema = z.object({
+  placeholder: z.boolean(),
+  trains: z
+    .array(
+      z
+        .object({ from: citySchema, to: citySchema, minutes: z.number().int().min(10).max(1440) })
+        .refine((route) => route.from !== route.to, 'Two different cities'),
+    )
+    .min(1),
+});
+
+export type ContactContent = z.infer<typeof contactContentSchema>;

@@ -71,6 +71,7 @@ export function OfferShowcase({ counts }: OfferShowcaseProps) {
           <div className={styles.offerShowcaseStage}>
             <div className={styles.offerShowcaseMedia}>
               <ImagePlaceholder
+                key={active}
                 ratio="fill"
                 label={t(`${active}.photoLabel`)}
                 caption={t(`${active}.photoCaption`)}

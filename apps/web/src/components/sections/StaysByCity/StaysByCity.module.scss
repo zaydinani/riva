@@ -29,6 +29,7 @@
 }
 
 .staysByCityMore {
+  @include nudge-on-hover('svg');
   display: inline-flex;
   flex: none;
   align-items: center;

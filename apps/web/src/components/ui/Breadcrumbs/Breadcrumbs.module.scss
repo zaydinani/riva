@@ -27,12 +27,12 @@
   align-items: center;
   min-block-size: var(--touch-target);
   color: color(muted);
-  text-decoration: none;
+  @include underline-grow($bottom: calc(50% - 0.9em));
+  transition: color var(--duration-base) var(--ease-out);
 
   @include on-hover {
     &:hover {
       color: color(accent);
-      text-decoration: underline;
     }
   }
 }

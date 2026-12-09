@@ -35,6 +35,7 @@
 }
 
 .ownerBenefitsCard {
+  @include icon-card('.ownerBenefitsIcon');
   display: flex;
   flex-direction: column;
   gap: space(3);

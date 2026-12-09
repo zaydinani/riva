@@ -1,6 +1,6 @@
 {
   "name": "riva",
-  "version": "0.10.0",
+  "version": "0.13.0",
   "private": true,
   "description": "Riva — multilingual real estate website for a small agency in Tangier, Marrakech and Casablanca (front end in apps/web, backend later in apps/api).",
   "workspaces": [

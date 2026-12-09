@@ -1,0 +1,77 @@
+@use 'abstracts' as *;
+
+.contactMessage {
+  padding-block: space(16) space(20);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
+}
+
+.contactMessageInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: space(20);
+  }
+}
+
+.contactMessageAside {
+  display: flex;
+  flex-direction: column;
+  gap: space(10);
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + #{space(8)});
+  }
+}
+
+.contactMessageTrains {
+  padding-block-start: space(6);
+  border-block-start: line(border);
+}
+
+.contactMessageTrainsTitle {
+  margin: 0 0 space(4);
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-weight: 400;
+}
+
+.contactMessageRoutes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Icon, cities, then the time pushed to the end side.
+.contactMessageRoute {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding-block: space(3);
+  border-block-end: line(border);
+}
+
+.contactMessageTime {
+  margin-inline-start: auto;
+  font-weight: 600;
+  white-space: nowrap;
+  @include numbers;
+}
+
+.contactMessageNote {
+  margin: space(3) 0 0;
+  color: color(muted);
+  font-size: text-size(sm);
+}
+
+.contactMessageForm {
+  min-inline-size: 0;
+}

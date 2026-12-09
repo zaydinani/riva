@@ -16,10 +16,12 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  @include press;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 
   @include on-hover {
     &:hover {
@@ -50,11 +52,24 @@
   font-size: text-size(xs);
   font-weight: 600;
   cursor: pointer;
+  @include press;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+
+  svg {
+    transition: transform var(--duration-slow) var(--ease-spring);
+  }
 
   @include on-hover {
     &:hover {
       background: color(accent);
       color: color(on-accent);
+    }
+
+    &:hover svg {
+      transform: rotate(90deg);
     }
   }
 }

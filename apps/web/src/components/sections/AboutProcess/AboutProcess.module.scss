@@ -1,0 +1,104 @@
+@use 'abstracts' as *;
+
+.aboutProcess {
+  padding-block: space(20);
+  // The footer links here; keep the title clear of the sticky header.
+  scroll-margin-block-start: var(--header-height);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+.aboutProcessInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: space(10);
+}
+
+.aboutProcessSteps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(8) space(6);
+  margin: space(8) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.aboutProcessStep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: space(3) space(4);
+  padding-block-start: space(6);
+  border-block-start: line(border);
+  @include icon-pop('.aboutProcessIcon');
+}
+
+.aboutProcessIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: space(12);
+  block-size: space(12);
+  background: color(surface);
+  color: color(accent);
+}
+
+.aboutProcessNumber {
+  justify-self: end;
+  color: color(muted);
+  font-size: text-size(sm);
+  font-weight: 600;
+  @include numbers;
+}
+
+.aboutProcessTitle,
+.aboutProcessText {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.aboutProcessTitle {
+  font-family: font(display);
+  font-size: text-size(xl);
+  font-weight: 400;
+}
+
+.aboutProcessText {
+  color: color(muted);
+  line-height: 1.6;
+}
+
+// "One advisor" bar under the tabs: text, then the button (side by side from 1024px).
+.aboutProcessAdvisor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(5);
+  padding: space(6);
+  background: color(surface);
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(8);
+  }
+}
+
+.aboutProcessAdvisorText {
+  margin: 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+  line-height: 1.4;
+}

@@ -12,6 +12,7 @@
   color: color(text);
   cursor: pointer;
   @include focus-ring;
+  @include press;
 }
 
 .mobileMenuToggleInverse {
@@ -49,6 +50,17 @@
     &[open]::backdrop {
       animation: mobile-menu-fade var(--duration-base) var(--ease-out);
     }
+
+    // The links follow the panel in, one after the other.
+    &[open] .mobileMenuList > li {
+      animation: mobile-menu-in var(--duration-slow) var(--ease-out) both;
+    }
+
+    @for $i from 1 through 8 {
+      &[open] .mobileMenuList > li:nth-child(#{$i}) {
+        animation-delay: calc(var(--reveal-stagger) * #{$i});
+      }
+    }
   }
 }
 
@@ -81,6 +93,13 @@
   color: color(text);
   cursor: pointer;
   @include focus-ring;
+  transition: transform var(--duration-slow) var(--ease-spring);
+
+  @include on-hover {
+    &:hover {
+      transform: rotate(90deg);
+    }
+  }
 }
 
 .mobileMenuList {
@@ -102,6 +121,16 @@
 
   &[aria-current='page'] {
     color: color(accent);
+  }
+  transition:
+    color var(--duration-base) var(--ease-out),
+    translate var(--duration-base) var(--ease-spring);
+
+  @include on-hover {
+    &:hover {
+      color: color(accent);
+      translate: var(--nudge) 0;
+    }
   }
 }
 

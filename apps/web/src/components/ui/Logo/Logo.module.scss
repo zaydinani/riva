@@ -39,3 +39,21 @@
     stroke: color(on-accent);
   }
 }
+
+@keyframes logoWave {
+  30% {
+    transform: translateX(var(--nudge)) scaleX(0.9);
+  }
+
+  60% {
+    transform: translateX(calc(var(--nudge) * -0.5));
+  }
+}
+
+@include motion-safe {
+  @include on-hover {
+    :hover > .logo .logoLine {
+      animation: logoWave 900ms var(--ease-out);
+    }
+  }
+}

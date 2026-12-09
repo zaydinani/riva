@@ -16,6 +16,7 @@
   text-decoration: none;
   // Off screen until focused; transform only, so nothing moves around it.
   transform: translateY(calc(-100% - #{space(6)}));
+  transition: transform var(--duration-base) var(--ease-out);
   @include focus-ring(accent);
 
   &:focus-visible {

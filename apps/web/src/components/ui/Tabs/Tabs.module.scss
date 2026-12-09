@@ -27,6 +27,23 @@
   font-size: text-size(base);
   font-weight: 600;
   cursor: pointer;
+  position: relative;
+  transition: color var(--duration-base) var(--ease-out);
+
+  // The selected line grows from the reading side; hovering shows a faint one.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--border-width) * -2);
+    block-size: calc(var(--border-width) * 2);
+    background: color(accent);
+    transform: scaleX(0);
+    transform-origin: var(--origin-start);
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out);
+  }
 
   &:focus-visible {
     outline-offset: calc(var(--focus-ring-width) * -1);
@@ -36,16 +53,37 @@
     &:hover {
       color: color(text);
     }
+
+    &:hover::after {
+      opacity: 0.3;
+      transform: scaleX(1);
+    }
   }
 }
 
 .tabsTabIsSelected {
-  border-block-end-color: color(accent);
   color: color(accent);
+
+  &::after,
+  &:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 .tabsPanel {
+  @include motion-safe {
+    animation: tabsPanelIn var(--duration-slow) var(--ease-out);
+  }
+
   &:focus-visible {
     outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@keyframes tabsPanelIn {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-3);
   }
 }

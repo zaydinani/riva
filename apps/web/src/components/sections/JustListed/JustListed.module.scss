@@ -53,15 +53,32 @@
     aspect-ratio: 16 / 7;
   }
 
+  overflow: hidden;
+  @include nudge-on-hover('.justListedCta svg');
+
   @include on-hover {
     &:hover {
       color: color(on-accent);
       text-decoration: none;
     }
+
+    &:hover .justListedPhoto {
+      transform: scale(var(--hover-zoom));
+    }
+
+    &:hover .justListedCta {
+      background: color(accent);
+      color: color(on-accent);
+    }
+  }
+
+  &:focus-visible .justListedPhoto {
+    transform: scale(var(--hover-zoom));
   }
 }
 
 .justListedPhoto {
+  transition: transform var(--duration-zoom) var(--ease-out);
   position: absolute;
   inset: 0;
 }
@@ -143,6 +160,9 @@
 
 // Looks like the white button; the whole banner is the link.
 .justListedCta {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
   display: inline-flex;
   flex: none;
   align-items: center;

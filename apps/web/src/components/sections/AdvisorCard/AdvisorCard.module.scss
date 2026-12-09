@@ -1,12 +1,18 @@
 @use 'abstracts' as *;
 
 .advisorCard {
+  @include on-hover {
+    &:hover .advisorCardInitial {
+      transform: rotate(-4deg) scale(1.06);
+    }
+  }
   display: flex;
   align-items: center;
   gap: space(4);
 }
 
 .advisorCardInitial {
+  transition: transform var(--duration-slow) var(--ease-spring);
   display: flex;
   flex: none;
   align-items: center;

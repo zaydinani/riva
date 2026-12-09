@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { getListings, listingHref } from '@/lib/data/listings';
+import { legalDocs } from '@/config/legal';
 import { cityValues } from '@/lib/data/vocabulary';
 import { alternatesFor } from '@/lib/seo/alternates';
 
@@ -10,7 +11,12 @@ const paths = [
   '/properties',
   '/find-a-home',
   '/list-your-property',
+  '/about',
+  '/contact',
+  '/faq',
   ...cityValues.map((city) => `/cities/${city}`),
+  ...legalDocs.map((doc) => `/legal/${doc.slug}`),
+  '/legal/data-request',
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

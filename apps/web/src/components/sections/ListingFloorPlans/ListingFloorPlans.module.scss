@@ -17,6 +17,8 @@
   margin: 0;
   padding: space(6);
   border: line(border);
+  background: color(page);
+  @include hover-raise;
 }
 
 .listingFloorPlansCaption {

@@ -1,0 +1,30 @@
+@use 'abstracts' as *;
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  padding: space(6);
+  border: line(text);
+  background: color(page);
+
+  @include mq(md) {
+    padding: space(10);
+  }
+}
+
+// Name and phone side by side from 768px.
+.contactFormRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.contactFormSubmit {
+  align-self: flex-start;
+}

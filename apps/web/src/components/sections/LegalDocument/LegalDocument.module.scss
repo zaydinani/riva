@@ -1,0 +1,132 @@
+@use 'abstracts' as *;
+
+.legalDocument {
+  padding-block: space(12) space(20);
+
+  @include mq(lg) {
+    padding-block: space(16) space(24);
+  }
+}
+
+// Switch and contents on the start side from 1024px, the document beside them.
+.legalDocumentInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: space(20);
+  }
+}
+
+.legalDocumentAside {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  // Start column from 1024px, though it follows the document in the HTML.
+  @include mq(lg) {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + #{space(8)});
+  }
+}
+
+// A wrapping row of links on phones, a list from 1024px.
+.legalDocumentSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(lg) {
+    flex-direction: column;
+    gap: 0;
+    border-block-start: line(border);
+  }
+}
+
+.legalDocumentSwitchLink {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: space(4);
+  border: line(border);
+  color: color(muted);
+  font-size: text-size(sm);
+  text-decoration: none;
+
+  @include mq(lg) {
+    padding-inline: 0;
+    border: 0;
+    border-block-end: line(border);
+  }
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+
+  &[aria-current='page'] {
+    border-color: color(text);
+    color: color(text);
+    font-weight: 600;
+  }
+  @include link-motion;
+}
+
+// Hidden on phones (the sections follow straight away); shown beside the text from 1024px.
+.legalDocumentContents {
+  display: none;
+
+  @include mq(lg) {
+    display: block;
+  }
+}
+
+.legalDocumentContentsTitle {
+  margin: 0 0 space(3);
+  color: color(muted);
+  font-size: text-size(xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legalDocumentContentsList {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  margin: 0;
+  padding-inline-start: space(5);
+  font-size: text-size(sm);
+  line-height: 1.5;
+  @include numbers;
+}
+
+.legalDocumentBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(6);
+  min-inline-size: 0;
+
+  @include mq(lg) {
+    grid-column: 2;
+  }
+}
+
+.legalDocumentIntro {
+  max-inline-size: rem(640px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+  line-height: 1.6;
+}

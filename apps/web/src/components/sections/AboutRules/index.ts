@@ -1,0 +1,1 @@
+export { AboutRules } from './AboutRules';

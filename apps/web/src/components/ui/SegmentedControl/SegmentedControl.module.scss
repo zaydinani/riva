@@ -47,8 +47,23 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+
+  svg {
+    transition: transform var(--duration-slow) var(--ease-spring);
+  }
+
+  @include on-hover {
+    &:hover svg {
+      transform: scale(1.15);
+    }
+  }
+
+  &:active {
+    background: var(--segment-selected-bg);
+    color: var(--segment-selected-ink);
+  }
 
   &:focus-visible {
     outline-offset: calc(var(--focus-ring-width) * -1);

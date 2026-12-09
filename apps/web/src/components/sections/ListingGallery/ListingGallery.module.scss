@@ -26,6 +26,7 @@
 }
 
 .listingGalleryTile {
+  overflow: hidden;
   min-block-size: 0;
   aspect-ratio: 4 / 3;
 
@@ -59,6 +60,15 @@
   // The placeholder fills the button; its outline sits inside the photo.
   &:focus-visible {
     outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+  > [role='img'] {
+    transition: transform var(--duration-zoom) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover > [role='img'] {
+      transform: scale(var(--hover-zoom));
+    }
   }
 }
 
@@ -102,6 +112,7 @@
       text-decoration: none;
     }
   }
+  @include press;
 }
 
 .listingGalleryAll {
@@ -197,4 +208,5 @@
       color: color(text);
     }
   }
+  @include press;
 }

@@ -19,6 +19,7 @@
   gap: space(2);
   padding-block-start: space(4);
   border-block-start: line(border);
+  @include icon-pop('.cityNumbersValue');
 }
 
 .cityNumbersLabel {

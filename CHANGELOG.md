@@ -2,6 +2,55 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.13.0] — 2026-12-09 — Motion and hero video
+
+Built without running the test suites, like step 5; `npm run check` passes and the touched component tests pass.
+
+### Added
+
+- Motion across the whole site: buttons fill from the reading side and press down, cards lift with a soft shadow and zoom their photo, links grow an underline and nudge their arrow, icons hop, inputs shake when invalid, checkboxes and radios spring, tabs and accordions slide their content in, the mobile menu staggers its links, the floating WhatsApp button ripples.
+- Scroll reveal (`MotionObserver`): text, cards and photos below the fold rise in as they enter the screen, one after the other; the first section of each page and the header play their own entrance.
+- Hero background video (`BackgroundVideo`): a muted YouTube loop (youtube-nocookie) behind the home hero, faded in once loaded; not loaded with reduced motion or data saver. The video id lives in `config/media.ts` (template value).
+- Motion tokens (`--ease-spring`, `--duration-reveal`, `--hover-lift`, `--hover-zoom`, `--press-scale`, `--nudge`…) and mixins (`hover-raise`, `media-zoom`, `underline-grow`, `press`, `nudge-on-hover`, `accent-line`, `icon-card`, `icon-pop`, `link-motion`), global keyframes in `styles/_motion.scss`.
+
+### Changed
+
+- Arabic is switched off for now: the site serves `/en` and `/fr` only (`/ar` gives the 404). The Arabic texts and right-to-left styles stay in the code (`contentLocales`), so adding `'ar'` back to `routing.locales` brings it back.
+- `TeamCard` and `OfficeCard` wrap their photo in a frame so it can zoom inside it; the hero video caption is no longer shown (it is the iframe's title).
+
+## [0.12.0] — 2026-12-08 — Step 5: Contact, FAQ, Legal pages, Thank you, 404
+
+Built without running tests, at the owner's request; tests come before merging.
+
+### Added
+
+- Contact page (`/[locale]/contact`): "Talk to a person" with WhatsApp, call and email cards; the three offices with photo, address, hours, phone, advisor, directions and WhatsApp; a message form (topic, name, phone, city, email, message, how to answer, consent) beside the train times between the cities.
+- FAQ page (`/[locale]/faq`): Buying, Renting, Short stays and Owners (20 questions) with links to each group, FAQPage JSON-LD, and a WhatsApp / Find me a home ending.
+- Legal pages (`/[locale]/legal/privacy`, `terms`, `stay-terms`, `cookies`, `accessibility`, `notice`): document switch, contents, a "template text" notice and numbered sections; data request form (`/legal/data-request`).
+- Thank-you page (`/[locale]/thank-you?form=…`, `noindex`) with next steps for each form.
+- The site's own 404 for every unknown address and every `notFound()`, in the visitor's language, with a small search and popular links.
+- New helpers `faqJsonLd`, `thankYouForm`, `findLegalDoc`; content `content/contact.ts` (`getContactContent()`).
+- Texts in English, French and Arabic; the new pages in the sitemap (not the thank-you page).
+
+### Changed
+
+- `OfficeCard` takes an optional photo, extra details and actions (long version for Contact).
+- The owners' FAQ order moved to `config/faq.ts` (shared by List your property and the FAQ).
+
+## [0.11.0] — 2026-12-08 — Step 5: About
+
+### Added
+
+- About page (`/[locale]/about`): hero "Homes in three cities, shown honestly" with four numbers and a photo; the story with the founder's signature; the rules we keep (midnight band, "We always" / "We never"); how we work (Buying / Renting / Short stay tabs, four steps each, an advisor bar with WhatsApp); the team (four cards with a WhatsApp button each); a few dates (2017 → 2026); the three offices with hours and directions; the two doors.
+- Demo story and timeline as template content (`content/about.ts`, checked at load, `getAboutContent()`); texts in English, French and Arabic.
+- `getAdvisors()`, `formatList()`.
+- Components: `AboutHero`, `AboutStory`, `AboutRules`, `AboutProcess`, `AboutTeam`, `TeamCard`, `AboutTimeline`, `AboutOffices`, `OfficeCard`.
+- Page in the sitemap and in the Lighthouse run; the footer's "Meet the team" and "How we work" links land on their sections.
+
+### Changed
+
+- Advisors are listed founder first (Yasmine, Omar, Salma, Karim).
+
 ## [0.10.0] — 2026-12-07 — Step 5: Cities
 
 ### Added

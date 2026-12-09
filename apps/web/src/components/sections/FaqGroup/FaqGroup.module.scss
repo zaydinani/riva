@@ -1,0 +1,29 @@
+@use 'abstracts' as *;
+
+.faqGroup {
+  padding-block: space(10);
+  scroll-margin-block-start: var(--header-height);
+
+  @include mq(lg) {
+    padding-block: space(12);
+  }
+}
+
+// Title on the start side and the questions beside it from 1024px.
+.faqGroupInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(6);
+  padding-block-start: space(10);
+  border-block-start: line(border);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(20);
+  }
+}
+
+.faqGroupTitle {
+  margin: 0;
+}

@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+// Fills the positioned parent; the 16:9 frame is scaled to cover it, like object-fit: cover.
+.backgroundVideo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+}
+
+.backgroundVideoIsVisible {
+  opacity: 1;
+}
+
+.backgroundVideoFrame {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max(100cqi, 177.78cqb);
+  block-size: max(100cqb, 56.25cqi);
+  max-inline-size: none;
+  border: 0;
+  translate: -50% -50%;
+  // A touch larger, so the player's edges never show.
+  scale: 1.04;
+}
+
+:global([dir='rtl']) .backgroundVideoFrame {
+  translate: 50% -50%;
+}

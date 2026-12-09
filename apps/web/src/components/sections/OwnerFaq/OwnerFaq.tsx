@@ -3,19 +3,13 @@ import { useTranslations } from 'next-intl';
 import { Accordion } from '@/components/ui/Accordion';
 import { emphasis } from '@/components/ui/Heading';
 import { Icon } from '@/components/ui/Icon';
+import { faqGroups } from '@/config/faq';
 import { Link } from '@/i18n/navigation';
 import { SectionIntro } from '../SectionIntro';
 import styles from './OwnerFaq.module.scss';
 
 /** The owners' questions; the same texts (`faq.owners`) make the Owners group of the FAQ page. */
-export const ownerFaqKeys = [
-  'exclusive',
-  'fee',
-  'documents',
-  'abroad',
-  'ownUse',
-  'photos',
-] as const;
+export const ownerFaqKeys = faqGroups.owners;
 
 /** Owner FAQ: one question open at a time, and a link to every question. */
 export function OwnerFaq() {

@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 import { Link, usePathname } from '@/i18n/navigation';
-import { routing } from '@/i18n/routing';
+import { routing, type Locale } from '@/i18n/routing';
 import styles from './LanguageSwitcher.module.scss';
 
 /** Short form shown in every language (the Arabic one is the letter ʿayn). */
@@ -64,7 +64,7 @@ export function LanguageSwitcher({
             aria-current={code === locale ? 'true' : undefined}
             className={clsx(
               styles.languageSwitcherLink,
-              code === 'ar' && styles.languageSwitcherLinkArabic,
+              (code as Locale) === 'ar' && styles.languageSwitcherLinkArabic,
             )}
             onClick={onSelect}
           >

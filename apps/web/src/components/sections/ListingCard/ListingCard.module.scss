@@ -7,16 +7,25 @@
   block-size: 100%;
   border: line(border);
   background: color(page);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  @include hover-raise;
+  @include media-zoom-active('.listingCardMedia');
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
 
   @include on-hover {
     &:hover {
       border-color: color(text);
     }
+
+    &:hover .listingCardFeature {
+      background: color(placeholder);
+    }
   }
 }
 
 .listingCardMedia {
+  @include media-zoom;
   position: relative;
 }
 
@@ -131,7 +140,7 @@
 
   @include on-hover {
     &:hover {
-      color: color(text);
+      color: color(accent);
     }
   }
 }
@@ -194,6 +203,7 @@
 }
 
 .listingCardFeature {
+  transition: background-color var(--duration-base) var(--ease-out);
   display: inline-flex;
   align-items: center;
   gap: space(1);

@@ -1,0 +1,19 @@
+@use 'abstracts' as *;
+
+.dataRequestForm {
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  inline-size: 100%;
+  max-inline-size: rem(720px);
+  padding: space(6);
+  border: line(text);
+
+  @include mq(md) {
+    padding: space(10);
+  }
+}
+
+.dataRequestFormSubmit {
+  align-self: flex-start;
+}

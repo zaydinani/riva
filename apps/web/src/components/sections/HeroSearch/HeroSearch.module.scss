@@ -80,6 +80,11 @@
 }
 
 .heroSearchChipLabel {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-spring);
   display: inline-flex;
   align-items: center;
   min-block-size: var(--touch-target);
@@ -124,4 +129,15 @@
     margin-inline-end: space(3);
     color: color(border);
   }
+}
+
+@include on-hover {
+  .heroSearchChip:hover .heroSearchChipLabel {
+    border-color: color(accent);
+    transform: translateY(var(--hover-lift-sm));
+  }
+}
+
+.heroSearchChip:active .heroSearchChipLabel {
+  transform: scale(var(--press-scale));
 }

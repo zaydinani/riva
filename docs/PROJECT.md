@@ -87,7 +87,7 @@ The approved design is the canvas reviewed with the owner on 2026-12-06. Section
 - Folders: `components/ui`, `components/layout`, `components/sections`, `components/forms`.
 - Server components by default; `"use client"` only on the smallest piece that needs it.
 
-**SCSS:** mobile first, breakpoints 640 / 768 / 1024 / 1280, logical properties (RTL), ~250 lines max per file, no `!important`, no IDs, nesting max 3 levels, camelCase class names. Animations only on transform / opacity and off under `prefers-reduced-motion`.
+**SCSS:** mobile first, breakpoints 640 / 768 / 1024 / 1280, logical properties (RTL), ~250 lines max per file, no `!important`, no IDs, nesting max 3 levels, camelCase class names. Animations only on transform / opacity (the individual `translate` / `scale` properties count) and off under `prefers-reduced-motion`. Use the motion tokens (`--ease-spring`, `--duration-reveal`, `--hover-lift`, `--hover-zoom`, `--press-scale`, `--nudge`) and mixins (`hover-raise`, `media-zoom`, `underline-grow`, `press`, `nudge-on-hover`, `accent-line`, `icon-card`, `icon-pop`, `link-motion`); `MotionObserver` reveals content on scroll, so new sections get it for free.
 
 **Accessibility:** semantic HTML, one H1 per page, skip link, visible focus ring, 44px tap targets, real alt text. Every state designed: default, hover, focus, loading (skeletons), empty, error, success, sold / rented.
 
@@ -135,7 +135,11 @@ riva/
                        HouseRules, CancellationPolicy, SimilarHomes; Find me a home: HomeRequestIntro; List your property:
                        OwnerHero, OwnerIntent, OwnerHowItWorks, OwnerBenefits, OwnerQuote,
                        OwnerValuation, OwnerFaq; Cities: CityHero, CityNumbers, CityGoodFor,
-                       CityHomes, CityTravel, CityAdvisors
+                       CityHomes, CityTravel, CityAdvisors; About: AboutHero, AboutStory,
+                       AboutRules, AboutProcess, AboutTeam, TeamCard, AboutTimeline,
+                       AboutOffices, OfficeCard; Contact: ContactHero, ContactOffices,
+                       ContactMessage; FAQ: FaqHero, FaqGroup, FaqCta; Legal: LegalDocument,
+                       LegalSections; ThankYou; NotFoundView
     src/lib/booking/   stay dates, viewing slots, useShopToday (pure rules shared by browser and server)
     src/config/        listingIcons.ts (icons per offer, type, feature, fact), map.ts (tiles, bounds)
     src/content/       demo listings, advisors, agency, owner and city numbers (read only through lib/data)
@@ -176,6 +180,16 @@ riva/
 
 **Cities** (step 5): `/[locale]/cities/[slug]` for `tangier`, `marrakech`, `casablanca` (built ahead, any other slug is a 404; in the sitemap). Numbers, the three "good for" reasons and travel times in minutes come from `getCityFacts(city)` (`content/cities.ts`, template values, checked at load); every text is in messages under `cityPage` (shared labels, then `cityPage.cities.<slug>`: intro, photo label, reasons, honest note, travel places). Homes: `getCityListings(city)` (featured first, then newest; sold and rented left out) with a link to `/properties?city=`. Advisors: `getCityAdvisors(city)` reads each advisor's `cities` (sales → rentals → stays); the sales advisor gets the full `AdvisorCard` (new `roleLabel`) and a WhatsApp button, the others a compact line. Travel times use the new `formatDuration` (Intl units). The footer's Explore column links the three city pages after the offers (`footerCities` in `config/navigation.ts`); the header does not.
 
+**About** (step 5): `/[locale]/about`. Hero numbers come from `getAgencyNumbers()` (the home page's); the timeline from `getAboutContent()` (`content/about.ts`, demo story, checked at load: oldest first, each event once; texts under `aboutPage.timeline.items`). `AboutProcess` uses the shared `Tabs` (client) with four steps per offer; the team is `getAdvisors()` in founder-first order, one `TeamCard` each (cities joined with `formatList`, languages named with `Intl.DisplayNames`, WhatsApp on the agency number with the person's name). Offices come from `brand.offices` through `OfficeCard` (directions = `directionsUrl(address)`, a Google Maps search). Anchors `#how-we-work` and `#team` (footer links) have `scroll-margin` for the sticky header.
+
+**Contact** (step 5): `/[locale]/contact`. `ContactHero` (H1 + WhatsApp / call / email cards from `brand.contact`), `ContactOffices` (`OfficeCard` long version: `photo`, children for phone and the city's sales advisor from `getCityAdvisors`, `actions` for WhatsApp), `ContactMessage` (intro and train times from `getContactContent()`, `content/contact.ts`) around `ContactForm` (client; rules in `lib/forms/contactRules.ts`, server action `lib/forms/contact.ts`).
+
+**FAQ** (step 5): `/[locale]/faq`. Groups and question order in `config/faq.ts` (`OwnerFaq` reads the owners' list from there); texts in `faq.<group>.items.<key>`. `FaqHero` links to `#buying`, `#renting`, `#stays`, `#owners`; each `FaqGroup` is an `Accordion`; the page writes FAQPage JSON-LD (`faqJsonLd`) with every question.
+
+**Legal** (step 5): `/[locale]/legal/[doc]` for the six documents in `config/legal.ts` (slug, message key, section keys) and `/legal/data-request`. `LegalDocument` is the frame (switch, contents, notice); `LegalSections` writes the numbered sections from `legalPage.docs.<key>.sections`. `DataRequestForm` (client; `lib/forms/dataRequestRules.ts`, `lib/forms/dataRequest.ts`).
+
+**Thank you and 404** (step 5): `/[locale]/thank-you?form=` reads the form with `thankYouForm()` (`config/thankYou.ts`) and renders `ThankYou` (`noindex`). `[locale]/not-found.tsx` renders `NotFoundView` inside `SiteFrame`; `[locale]/[...rest]/page.tsx` calls `notFound()` for any unknown address.
+
 **Home** (step 5): sections in `components/sections` take data as props; the page fetches through `lib/data`. Client components: `OfferShowcase`, `ChosenThisMonth`, `NewsletterForm` (and the layout's menu, language switcher, cookie notice). New client components must add their translation namespace to `clientMessagePaths`. Sections after the first and the footer use `content-visibility: auto` (`globals.scss`).
 
 ## 7. Data model (front end, mirrors the future API)
@@ -193,4 +207,4 @@ Express 5 + TypeScript, PostgreSQL (Docker Compose) + Prisma. Serves the same sh
 
 ## 9. Placeholders to replace before going live
 
-Photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages (`content/cities.ts`: numbers and travel times), the city texts' facts (wind, heat, traffic notes), fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".
+The hero video (`config/media.ts`, a public YouTube video of Tangier), photos (Unsplash or labelled placeholders), team portraits and names, testimonials, the founder quote on Find me a home, the owner quote, numbers and fees on List your property (`content/owners.ts`), statistics and city averages (`content/cities.ts`: numbers and travel times), the city texts' facts (wind, heat, traffic notes), the About story, signature and timeline (`content/about.ts`, `aboutPage`), train times (`content/contact.ts`), the FAQ answers' fees and rules, the six legal documents (`legalPage`, every [bracket]), fees (`[FEE]`, `[X]`), phone numbers, addresses, email domain, legal texts (must be written by a Moroccan lawyer, with the CNDP declaration number), trademark and domain clearance for "Riva".

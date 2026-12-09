@@ -1355,7 +1355,681 @@
       }
     }
   },
+  "aboutPage": {
+    "meta": {
+      "title": "About Riva: a small agency in three cities",
+      "description": "Riva is a small agency in Tangier, Marrakech and Casablanca. How we work, the rules we keep, the team and where to find our offices."
+    },
+    "hero": {
+      "eyebrow": "About Riva",
+      "title": "Homes in three cities, shown <em>honestly</em>",
+      "text": "Riva is a small agency in Tangier, Marrakech and Casablanca. We sell, let and host homes we have visited ourselves, with real photos, real prices and one advisor who stays with you.",
+      "numbersLabel": "Riva in numbers",
+      "numbers": {
+        "founded": "Founded",
+        "homesListed": "Homes listed today",
+        "cities": "Cities, one office in each",
+        "languages": "Languages we answer in"
+      },
+      "photoLabel": "The Riva office in Tangier, seen from the street",
+      "photoCaption": "Photo · The Tangier office, morning light"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Started on one <em>street</em>",
+      "paragraphs": {
+        "one": "In 2017 Yasmine El Amrani opened a small office on Boulevard Pasteur in Tangier. She had spent years watching buyers arrive for a visit and find a home that looked nothing like its photos.",
+        "two": "So she made one rule: show every home as it is. Daylight photos, the real size measured on site, the price and the fees in writing, and someone who answers when you write.",
+        "three": "Owners came back, then their friends in Marrakech and Casablanca. Today four advisors keep the same rule in three cities."
+      },
+      "signature": "Yasmine El Amrani, founder",
+      "photoLabel": "Yasmine at the desk of the first office",
+      "photoCaption": "Photo · The first office, 2017"
+    },
+    "rules": {
+      "eyebrow": "Our rules",
+      "title": "What we always do, and what we <em>never</em> do",
+      "always": "We always",
+      "never": "We never",
+      "alwaysItems": {
+        "visit": "Visit and photograph every home ourselves.",
+        "measure": "Give the real living area, measured on site.",
+        "fees": "Write the price and our fee before any visit.",
+        "reply": "Answer within the hour during opening hours."
+      },
+      "neverItems": {
+        "fake": "Show a photo of a home we are not offering.",
+        "pressure": "Push you to sign on the day of a visit.",
+        "hidden": "Add a fee that was not in writing.",
+        "keys": "Hand over keys before the papers are checked."
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "Four steps, one <em>advisor</em>",
+      "tabsLabel": "What are you looking for?",
+      "tabs": {
+        "buy": "Buying",
+        "rent": "Renting",
+        "stay": "Short stay"
+      },
+      "steps": {
+        "buy": {
+          "one": {
+            "title": "Tell us what you need",
+            "text": "Budget, areas, rooms and timing, on WhatsApp or through the form."
+          },
+          "two": {
+            "title": "Visit with your advisor",
+            "text": "Viewings six days a week, with the floor plan and the papers in hand."
+          },
+          "three": {
+            "title": "Offer and checks",
+            "text": "We write your offer and check the title deed and the building’s accounts."
+          },
+          "four": {
+            "title": "Notary and keys",
+            "text": "Your advisor comes with you to the notary and hands you the keys."
+          }
+        },
+        "rent": {
+          "one": {
+            "title": "Tell us what you need",
+            "text": "Areas, budget per month, furnished or not, and when you move."
+          },
+          "two": {
+            "title": "Visit with your advisor",
+            "text": "We only show homes whose owners have already agreed the rent."
+          },
+          "three": {
+            "title": "Lease and inventory",
+            "text": "A written lease, the deposit and a room-by-room inventory with photos."
+          },
+          "four": {
+            "title": "Keys and follow-up",
+            "text": "Keys on the day, and one number to call if something breaks."
+          }
+        },
+        "stay": {
+          "one": {
+            "title": "Choose your dates",
+            "text": "See the calendar on each home and send a request to book."
+          },
+          "two": {
+            "title": "Confirmed within the hour",
+            "text": "We check with the owner and confirm the full price, cleaning included."
+          },
+          "three": {
+            "title": "Check-in",
+            "text": "Someone meets you at the door, shows you the home and leaves the Wi-Fi code."
+          },
+          "four": {
+            "title": "Here during your stay",
+            "text": "Write any time; we answer from 8 am to 10 pm."
+          }
+        }
+      },
+      "advisor": "The same advisor answers you from the first message to the last key.",
+      "cta": "Talk to an advisor",
+      "whatsappMessage": "Hello Riva, I would like to talk to an advisor."
+    },
+    "team": {
+      "eyebrow": "The team",
+      "title": "Four people who know the <em>street</em>",
+      "text": "Each advisor works in one or more cities and answers in your language.",
+      "role": "{role} · {cities}",
+      "languages": "Speaks {languages}",
+      "whatsapp": "Message {name}",
+      "whatsappLabel": "Message {name} on WhatsApp",
+      "whatsappMessage": "Hello {name}, I found you on the Riva website.",
+      "photoLabel": "Portrait of {name}",
+      "photoCaption": "Portrait to come"
+    },
+    "timeline": {
+      "eyebrow": "Since {year}",
+      "title": "A few <em>dates</em>",
+      "items": {
+        "opened": {
+          "title": "The first office",
+          "text": "Yasmine opens on Boulevard Pasteur in Tangier."
+        },
+        "marrakech": {
+          "title": "Marrakech",
+          "text": "Omar joins and opens the Marrakech office, near the medina."
+        },
+        "stays": {
+          "title": "Short stays",
+          "text": "Owners ask us to host their guests; Salma starts the short-stay service."
+        },
+        "casablanca": {
+          "title": "Casablanca",
+          "text": "Karim opens the Casablanca office for long-term rentals."
+        },
+        "online": {
+          "title": "Every home online",
+          "text": "This website, in English, French and Arabic, with every home we offer."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Visit us",
+      "title": "Our three <em>offices</em>",
+      "text": "Come by during opening hours, no appointment needed, or write first and we will be expecting you.",
+      "address": "{street}, {postalCode} {city}",
+      "hours": "Opening hours",
+      "directions": "Directions",
+      "directionsLabel": "Directions to the {city} office (opens Google Maps)",
+      "contact": "All contact details"
+    }
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Contact Riva: WhatsApp, phone and our three offices",
+      "description": "Talk to a person at Riva: WhatsApp, phone, email or a visit to our offices in Tangier, Marrakech and Casablanca."
+    },
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to a <em>person</em>",
+      "text": "No call centre and no bots. Write, call or come by: an advisor in Tangier, Marrakech or Casablanca answers, usually within the hour during office hours.",
+      "channelsLabel": "Ways to reach us",
+      "whatsappMessage": "Hello Riva, I have a question.",
+      "channels": {
+        "whatsapp": {
+          "title": "WhatsApp",
+          "text": "The quickest way. Send a listing reference or your question."
+        },
+        "call": {
+          "title": "Call",
+          "text": "An advisor picks up during office hours."
+        },
+        "email": {
+          "title": "Email",
+          "text": "For documents and longer questions."
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Our offices",
+      "title": "Three offices, one <em>team</em>",
+      "text": "Come by for a coffee and a look at the plans. Send a message first, so your advisor is there.",
+      "photoLabel": "The {city} office",
+      "photoCaption": "Photo coming soon",
+      "phone": "Phone",
+      "advisor": "Your advisor",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Message the {city} office on WhatsApp",
+      "whatsappMessage": "Hello, I would like to visit the {city} office."
+    },
+    "message": {
+      "eyebrow": "Write to us",
+      "title": "Send a <em>message</em>",
+      "text": "Tell us what it is about and the right advisor answers, the way you prefer.",
+      "trains": {
+        "title": "Between our cities",
+        "route": "{from} – {to}",
+        "note": "By train, approximate times."
+      }
+    },
+    "form": {
+      "label": "Send us a message",
+      "topic": "What is it about?",
+      "topics": {
+        "buy": "Buying",
+        "rent": "Renting",
+        "stay": "A short stay",
+        "sell": "Selling or renting out",
+        "other": "Something else"
+      },
+      "name": "Your name",
+      "phone": "Phone or WhatsApp",
+      "city": "Which city?",
+      "cityAny": "Not sure yet",
+      "email": "Email",
+      "emailHint": "Needed only if you want an answer by email.",
+      "message": "Your message",
+      "messageHint": "At least {min} characters.",
+      "answer": "How should we answer?",
+      "answers": {
+        "whatsapp": "WhatsApp",
+        "call": "A call",
+        "email": "Email"
+      },
+      "consent": "I agree that Riva uses these details to answer me.",
+      "privacy": "Privacy policy",
+      "trap": "Leave this field empty",
+      "submit": "Send the message",
+      "errors": {
+        "summary": "Some answers need a look before we can send.",
+        "topic": "Choose what it is about.",
+        "name": "Write your name (2 to 80 characters).",
+        "phone": "Write a phone number we can reach, with the country code if it is not Moroccan.",
+        "email": "Check the email address.",
+        "emailNeeded": "Add your email, so we can answer by email.",
+        "message": "Write a few words (at least 10 characters).",
+        "answer": "Choose how we should answer.",
+        "consent": "Tick the box so we can use your details to answer.",
+        "failed": "The message could not be sent. Try again, or write to us on WhatsApp."
+      }
+    },
+    "success": {
+      "title": "Thank you, {name}.",
+      "titleAnonymous": "Thank you.",
+      "text": "Your message has reached the team.",
+      "next": "What happens next",
+      "steps": {
+        "one": "The advisor for your city reads it today.",
+        "two": "They answer the way you asked: WhatsApp, a call or an email.",
+        "three": "Outside office hours, the answer comes the next working morning."
+      },
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappMessage": "Hello Riva, I just sent a message from the website.",
+      "browse": "Browse homes"
+    }
+  },
+  "faqPage": {
+    "meta": {
+      "title": "Questions about buying, renting and short stays in Morocco",
+      "description": "Fees, documents, deposits, leases, stay confirmations and what owners ask: answers from Riva's advisors in Tangier, Marrakech and Casablanca."
+    },
+    "hero": {
+      "eyebrow": "FAQ",
+      "title": "Questions, <em>answered</em>",
+      "text": "What people ask us most, grouped by what you want to do. If yours is not here, an advisor answers on WhatsApp.",
+      "navLabel": "Question groups"
+    },
+    "groupCount": "{count, plural, one {# question} other {# questions}}",
+    "cta": {
+      "title": "Still a <em>question</em>?",
+      "text": "Ask an advisor on WhatsApp, or tell us what you are looking for and we search for you.",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappMessage": "Hello Riva, I have a question that is not in the FAQ.",
+      "findHome": "Find me a home"
+    }
+  },
+  "legalPage": {
+    "shared": {
+      "metaDescription": "{title} of Riva, a real estate agency in Tangier, Marrakech and Casablanca.",
+      "eyebrow": "Legal",
+      "noticeTitle": "Template text",
+      "notice": "This document is a template. Words in [brackets] must be replaced, and the whole text checked by a Moroccan lawyer, before the site goes live.",
+      "updated": "Last updated: {date}",
+      "date": "[DATE]",
+      "switchLabel": "Legal documents",
+      "contents": "On this page",
+      "dataRequest": "Data request",
+      "dataRequestCta": "Make a data request"
+    },
+    "docs": {
+      "privacy": {
+        "title": "Privacy policy",
+        "intro": "How Riva collects, uses and protects your personal data, in line with Moroccan law 09-08 on the protection of personal data.",
+        "sections": {
+          "who": {
+            "title": "Who we are",
+            "text": "[COMPANY NAME], trading as Riva, [ADDRESS], is responsible for the personal data collected on this site. Our declaration to the CNDP has the number [CNDP NUMBER]."
+          },
+          "data": {
+            "title": "What we collect",
+            "text": "Only what you type in our forms: your name, phone number, email address, and what you tell us about the home you are looking for or the home you own. We do not collect anything else unless you accept cookies."
+          },
+          "use": {
+            "title": "Why we use it",
+            "text": "To answer your request, arrange visits and stays, send the newsletter if you subscribed, and meet our legal duties. We never sell your data."
+          },
+          "keep": {
+            "title": "How long we keep it",
+            "text": "Requests without follow-up are deleted after [12] months. Data linked to a sale, lease or stay is kept for the time the law requires, then deleted."
+          },
+          "share": {
+            "title": "Who sees it",
+            "text": "Only the Riva advisor who handles your request and, when needed for a sale or lease, the notary or the owner. Our host, [HOST], stores the site's data on our behalf."
+          },
+          "rights": {
+            "title": "Your rights",
+            "text": "You can ask to see, correct or delete your data, and object to its use for news and offers. Use the data request form or write to [PRIVACY EMAIL]; we answer within [30] days."
+          },
+          "contact": {
+            "title": "Contact",
+            "text": "For any question about your data: [PRIVACY EMAIL], or by post to [ADDRESS]. You may also contact the CNDP (www.cndp.ma)."
+          }
+        }
+      },
+      "terms": {
+        "title": "Terms of use",
+        "intro": "The rules for using the Riva website. By using the site, you accept them.",
+        "sections": {
+          "site": {
+            "title": "The site",
+            "text": "This site is published by [COMPANY NAME] to present homes for sale, for rent and for short stays in Tangier, Marrakech and Casablanca, and to let you contact our advisors."
+          },
+          "listings": {
+            "title": "Listings",
+            "text": "We visit every home before listing it and describe it as accurately as we can. Listings are information, not an offer: the details that bind are those in the promise of sale, the lease or the stay confirmation."
+          },
+          "prices": {
+            "title": "Prices",
+            "text": "Prices are shown in Moroccan dirhams. Fees and taxes are listed separately and confirmed in writing before any commitment."
+          },
+          "ip": {
+            "title": "Content",
+            "text": "Texts, photos, plans and the Riva name and logo belong to [COMPANY NAME] or their owners. Do not copy them without written permission."
+          },
+          "liability": {
+            "title": "Liability",
+            "text": "We do our best to keep the site accurate and available, but cannot promise it is always free of errors or interruptions. Links to other sites are given for convenience; we are not responsible for their content."
+          },
+          "law": {
+            "title": "Applicable law",
+            "text": "These terms are governed by Moroccan law. Any dispute goes to the courts of [CITY], after an attempt to settle it amicably."
+          }
+        }
+      },
+      "stayTerms": {
+        "title": "Short-stay terms",
+        "intro": "The conditions and house rules that apply to every short stay booked with Riva. Each home may add its own rules, shown on its page.",
+        "sections": {
+          "booking": {
+            "title": "Requests and confirmation",
+            "text": "A stay request is not a booking. The stay is booked once we confirm it in writing (WhatsApp or email) and the deposit of [X] % is received."
+          },
+          "payment": {
+            "title": "Payment",
+            "text": "The balance is paid [on arrival / X days before arrival]. The nightly price, the cleaning fee and the tourist tax are listed in the confirmation."
+          },
+          "arrival": {
+            "title": "Arrival and departure",
+            "text": "Check-in from 15:00, check-out by 11:00, unless agreed otherwise. Guests show an ID or passport on arrival, as Moroccan law requires."
+          },
+          "rules": {
+            "title": "House rules",
+            "text": "No parties or events, no smoking inside, quiet after 22:00. The number of guests may not exceed the number confirmed. Pets only where the home allows them."
+          },
+          "cancel": {
+            "title": "Cancellation",
+            "text": "Each home shows its cancellation terms before you send a request. Unless stated otherwise: free up to [7] days before arrival; after that, the deposit is kept."
+          },
+          "damage": {
+            "title": "Damage",
+            "text": "Guests are responsible for damage during their stay. A security deposit of [AMOUNT] MAD may be asked on arrival and returned after the check-out inspection."
+          }
+        }
+      },
+      "cookies": {
+        "title": "Cookie policy",
+        "intro": "Which cookies the Riva site uses, and how you choose.",
+        "sections": {
+          "what": {
+            "title": "What a cookie is",
+            "text": "A small file a site stores in your browser, to remember a choice or to measure visits."
+          },
+          "ours": {
+            "title": "The cookies we use",
+            "text": "Necessary only, by default: your language and your cookie choice. Measurement cookies ([ANALYTICS TOOL]) are set only if you accept them in the banner."
+          },
+          "choice": {
+            "title": "Your choice",
+            "text": "The banner asks you on your first visit. Refusing changes nothing in how the site works."
+          },
+          "change": {
+            "title": "Changing your mind",
+            "text": "Delete the cookies in your browser settings: the banner asks again on your next visit."
+          }
+        }
+      },
+      "accessibility": {
+        "title": "Accessibility statement",
+        "intro": "Riva wants everyone to find a home on this site, whatever their device, eyesight or way of browsing.",
+        "sections": {
+          "aim": {
+            "title": "Our aim",
+            "text": "The site is built to meet WCAG 2.2 level AA: readable contrast, keyboard access, visible focus, text alternatives and support for reduced motion, in English, French and Arabic (right to left)."
+          },
+          "status": {
+            "title": "Where we are",
+            "text": "Pages are checked with automated tools and by hand at each release. Last full review: [DATE]."
+          },
+          "known": {
+            "title": "Known limits",
+            "text": "Some demo photos are placeholders without a full description, and the map gives an approximate area only. [LIST OTHER KNOWN ISSUES]."
+          },
+          "contact": {
+            "title": "Tell us",
+            "text": "If something stops you using the site, write to [EMAIL] or message us on WhatsApp. We answer within [5] working days and offer another way to get the information."
+          }
+        }
+      },
+      "notice": {
+        "title": "Legal notice",
+        "intro": "Who publishes and hosts the Riva website.",
+        "sections": {
+          "publisher": {
+            "title": "Publisher",
+            "text": "[COMPANY NAME], [LEGAL FORM] with a capital of [AMOUNT] MAD, [ADDRESS]. Publication director: [NAME]."
+          },
+          "registration": {
+            "title": "Registration",
+            "text": "Trade register (RC) [CITY] no. [NUMBER] · ICE [NUMBER] · Tax ID (IF) [NUMBER] · Professional licence [NUMBER]."
+          },
+          "host": {
+            "title": "Host",
+            "text": "[HOST NAME], [HOST ADDRESS]."
+          },
+          "ip": {
+            "title": "Intellectual property",
+            "text": "The Riva name, logo, texts, photos and plans are protected. Any reuse needs written permission from [COMPANY NAME]."
+          }
+        }
+      }
+    },
+    "dataRequest": {
+      "meta": {
+        "title": "Data request",
+        "description": "Ask Riva to show, correct or delete your personal data."
+      },
+      "title": "Ask about your <em>data</em>",
+      "text": "See what we hold about you, correct it, delete it, or stop us using it for news and offers. We answer within [30] days.",
+      "form": {
+        "label": "Data request",
+        "type": "What would you like?",
+        "types": {
+          "access": "See the data you hold about me",
+          "correct": "Correct my data",
+          "delete": "Delete my data",
+          "object": "Stop using my data for news and offers"
+        },
+        "name": "Your name",
+        "email": "Email",
+        "emailHint": "We answer at this address and may ask you to confirm it is yours.",
+        "details": "Details",
+        "detailsHint": "Optional: what should we correct, or which request is it about?",
+        "trap": "Leave this field empty",
+        "submit": "Send the request",
+        "errors": {
+          "summary": "Some answers need a look before we can send.",
+          "type": "Choose what you would like.",
+          "name": "Write your name (2 to 80 characters).",
+          "email": "Check the email address.",
+          "details": "Keep the details under 1,000 characters.",
+          "failed": "The request could not be sent. Try again, or write to us by email."
+        }
+      },
+      "success": {
+        "title": "Request received.",
+        "text": "We have your request and answer within [30] days.",
+        "next": "What happens next",
+        "steps": {
+          "one": "We confirm by email that the address is yours.",
+          "two": "We find every record linked to it.",
+          "three": "We answer, and act on your request if it applies."
+        },
+        "home": "Back to the home page"
+      }
+    }
+  },
+  "thankYouPage": {
+    "meta": {
+      "title": "Thank you",
+      "description": "Your request has reached Riva."
+    },
+    "eyebrow": "Sent",
+    "next": "What happens next",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hello Riva, I just sent a request from the website.",
+    "browse": "Back to properties",
+    "home": "Home page",
+    "forms": {
+      "viewing": {
+        "title": "Your viewing <em>request</em> is in",
+        "text": "The advisor for this home has your preferred day and time.",
+        "steps": {
+          "one": "They confirm a time with you on WhatsApp or by phone, usually within the hour during office hours.",
+          "two": "They send the address and where to meet.",
+          "three": "They meet you at the home, with the plans and the price in writing."
+        }
+      },
+      "stay": {
+        "title": "Your stay <em>request</em> is in",
+        "text": "Nothing is booked or paid yet: we first check the home for your dates.",
+        "steps": {
+          "one": "We check the dates and confirm on WhatsApp, usually within the hour during office hours.",
+          "two": "You receive the total and the deposit to secure the stay.",
+          "three": "Before arrival, we send the check-in details."
+        }
+      },
+      "request": {
+        "title": "We are <em>searching</em> for you",
+        "text": "An advisor has your request and starts looking today.",
+        "steps": {
+          "one": "They call or write to go over what you need.",
+          "two": "They send the homes that match, including some not yet online.",
+          "three": "They organise the visits you choose."
+        }
+      },
+      "owner": {
+        "title": "Your valuation <em>request</em> is in",
+        "text": "An advisor who knows your area will call you.",
+        "steps": {
+          "one": "They call to agree a day to visit your home.",
+          "two": "They visit, measure and look at recent sales nearby.",
+          "three": "You receive a written valuation, free and with no commitment."
+        }
+      },
+      "contact": {
+        "title": "Your <em>message</em> is in",
+        "text": "The advisor for your city reads it today.",
+        "steps": {
+          "one": "They answer the way you asked: WhatsApp, a call or an email.",
+          "two": "Outside office hours, the answer comes the next working morning.",
+          "three": "For anything urgent, WhatsApp is the quickest."
+        }
+      },
+      "general": {
+        "title": "Thank <em>you</em>",
+        "text": "Your request has reached the team.",
+        "steps": {
+          "one": "An advisor reads it today.",
+          "two": "They answer on WhatsApp, by phone or by email.",
+          "three": "Outside office hours, the answer comes the next working morning."
+        }
+      }
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page not found"
+    },
+    "eyebrow": "Error 404",
+    "title": "This page has <em>moved</em>",
+    "text": "The home may have been sold or rented, or the link has changed. Search again, or ask an advisor: they know what is on offer today.",
+    "searchLabel": "Search homes",
+    "mode": "I want to",
+    "anyMode": "Buy, rent or stay",
+    "city": "City",
+    "allCities": "All cities",
+    "submit": "Search",
+    "home": "Back to the home page",
+    "advisor": "Ask an advisor",
+    "whatsappMessage": "Hello Riva, I followed a link that no longer works.",
+    "linksLabel": "Popular pages",
+    "links": {
+      "buy": "Homes for sale",
+      "rent": "Homes to rent",
+      "stay": "Short stays",
+      "findHome": "Find me a home"
+    }
+  },
   "faq": {
+    "buying": {
+      "title": "Buying",
+      "items": {
+        "visitFee": {
+          "question": "Do I pay anything to visit a home?",
+          "answer": "No. Visits are free, and so is the advisor's time before you make an offer."
+        },
+        "fees": {
+          "question": "What fees do I pay when buying?",
+          "answer": "Our fee is [FEE] % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
+        },
+        "foreigners": {
+          "question": "Can I buy as a foreigner or a Moroccan living abroad?",
+          "answer": "Yes. You need a passport (or Moroccan ID), and for most homes the purchase money comes from abroad through a Moroccan bank, which keeps it transferable later. The notary checks the rest."
+        },
+        "documents": {
+          "question": "Which documents should I check before signing?",
+          "answer": "The title deed (titre foncier) and a recent certificate of ownership, the building's syndic certificate, and that property tax is paid. Your advisor asks for them before the promise of sale."
+        },
+        "timing": {
+          "question": "How long from offer to keys?",
+          "answer": "Usually six to ten weeks: the promise of sale with a deposit, the notary's checks, then the final deed and the keys."
+        }
+      }
+    },
+    "renting": {
+      "title": "Renting",
+      "items": {
+        "deposit": {
+          "question": "How much is the deposit?",
+          "answer": "Usually one or two months of rent, written in each listing. It comes back at the end of the lease once the inventory is checked."
+        },
+        "lease": {
+          "question": "How long is a long-term lease?",
+          "answer": "Usually one year, renewable. The notice period is written in the lease and in the listing."
+        },
+        "documents": {
+          "question": "What do I need to rent?",
+          "answer": "An ID or passport and proof of income (payslips, an employment contract or bank statements). Some owners ask for a guarantor; the listing says so."
+        },
+        "fee": {
+          "question": "Is there an agency fee for tenants?",
+          "answer": "Yes: [FEE] of one month's rent, paid once when the lease is signed. Nothing before."
+        }
+      }
+    },
+    "stays": {
+      "title": "Short stays",
+      "items": {
+        "confirm": {
+          "question": "How is a stay request confirmed?",
+          "answer": "You send a request with your dates; we check the home and confirm on WhatsApp, usually within the hour during office hours. Nothing is paid before the confirmation."
+        },
+        "cleaning": {
+          "question": "What does the cleaning fee cover?",
+          "answer": "A full cleaning before you arrive, fresh linen and towels. It is paid once per stay and shown next to the nightly price."
+        },
+        "checkin": {
+          "question": "How do check-in and check-out work?",
+          "answer": "Check-in from 15:00, check-out by 11:00. Someone from our team meets you with the keys; tell us your arrival time on WhatsApp."
+        },
+        "cancel": {
+          "question": "Can I cancel?",
+          "answer": "Yes. Each home shows its cancellation terms before you send the request; most are free up to seven days before arrival."
+        },
+        "minimum": {
+          "question": "Is there a minimum stay?",
+          "answer": "Usually two or three nights, shown on each home. Longer stays get a lower nightly price."
+        }
+      }
+    },
     "owners": {
       "title": "Owners",
       "items": {

@@ -37,3 +37,8 @@ export function formatDuration(minutes: number, locale: Locale): string {
   if (hours === 0) return unit(rest, 'minute');
   return rest === 0 ? unit(hours, 'hour') : `${unit(hours, 'hour')} ${unit(rest, 'minute')}`;
 }
+
+/** ["Tangier", "Casablanca"] → "Tangier and Casablanca" (en), "Tanger et Casablanca" (fr). */
+export function formatList(items: readonly string[], locale: Locale): string {
+  return new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(items);
+}

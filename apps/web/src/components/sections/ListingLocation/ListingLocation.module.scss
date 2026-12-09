@@ -52,6 +52,7 @@
   gap: space(4);
   padding-block: space(4);
   border-block-end: line(border);
+  @include icon-pop('.listingLocationTime');
 }
 
 .listingLocationPlace {

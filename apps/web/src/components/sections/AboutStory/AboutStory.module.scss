@@ -1,0 +1,44 @@
+@use 'abstracts' as *;
+
+.aboutStory {
+  padding-block: space(20);
+  background: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(34);
+  }
+}
+
+// Photo on the start side, the story on the end side from 1024px.
+.aboutStoryInner {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: space(20);
+  }
+}
+
+.aboutStoryCopy {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+}
+
+.aboutStoryText {
+  max-inline-size: rem(620px);
+  margin: 0;
+  color: color(muted);
+  font-size: text-size(lg);
+  line-height: 1.7;
+}
+
+.aboutStorySignature {
+  margin: space(3) 0 0;
+  font-family: font(display);
+  font-size: text-size(xl);
+}

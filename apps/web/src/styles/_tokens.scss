@@ -51,6 +51,22 @@
   --duration-base: 250ms;
   --duration-slow: 600ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); // a small overshoot for presses and icons
+  --duration-reveal: 900ms; // sections and cards coming into view
+  --duration-zoom: 1200ms; // photos growing inside their frame
+  --reveal-distance: 1.75rem; // how far content rises as it appears
+  --reveal-stagger: 80ms; // gap between items of one group
+  --hover-lift: -0.375rem; // cards rise by 6px
+  --hover-lift-sm: -0.125rem; // buttons and chips rise by 2px
+  --hover-zoom: 1.06; // photos inside a hovered card
+  --press-scale: 0.97; // a pressed control sinks a little
+  --nudge: 0.25rem; // arrows move this far towards the reading direction
+  --origin-start: left; // lines grow from the reading side
+}
+
+:root[dir='rtl'] {
+  --origin-start: right;
+  --nudge: -0.25rem;
 }
 
 @media (min-width: 768px) {
