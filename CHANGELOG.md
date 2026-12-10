@@ -2,6 +2,12 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [Unreleased]
+
+### Changed
+
+- Newsletter arch: the sea now covers the bottom half of the sun, which dips a little and comes back to the horizon.
+
 ## [0.14.1] — 2026-12-10 — Portraits
 
 ### Added
