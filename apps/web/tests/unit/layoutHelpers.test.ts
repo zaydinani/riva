@@ -7,6 +7,12 @@ describe('navigation helpers', () => {
     expect(isCurrentPath('/legal', '/legal/privacy')).toBe(true);
     expect(isCurrentPath('/about', '/about-us')).toBe(false);
     expect(isCurrentPath('/properties?mode=buy', '/properties')).toBe(false);
+    expect(
+      isCurrentPath('/properties?mode=buy', '/properties', new URLSearchParams('mode=buy')),
+    ).toBe(true);
+    expect(
+      isCurrentPath('/properties?mode=buy', '/properties', new URLSearchParams('mode=rent')),
+    ).toBe(false);
   });
 
   it('strips query and hash', () => {

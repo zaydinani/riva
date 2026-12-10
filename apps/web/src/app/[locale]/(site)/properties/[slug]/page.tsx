@@ -10,6 +10,7 @@ import { HouseRules } from '@/components/sections/HouseRules';
 import { ListingAbout } from '@/components/sections/ListingAbout';
 import { ListingAmenities } from '@/components/sections/ListingAmenities';
 import { ListingFloorPlans } from '@/components/sections/ListingFloorPlans';
+import { listingCoverPhoto, listingRoomPhoto } from '@/config/photos';
 import { ListingGallery, type GalleryPhoto } from '@/components/sections/ListingGallery';
 import { ListingLocation } from '@/components/sections/ListingLocation';
 import { ListingSummary } from '@/components/sections/ListingSummary';
@@ -121,10 +122,12 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
     {
       label: localize(listing.photo.alt, locale),
       caption: localize(listing.photo.caption, locale),
+      photo: listingCoverPhoto(listing),
     },
     ...listing.gallery.map((room) => ({
       label: t('gallery.alt', { room: tRooms(room), title }),
       caption: t('gallery.caption', { room: tRooms(room) }),
+      photo: listingRoomPhoto(listing, room),
     })),
   ];
 

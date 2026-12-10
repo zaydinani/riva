@@ -12,6 +12,8 @@ import { listingHref, localize } from '@/lib/data/listings';
 import type { AgencyNumbers, Listing } from '@/lib/data/schemas';
 import { formatNumber } from '@/lib/format';
 import { HeroSearch } from '../HeroSearch';
+import { listingCoverPhoto } from '@/config/photos';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './HomeHero.module.scss';
 
 type HomeHeroProps = {
@@ -63,7 +65,9 @@ export function HomeHero({ numbers, featured }: HomeHeroProps) {
             {stats.map((stat) => (
               <div key={stat.key} className={styles.homeHeroStat}>
                 <dt className={styles.homeHeroStatLabel}>{t(`stats.${stat.key}`)}</dt>
-                <dd className={styles.homeHeroStatValue}>{stat.value}</dd>
+                <dd className={styles.homeHeroStatValue}>
+                  <CountUp>{stat.value}</CountUp>
+                </dd>
               </div>
             ))}
           </dl>
@@ -73,6 +77,8 @@ export function HomeHero({ numbers, featured }: HomeHeroProps) {
               <ImagePlaceholder
                 ratio="4:3"
                 label={localize(featured.photo.alt, locale)}
+                photo={listingCoverPhoto(featured)}
+                sizes="(min-width: 1024px) 20vw, 40vw"
                 tone="dark"
                 className={styles.homeHeroFeaturedPhoto}
               />

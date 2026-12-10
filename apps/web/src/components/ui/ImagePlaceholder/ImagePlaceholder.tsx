@@ -1,4 +1,6 @@
 import clsx from 'clsx';
+import Image from 'next/image';
+import type { Photo } from '@/config/photos';
 import styles from './ImagePlaceholder.module.scss';
 
 const ratios = {
@@ -25,11 +27,18 @@ type ImagePlaceholderProps = {
   tone?: 'default' | 'dark';
   /** `top` when buttons sit over the bottom of the block (galleries). */
   captionPosition?: 'bottom' | 'top';
+  /** A demo photo to show in the block (the caption is then hidden). */
+  photo?: Pick<Photo, 'src'>;
+  /** `sizes` for the photo: how wide it is shown, so the browser picks the right file. */
+  sizes?: string;
+  /** Load the photo first (the largest image at the top of a page). */
+  priority?: boolean;
   className?: string;
 };
 
 /**
- * Stand-in for a photo that is not supplied yet (demo content, `placeholder: true`).
+ * Stand-in for a photo that is not supplied yet (demo content, `placeholder: true`): a labelled
+ * block, or a demo photo when `photo` is given.
  * Same ratios as the real images so layouts do not move when photos arrive.
  */
 export function ImagePlaceholder({
@@ -38,6 +47,9 @@ export function ImagePlaceholder({
   caption,
   tone = 'default',
   captionPosition = 'bottom',
+  photo,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  priority = false,
   className,
 }: ImagePlaceholderProps) {
   return (
@@ -52,7 +64,17 @@ export function ImagePlaceholder({
       )}
       style={{ aspectRatio: ratios[ratio] }}
     >
-      {caption && (
+      {photo && (
+        <Image
+          src={photo.src}
+          alt=""
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={styles.imagePlaceholderPhoto}
+        />
+      )}
+      {caption && !photo && (
         <span
           className={clsx(
             styles.imagePlaceholderCaption,

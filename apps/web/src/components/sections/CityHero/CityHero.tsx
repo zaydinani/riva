@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Link } from '@/i18n/navigation';
 import type { City } from '@/lib/data/schemas';
+import { cityPhotos } from '@/config/photos';
 import styles from './CityHero.module.scss';
 
 type CityHeroProps = {
@@ -65,6 +66,9 @@ export function CityHero({ city, cities, children }: CityHeroProps) {
       <ImagePlaceholder
         ratio="fill"
         label={t(`cities.${city}.photoLabel`)}
+        photo={cityPhotos[city][0]}
+        sizes="100vw"
+        priority
         caption={t('hero.photoCaption')}
         className={styles.cityHeroPhoto}
       />

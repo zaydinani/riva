@@ -6,9 +6,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
+import type { Photo } from '@/config/photos';
 import styles from './ListingGallery.module.scss';
 
 export type GalleryPhoto = {
+  /** Demo photo shown in the block. */
+  photo?: Photo;
   /** What the photo shows, read like an alt text. */
   label: string;
   /** Short caption printed on the placeholder ("Photo · Living room"). */
@@ -86,6 +89,9 @@ export function ListingGallery({ photos, title, hasPlans = false }: ListingGalle
               <ImagePlaceholder
                 ratio="fill"
                 label={photo.label}
+                photo={photo.photo}
+                sizes={photoIndex === 0 ? '(min-width: 768px) 50vw, 100vw' : '25vw'}
+                priority={photoIndex === 0}
                 caption={photo.caption}
                 captionPosition="top"
               />
@@ -138,6 +144,8 @@ export function ListingGallery({ photos, title, hasPlans = false }: ListingGalle
                 ratio="3:2"
                 tone="dark"
                 label={current.label}
+                photo={current.photo}
+                sizes="100vw"
                 caption={current.caption}
                 className={styles.listingGalleryPhoto}
               />

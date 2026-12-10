@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { listingCoverPhoto } from '@/config/photos';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ListingFilterForm } from '@/components/forms/ListingFilterForm';
 import { ListingFilters } from '@/components/sections/ListingFilters';
@@ -152,6 +153,7 @@ export default async function PropertiesPage({ params, searchParams }: Propertie
           ),
           facts: facts.join(' · '),
           photoLabel: localize(listing.photo.alt, locale),
+          photo: listingCoverPhoto(listing).src,
           photoCaption: localize(listing.photo.caption, locale),
           underOffer: listing.status === 'under-offer',
           lat: listing.location.lat,

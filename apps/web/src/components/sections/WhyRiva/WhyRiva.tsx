@@ -4,6 +4,7 @@ import { emphasis } from '@/components/ui/Heading';
 import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { SectionIntro } from '../SectionIntro';
+import { pagePhotos } from '@/config/photos';
 import styles from './WhyRiva.module.scss';
 
 const reasons = ['visited', 'prices', 'advisor', 'languages'] as const;
@@ -27,6 +28,7 @@ export function WhyRiva() {
               ratio="fill"
               tone="dark"
               label={t('photos.bathroom')}
+              photo={pagePhotos.whyRiva.bathroom}
               caption={t('photos.bathroomCaption')}
               className={styles.whyRivaPhotoTall}
             />
@@ -34,12 +36,14 @@ export function WhyRiva() {
               ratio="fill"
               tone="dark"
               label={t('photos.terrace')}
+              photo={pagePhotos.whyRiva.terrace}
               caption={t('photos.terraceCaption')}
             />
             <ImagePlaceholder
               ratio="fill"
               tone="dark"
               label={t('photos.living')}
+              photo={pagePhotos.whyRiva.living}
               caption={t('photos.livingCaption')}
             />
             <div className={styles.whyRivaCard}>

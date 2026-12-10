@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { Locale } from '@/i18n/routing';
 import type { City, CityFacts } from '@/lib/data/schemas';
 import { formatMoney, formatNumber } from '@/lib/format';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './CityNumbers.module.scss';
 
 type CityNumbersProps = { city: City; numbers: CityFacts['numbers'] };
@@ -38,7 +39,10 @@ export function CityNumbers({ city, numbers }: CityNumbersProps) {
       {stats.map((stat) => (
         <div key={stat.key} className={styles.cityNumbersItem}>
           <dt className={styles.cityNumbersLabel}>{t(stat.key)}</dt>
-          <dd className={styles.cityNumbersValue}>{stat.value}</dd>
+          <dd className={styles.cityNumbersValue}>
+            {/* Only counts count up; prices stay still. */}
+            {typeof stat.value === 'string' ? <CountUp>{stat.value}</CountUp> : stat.value}
+          </dd>
         </div>
       ))}
     </dl>

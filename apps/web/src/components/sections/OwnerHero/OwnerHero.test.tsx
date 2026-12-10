@@ -26,6 +26,7 @@ describe('OwnerHero', () => {
       'https://wa.me/212600000000',
     );
     expect(screen.getByText('Owners who list with us again').nextSibling).toHaveTextContent('87%');
-    expect(screen.getByText('128')).toBeInTheDocument();
+    // Shown once on screen (counting) and once for screen readers.
+    expect(screen.getAllByText('128')).toHaveLength(2);
   });
 });

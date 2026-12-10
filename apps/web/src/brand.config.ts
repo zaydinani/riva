@@ -103,6 +103,11 @@ export const brand = {
     danger: '#a3261b',
     /** Form success (5.9:1 on page). */
     success: '#2f6b47',
+    /** Evening over the Strait, top to bottom: the newsletter arch (decoration, no text on it). */
+    horizonSky: '#c9d8e6',
+    horizonGlow: '#f6d2b5',
+    horizonSun: '#eda37f',
+    horizonSea: '#4f7896',
   },
 
   /**

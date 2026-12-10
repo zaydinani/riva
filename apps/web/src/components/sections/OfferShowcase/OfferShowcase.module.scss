@@ -57,6 +57,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: space(4);
+
+  @include motion-safe {
+    animation: offerShowcaseTextIn var(--duration-slow) var(--ease-out);
+  }
 }
 
 .offerShowcaseIcon {
@@ -105,10 +109,14 @@
   @include link-motion;
 }
 
-// Photo, then the strips: under it on phones, beside it from md.
+// The three offers in order: on phones stacked (the open one shows its photo), from md side by
+// side, the open one wide and the others narrow strips. The width change is the grow effect.
 .offerShowcaseStage {
   display: flex;
   flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   @include mq(md) {
     flex-direction: row;
@@ -116,23 +124,53 @@
   }
 }
 
+.offerShowcasePanel {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+
+  @include mq(md) {
+    flex: 0 0 rem(96px);
+    transition: flex-grow var(--duration-reveal) var(--ease-out);
+  }
+}
+
+.offerShowcasePanelIsOpen {
+  @include mq(md) {
+    flex-grow: 1;
+  }
+}
+
 .offerShowcaseMedia {
+  display: none;
   position: relative;
   flex: 1;
   min-inline-size: 0;
-  aspect-ratio: 4 / 3;
 
+  .offerShowcasePanelIsOpen & {
+    display: block;
+    aspect-ratio: 4 / 3;
+  }
+
+  // From md every panel keeps its photo so it can open smoothly; closed ones hide it.
   @include mq(md) {
-    aspect-ratio: auto;
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+
+    .offerShowcasePanelIsOpen & {
+      aspect-ratio: auto;
+      opacity: 1;
+      transition-delay: 150ms;
+    }
   }
 }
 
 .offerShowcasePhoto {
   position: absolute;
   inset: 0;
-  @include motion-safe {
-    animation: offerShowcasePhotoIn var(--duration-reveal) var(--ease-out);
-  }
 }
 
 .offerShowcaseBadge {
@@ -161,22 +199,6 @@
   font-weight: 700;
 }
 
-.offerShowcaseStrips {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @include mq(md) {
-    flex-direction: row;
-  }
-}
-
-.offerShowcaseStripItem {
-  display: flex;
-}
-
 .offerShowcaseStrip {
   display: flex;
   flex: 1;
@@ -186,19 +208,22 @@
   padding: space(4) 0;
   border: 0;
   border-block-end: line(border);
-  background: none;
+  background: color(page);
   color: color(muted);
   font: inherit;
   cursor: pointer;
+  transition: color var(--duration-base) var(--ease-out);
   @include focus-ring;
+  @include icon-pop('.offerShowcaseStripNumber');
 
   @include mq(md) {
+    position: relative;
     flex-direction: column;
     justify-content: space-between;
     inline-size: rem(96px);
     padding: space(2) 0 space(1);
     border-block-end: 0;
-    border-inline-start: line(border);
+    border-inline: line(border);
   }
 
   @include on-hover {
@@ -206,8 +231,6 @@
       color: color(accent);
     }
   }
-  transition: color var(--duration-base) var(--ease-out);
-  @include icon-pop('.offerShowcaseStripNumber');
 }
 
 .offerShowcaseStripText {
@@ -245,10 +268,10 @@
   }
 }
 
-// A new offer's photo settles in when the switch changes it.
-@keyframes offerShowcasePhotoIn {
+// The text of a newly opened offer rises in.
+@keyframes offerShowcaseTextIn {
   from {
     opacity: 0;
-    scale: 1.04;
+    translate: 0 var(--space-3);
   }
 }

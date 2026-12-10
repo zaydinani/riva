@@ -2,6 +2,24 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.14.0] — 2026-12-10 — Photos, counters and polish
+
+`npm run check` and all 333 unit tests pass; e2e and Lighthouse were not run.
+
+### Added
+
+- Demo photos in every photo spot (listing cards and pages, room gallery, map cards, home hero card, three ways, city heroes, About, Who we are, Why Riva, offices, owners, newsletter): 57 openly licensed photos (CC0, public domain, CC BY, CC BY-SA) linked from Wikimedia Commons, Flickr, rawpixel and the WordPress photo directory, picked to match each spot (`config/photos.ts`); credits in `docs/PHOTO-CREDITS.md`. Team and testimonial portraits stay placeholders.
+- Numbers count up when they scroll into view (`CountUp`): home hero, owners hero, About hero, Who we are, city "homes listed". Prices and money figures don't. Screen readers get the final number only.
+- Newsletter title: a small arch between the words, in evening colours over the Strait (sky, glow, setting sun, sea), with the sun slowly rising and sinking. Four new brand colours (`horizonSky`, `horizonGlow`, `horizonSun`, `horizonSea`).
+- About, "We always / We never": an icon for each line in a square that fills white and lifts its icon on hover; a tick or cross by each group title.
+
+### Changed
+
+- Three ways: clicking a closed offer opens it in place; the offers keep their order 01 · 02 · 03, the closed ones as strips either side.
+- Header: sticky. It slides away when you start scrolling, then comes back and stays on top (Midnight bar over the home hero).
+- Current page link keeps its underline, thicker and drawn in on arrival; Buy, Rent and Short stays are now marked too (they differ only by `?mode=`).
+- Owners, "Five steps, one advisor": the step numbers no longer tilt on hover; the number rises a little, its line turns solid and the text slides forward. Other sections keep the tilt.
+
 ## [0.13.0] — 2026-12-09 — Motion and hero video
 
 Built without running the test suites, like step 5; `npm run check` passes and the touched component tests pass.

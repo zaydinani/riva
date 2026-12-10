@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import clsx from 'clsx';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
@@ -44,6 +45,8 @@ export function ListingMap({ listings, labels }: ListingMapProps) {
               <ImagePlaceholder
                 ratio="fill"
                 label={selected.photoLabel}
+                photo={selected.photo ? { src: selected.photo } : undefined}
+                sizes="320px"
                 caption={selected.photoCaption}
               />
             </div>
@@ -81,7 +84,9 @@ export function ListingMap({ listings, labels }: ListingMapProps) {
                 aria-pressed={listing.id === selected?.id}
                 onClick={() => setSelectedId(listing.id)}
               >
-                <span className={styles.listingMapThumb} aria-hidden="true" />
+                <span className={styles.listingMapThumb} aria-hidden="true">
+                  {listing.photo && <Image src={listing.photo} alt="" fill sizes="84px" />}
+                </span>
                 <span className={styles.listingMapRowText}>
                   <small>{listing.place}</small>
                   <b>{listing.title}</b>
