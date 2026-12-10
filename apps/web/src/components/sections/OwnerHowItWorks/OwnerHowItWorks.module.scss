@@ -69,7 +69,23 @@
     grid-template-columns: rem(96px) minmax(0, 1fr);
     gap: space(8);
   }
-  @include icon-pop('.ownerHowNumber');
+
+  // No tilt here (owner's choice): the number rises a little, its line turns solid and the text
+  // slides a little towards the reading direction.
+  > :not(.ownerHowNumber) {
+    transition: translate var(--duration-slow) var(--ease-out);
+  }
+
+  @include on-hover {
+    &:hover .ownerHowNumber {
+      border-inline-end-color: color(on-accent);
+      translate: 0 var(--hover-lift-sm);
+    }
+
+    &:hover > :not(.ownerHowNumber) {
+      translate: var(--nudge) 0;
+    }
+  }
 }
 
 .ownerHowNumber {
@@ -80,6 +96,9 @@
   font-weight: 300;
   line-height: 1;
   font-variant-numeric: tabular-nums lining-nums;
+  transition:
+    translate var(--duration-slow) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
 
   @include mq(md) {
     padding-inline-end: space(8);

@@ -16,6 +16,8 @@ Motion (2026-12-09, branch `feat/motion`, not committed yet): hover, press and s
 
 Live demo (2026-12-09): https://riva-altioagency.vercel.app, Vercel project `riva-altioagency` (root `apps/web`, `DATA_SOURCE=demo`, `NEXT_PUBLIC_SITE_URL` set to that address). Every push to `main` deploys it. `feat/motion` was merged into `main`, so `main` now also holds the step 5 pages, which still have no tests.
 
+Polish (2026-12-10, branch `feat/polish`): demo photos everywhere (credits in `docs/PHOTO-CREDITS.md`), count-up numbers, Three ways opening in place, newsletter arch, sticky header, active links, About rule icons, new step hover. `npm run check` and unit tests pass; not committed yet.
+
 Arabic is switched off since 2026-12-09 (`routing.locales` = `en`, `fr`); the e2e specs still visit `/ar` and must be updated (or Arabic switched back on) before the next e2e run.
 
 Next after that: the backend (`apps/api`).

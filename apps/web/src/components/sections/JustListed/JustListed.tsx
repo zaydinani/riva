@@ -10,6 +10,7 @@ import { listingHref, localize } from '@/lib/data/listingText';
 import type { Listing } from '@/lib/data/schemas';
 import { formatArea } from '@/lib/format';
 import { SectionIntro } from '../SectionIntro';
+import { listingCoverPhoto } from '@/config/photos';
 import styles from './JustListed.module.scss';
 
 type JustListedProps = { listing?: Listing };
@@ -46,6 +47,8 @@ export function JustListed({ listing }: JustListedProps) {
             ratio="fill"
             tone="dark"
             label={localize(listing.photo.alt, locale)}
+            photo={listingCoverPhoto(listing)}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             caption={localize(listing.photo.caption, locale)}
             className={styles.justListedPhoto}
           />

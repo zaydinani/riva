@@ -18,11 +18,57 @@
 }
 
 .newsletterTitle {
-  max-inline-size: rem(980px);
+  max-inline-size: rem(1120px);
 
   @include mq(lg) {
     font-size: rem(80px);
     line-height: 1.08;
+  }
+}
+
+.newsletterArch {
+  display: inline-block;
+  position: relative;
+  inline-size: 1.7em;
+  block-size: 0.78em;
+  margin-inline: 0.12em 0.22em;
+  overflow: hidden;
+  vertical-align: 0.02em;
+  border-start-start-radius: 999em;
+  border-start-end-radius: 999em;
+  // Sky, the glow and the setting sun, then the sea below the horizon line.
+  background: linear-gradient(
+    to bottom,
+    color(horizon-sky) 0%,
+    color(horizon-glow) 45%,
+    color(horizon-sun) 72%,
+    color(horizon-sea) 72%,
+    color(horizon-sea) 100%
+  );
+
+  // The sun, half sunk behind the horizon.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 28%;
+    inset-inline-start: 50%;
+    inline-size: 0.36em;
+    block-size: 0.36em;
+    border-radius: 50%;
+    background: color(page, 0.85);
+    translate: -50% 50%;
+  }
+
+  @include motion-safe {
+    &::after {
+      animation: newsletterSun 6s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes newsletterSun {
+  50% {
+    translate: -50% 20%;
   }
 }
 

@@ -31,6 +31,11 @@ describe('OfferShowcase', () => {
     const heading = screen.getByRole('heading', { level: 3 });
     expect(heading).toHaveTextContent('Short stays');
     expect(heading).toHaveFocus();
+    // The offers keep their order: the two closed ones are now 01 and 02.
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      '01Homes for sale',
+      '02Long-term rentals',
+    ]);
     expect(screen.getByRole('link', { name: 'See all stays' })).toHaveAttribute(
       'href',
       '/en/properties?mode=stay',

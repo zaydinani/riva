@@ -57,10 +57,19 @@ export function pathOf(href: string): string {
 
 /**
  * Whether a header link is the current page. Links that carry a query (Buy, Rent, Short stays)
- * are never marked here: reading the query would make every page render on the client. The
- * listings page marks its own mode.
+ * also need the page's query; `HeaderNavLink` reads it inside its own Suspense boundary, so only
+ * the link waits for the browser, never the page.
  */
-export function isCurrentPath(href: string, pathname: string): boolean {
-  if (/[?#]/.test(href)) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+export function isCurrentPath(
+  href: string,
+  pathname: string,
+  searchParams?: { get(name: string): string | null },
+): boolean {
+  if (href.includes('#')) return false;
+  const [path = '', query] = href.split('?');
+  const onPath = pathname === path || pathname.startsWith(`${path}/`);
+  if (!query) return onPath;
+  // A link with a query (`/properties?mode=buy`) is current only when every value matches.
+  if (!onPath || !searchParams) return false;
+  return [...new URLSearchParams(query)].every(([name, value]) => searchParams.get(name) === value);
 }

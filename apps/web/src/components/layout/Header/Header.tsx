@@ -9,6 +9,7 @@ import { LanguageSwitcher } from '../LanguageSwitcher';
 import { MobileMenu } from '../MobileMenu';
 import { WhatsAppButton } from '../WhatsAppButton';
 import { HeaderNavLink } from './HeaderNavLink';
+import { HeaderScroll } from './HeaderScroll';
 import styles from './Header.module.scss';
 
 type HeaderProps = {
@@ -22,6 +23,8 @@ type HeaderProps = {
 /**
  * Site header. From 1280px: logo · Buy · Rent · Short stays · About · Contact · EN · FR · ع ·
  * List your property · Talk to an advisor. Below: logo · WhatsApp · menu.
+ * It slides away when the visitor starts scrolling, then comes back and stays on top
+ * (`HeaderScroll`).
  */
 export function Header({ variant = 'default' }: HeaderProps) {
   const t = useTranslations('layout');
@@ -66,6 +69,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
           <MobileMenu tone={tone} />
         </div>
       </div>
+      <HeaderScroll />
     </header>
   );
 }

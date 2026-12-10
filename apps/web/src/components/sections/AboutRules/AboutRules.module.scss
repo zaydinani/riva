@@ -36,6 +36,9 @@
 }
 
 .aboutRulesGroupTitle {
+  display: flex;
+  align-items: center;
+  gap: space(3);
   margin: 0;
   font-family: font(display);
   font-size: text-size(2xl);
@@ -60,10 +63,40 @@
   &:first-child {
     border-block-start: 1px solid color(on-accent, 0.2);
   }
-  @include icon-pop('.aboutRulesIcon');
+
+  // The square fills white and the icon lifts.
+  @include on-hover {
+    &:hover .aboutRulesIcon {
+      border-color: color(on-accent);
+      background: color(on-accent);
+      color: color(accent);
+    }
+
+    &:hover .aboutRulesIcon svg {
+      transform: translateY(var(--hover-lift-sm)) scale(1.15);
+    }
+  }
 }
 
 .aboutRulesIcon {
+  display: flex;
   flex: none;
-  margin-block-start: space(1);
+  align-items: center;
+  justify-content: center;
+  inline-size: space(10);
+  block-size: space(10);
+  margin-block-start: calc(var(--space-2) * -1);
+  border: 1px solid color(on-accent, 0.3);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+
+  svg {
+    transition: transform var(--duration-slow) var(--ease-spring);
+  }
+}
+
+.aboutRulesGroupIcon {
+  flex: none;
 }

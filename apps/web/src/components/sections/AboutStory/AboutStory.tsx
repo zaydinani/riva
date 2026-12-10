@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { emphasis } from '@/components/ui/Heading';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { SectionIntro } from '../SectionIntro';
+import { pagePhotos } from '@/config/photos';
 import styles from './AboutStory.module.scss';
 
 const paragraphs = ['one', 'two', 'three'] as const;
@@ -12,7 +13,12 @@ export function AboutStory() {
   return (
     <section className={styles.aboutStory} aria-labelledby="about-story-title">
       <div className={styles.aboutStoryInner}>
-        <ImagePlaceholder ratio="4:3" label={t('photoLabel')} caption={t('photoCaption')} />
+        <ImagePlaceholder
+          ratio="4:3"
+          label={t('photoLabel')}
+          caption={t('photoCaption')}
+          photo={pagePhotos.aboutStory}
+        />
         <div className={styles.aboutStoryCopy}>
           <SectionIntro
             eyebrow={t('eyebrow')}

@@ -1,5 +1,6 @@
 'use client';
 
+import clsx from 'clsx';
 import { ArrowLeft, ArrowRight, House } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
@@ -7,6 +8,7 @@ import { emphasis } from '@/components/ui/Heading';
 import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import { Link } from '@/i18n/navigation';
+import { offerPhotos } from '@/config/photos';
 import type { Mode } from '@/lib/data/schemas';
 import { SectionIntro } from '../SectionIntro';
 import styles from './OfferShowcase.module.scss';
@@ -21,14 +23,16 @@ type OfferShowcaseProps = {
 const number = (mode: Mode) => String(offers.indexOf(mode) + 1).padStart(2, '0');
 
 /**
- * "Three ways to find a home": one offer open (text + photo), the two others as narrow strips
- * beside the photo. Choosing a strip opens that offer and moves focus to its heading.
+ * "Three ways to find a home": the three offers side by side, always in order (01, 02, 03).
+ * The open one is wide (photo + number); the others are narrow strips on either side.
+ * Choosing a strip makes it grow in place and moves focus to the text's heading.
  */
 export function OfferShowcase({ counts }: OfferShowcaseProps) {
   const t = useTranslations('home.offers');
   const [active, setActive] = useState<Mode>('buy');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const picked = useRef(false);
+  const activeIndex = offers.indexOf(active);
 
   useEffect(() => {
     // Only after a choice: never steal focus on first load.
@@ -48,7 +52,7 @@ export function OfferShowcase({ counts }: OfferShowcaseProps) {
         </div>
 
         <div className={styles.offerShowcaseGrid} id="offer-panel">
-          <div className={styles.offerShowcaseBody}>
+          <div key={active} className={styles.offerShowcaseBody}>
             <span className={styles.offerShowcaseIcon}>
               <Icon icon={House} size="md" />
             </span>
@@ -68,25 +72,32 @@ export function OfferShowcase({ counts }: OfferShowcaseProps) {
             </Link>
           </div>
 
-          <div className={styles.offerShowcaseStage}>
-            <div className={styles.offerShowcaseMedia}>
-              <ImagePlaceholder
-                key={active}
-                ratio="fill"
-                label={t(`${active}.photoLabel`)}
-                caption={t(`${active}.photoCaption`)}
-                className={styles.offerShowcasePhoto}
-              />
-              <div className={styles.offerShowcaseBadge} aria-hidden="true">
-                <span className={styles.offerShowcaseBadgeNumber}>{number(active)}</span>
-                <span className={styles.offerShowcaseBadgeTitle}>{t(`${active}.title`)}</span>
-              </div>
-            </div>
-            <ul className={styles.offerShowcaseStrips}>
-              {offers
-                .filter((mode) => mode !== active)
-                .map((mode) => (
-                  <li key={mode} className={styles.offerShowcaseStripItem}>
+          <ul className={styles.offerShowcaseStage}>
+            {offers.map((mode, index) => {
+              const isOpen = mode === active;
+              return (
+                <li
+                  key={mode}
+                  className={clsx(
+                    styles.offerShowcasePanel,
+                    isOpen && styles.offerShowcasePanelIsOpen,
+                  )}
+                >
+                  <div className={styles.offerShowcaseMedia} aria-hidden={!isOpen}>
+                    <ImagePlaceholder
+                      ratio="fill"
+                      label={t(`${mode}.photoLabel`)}
+                      caption={t(`${mode}.photoCaption`)}
+                      photo={offerPhotos[mode]}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className={styles.offerShowcasePhoto}
+                    />
+                    <div className={styles.offerShowcaseBadge} aria-hidden="true">
+                      <span className={styles.offerShowcaseBadgeNumber}>{number(mode)}</span>
+                      <span className={styles.offerShowcaseBadgeTitle}>{t(`${mode}.title`)}</span>
+                    </div>
+                  </div>
+                  {!isOpen && (
                     <button
                       type="button"
                       className={styles.offerShowcaseStrip}
@@ -96,16 +107,22 @@ export function OfferShowcase({ counts }: OfferShowcaseProps) {
                         setActive(mode);
                       }}
                     >
-                      <Icon icon={ArrowLeft} size="sm" mirrorInRtl />
+                      {/* The arrow points towards the open offer. */}
+                      <Icon
+                        icon={index < activeIndex ? ArrowRight : ArrowLeft}
+                        size="sm"
+                        mirrorInRtl
+                      />
                       <span className={styles.offerShowcaseStripText}>
                         <span className={styles.offerShowcaseStripNumber}>{number(mode)}</span>
                         <span className={styles.offerShowcaseStripTitle}>{t(`${mode}.title`)}</span>
                       </span>
                     </button>
-                  </li>
-                ))}
-            </ul>
-          </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

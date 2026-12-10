@@ -8,6 +8,8 @@ import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import type { Locale } from '@/i18n/routing';
 import type { OwnerTerms } from '@/lib/data/schemas';
 import { formatNumber, formatPercent } from '@/lib/format';
+import { pagePhotos } from '@/config/photos';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './OwnerHero.module.scss';
 
 type OwnerHeroProps = {
@@ -56,7 +58,9 @@ export function OwnerHero({ numbers, whatsappHref, valuationId }: OwnerHeroProps
             {stats.map((stat) => (
               <div key={stat.key} className={styles.ownerHeroStat}>
                 <dt className={styles.ownerHeroStatLabel}>{t(`numbers.${stat.key}`)}</dt>
-                <dd className={styles.ownerHeroStatValue}>{stat.value}</dd>
+                <dd className={styles.ownerHeroStatValue}>
+                  <CountUp>{stat.value}</CountUp>
+                </dd>
               </div>
             ))}
           </dl>
@@ -64,6 +68,8 @@ export function OwnerHero({ numbers, whatsappHref, valuationId }: OwnerHeroProps
         <ImagePlaceholder
           ratio="fill"
           label={t('photoLabel')}
+          photo={pagePhotos.ownerHero}
+          priority
           caption={t('photoCaption')}
           className={styles.ownerHeroPhoto}
         />

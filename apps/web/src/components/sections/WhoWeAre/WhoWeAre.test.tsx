@@ -14,7 +14,8 @@ describe('WhoWeAre', () => {
     renderWithIntl(<WhoWeAre numbers={await getAgencyNumbers()} />);
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/knows the street/);
     expect(screen.getAllByRole('term')).toHaveLength(4);
-    expect(screen.getByText('2017')).toBeInTheDocument();
+    // Shown once on screen (counting) and once for screen readers.
+    expect(screen.getAllByText('2017')).toHaveLength(2);
     expect(screen.getAllByRole('definition')).toHaveLength(4);
     expect(screen.getByRole('link', { name: 'Meet the team' })).toHaveAttribute(
       'href',

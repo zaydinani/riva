@@ -10,6 +10,7 @@ import type { Locale } from '@/i18n/routing';
 import { listingHref, listingTag, localize, photoTotal } from '@/lib/data/listingText';
 import type { Listing } from '@/lib/data/schemas';
 import { formatDate, formatMoney, formatNumber } from '@/lib/format';
+import { listingCoverPhoto } from '@/config/photos';
 import styles from './ListingCard.module.scss';
 
 type ListingCardProps = {
@@ -81,6 +82,8 @@ export function ListingCard({
         <ImagePlaceholder
           ratio="3:2"
           label={localize(listing.photo.alt, locale)}
+          photo={listingCoverPhoto(listing)}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           caption={localize(listing.photo.caption, locale)}
         />
         <span className={clsx(styles.listingCardTag, tagClass[tag])}>{t(`tag.${tag}`)}</span>

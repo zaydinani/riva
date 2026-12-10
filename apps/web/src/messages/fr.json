@@ -436,7 +436,7 @@
     },
     "newsletter": {
       "eyebrow": "Les nouveautés par e-mail",
-      "title": "Trouvez votre <em>logement</em> au Maroc",
+      "title": "Trouvez votre <arch></arch><em>logement</em> au Maroc",
       "text": "Un e-mail par semaine avec les biens publiés ces sept derniers jours : photos, prix, quartier. Rien d’autre.",
       "emailLabel": "Adresse e-mail",
       "emailPlaceholder": "Votre adresse e-mail",

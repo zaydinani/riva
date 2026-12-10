@@ -14,6 +14,8 @@ export type MapListing = {
   facts: string;
   photoLabel: string;
   photoCaption: string;
+  /** Demo photo address. */
+  photo?: string;
   underOffer: boolean;
   lat: number;
   lng: number;

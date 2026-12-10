@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/routing';
 import { listingHref, localize } from '@/lib/data/listingText';
 import type { Listing } from '@/lib/data/schemas';
 import { formatArea } from '@/lib/format';
+import { listingCoverPhoto } from '@/config/photos';
 import styles from './PropertyCard.module.scss';
 
 type PropertyCardProps = {
@@ -50,6 +51,8 @@ export function PropertyCard({
         <ImagePlaceholder
           ratio="4:3"
           label={localize(listing.photo.alt, locale)}
+          photo={listingCoverPhoto(listing)}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           caption={localize(listing.photo.caption, locale)}
         />
         <span className={styles.propertyCardTag}>{tModes(listing.mode)}</span>

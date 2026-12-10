@@ -1,11 +1,38 @@
 @use 'abstracts' as *;
 
 .header {
-  position: relative;
+  position: sticky;
+  inset-block-start: 0;
   z-index: z(header);
   border-block-end: line(border);
   background: color(page);
   color: color(text);
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+
+  // Slid away while the visitor starts scrolling…
+  &[data-scroll='hidden'] {
+    transform: translateY(-100%);
+    transition-duration: 0ms;
+  }
+
+  // …then back for good, with a soft shadow.
+  &[data-scroll='pinned'] {
+    box-shadow: shadow();
+  }
+
+  @include motion-safe {
+    &[data-scroll='pinned'] {
+      animation: headerIn var(--duration-slow) var(--ease-out);
+    }
+  }
+}
+
+@keyframes headerIn {
+  from {
+    transform: translateY(-100%);
+  }
 }
 
 .headerInner {
@@ -77,6 +104,23 @@
 .headerNavLink[aria-current='page'] {
   font-weight: 700;
   color: color(accent);
+
+  // The current page keeps a thicker line, drawn in when the page opens.
+  &::before {
+    block-size: calc(var(--border-width) * 2);
+  }
+
+  @include motion-safe {
+    &::before {
+      animation: headerNavCurrent var(--duration-reveal) var(--ease-out) both;
+    }
+  }
+}
+
+@keyframes headerNavCurrent {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .headerActions {
@@ -138,7 +182,8 @@
   color: color(accent);
 }
 
-// Over the home hero: no background, white text, a faint white line.
+// Over the home hero: no background, white text, a faint white line. Once pinned it becomes a
+// Midnight bar, so the white logo and links keep reading.
 .headerOverlay {
   position: absolute;
   inset-block-start: 0;
@@ -146,6 +191,16 @@
   border-block-end-color: color(on-accent, 0.2);
   background: transparent;
   color: color(on-accent);
+
+  &[data-scroll='hidden'],
+  &[data-scroll='pinned'] {
+    position: fixed;
+  }
+
+  &[data-scroll='pinned'] {
+    border-block-end-color: transparent;
+    background: color(accent);
+  }
 
   .headerNavLink,
   .headerListLink,

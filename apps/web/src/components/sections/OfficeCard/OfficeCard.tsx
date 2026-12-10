@@ -5,6 +5,7 @@ import { brand } from '@/brand.config';
 import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import type { City } from '@/lib/data/schemas';
+import { pagePhotos } from '@/config/photos';
 import styles from './OfficeCard.module.scss';
 
 type Office = { city: City; street: string; postalCode: string };
@@ -42,7 +43,13 @@ export function OfficeCard({ office, photo, children, actions }: OfficeCardProps
     <article className={styles.officeCard}>
       {photo && (
         <div className={styles.officeCardPhoto}>
-          <ImagePlaceholder ratio="3:2" label={photo.label} caption={photo.caption} />
+          <ImagePlaceholder
+            ratio="3:2"
+            label={photo.label}
+            caption={photo.caption}
+            photo={pagePhotos.office(office.city)}
+            sizes="(min-width: 1024px) 33vw, 100vw"
+          />
         </div>
       )}
       <h3 className={styles.officeCardCity}>{city}</h3>

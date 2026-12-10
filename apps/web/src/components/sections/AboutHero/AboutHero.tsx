@@ -5,6 +5,8 @@ import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
 import type { Locale } from '@/i18n/routing';
 import type { AgencyNumbers } from '@/lib/data/schemas';
 import { formatNumber } from '@/lib/format';
+import { pagePhotos } from '@/config/photos';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './AboutHero.module.scss';
 
 type AboutHeroProps = { numbers: AgencyNumbers };
@@ -16,7 +18,7 @@ export function AboutHero({ numbers }: AboutHeroProps) {
 
   const stats = [
     // A year reads without digit grouping ("2017", not "2,017").
-    { key: 'founded', value: String(numbers.founded) },
+    { key: 'founded', value: String(numbers.founded), from: numbers.founded - 30 },
     { key: 'homesListed', value: formatNumber(numbers.homesListed, locale) },
     { key: 'cities', value: formatNumber(numbers.cities, locale) },
     { key: 'languages', value: formatNumber(numbers.languages, locale) },
@@ -35,7 +37,9 @@ export function AboutHero({ numbers }: AboutHeroProps) {
             {stats.map((stat) => (
               <div key={stat.key} className={styles.aboutHeroStat}>
                 <dt className={styles.aboutHeroStatLabel}>{t(`numbers.${stat.key}`)}</dt>
-                <dd className={styles.aboutHeroStatValue}>{stat.value}</dd>
+                <dd className={styles.aboutHeroStatValue}>
+                  <CountUp from={'from' in stat ? stat.from : 0}>{stat.value}</CountUp>
+                </dd>
               </div>
             ))}
           </dl>
@@ -43,6 +47,8 @@ export function AboutHero({ numbers }: AboutHeroProps) {
         <ImagePlaceholder
           ratio="fill"
           label={t('photoLabel')}
+          photo={pagePhotos.aboutHero}
+          priority
           caption={t('photoCaption')}
           className={styles.aboutHeroPhoto}
         />

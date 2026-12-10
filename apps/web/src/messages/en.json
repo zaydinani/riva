@@ -436,7 +436,7 @@
     },
     "newsletter": {
       "eyebrow": "New homes by email",
-      "title": "Find your <em>home</em> in Morocco",
+      "title": "Find your <arch></arch><em>home</em> in Morocco",
       "text": "One email a week with the homes listed in the last seven days: photos, price, area. Nothing else.",
       "emailLabel": "Email address",
       "emailPlaceholder": "Your email address",

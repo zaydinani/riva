@@ -8,6 +8,8 @@ import type { Locale } from '@/i18n/routing';
 import type { AgencyNumbers } from '@/lib/data/schemas';
 import { formatNumber } from '@/lib/format';
 import { SectionIntro } from '../SectionIntro';
+import { pagePhotos } from '@/config/photos';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './WhoWeAre.module.scss';
 
 type WhoWeAreProps = { numbers: AgencyNumbers };
@@ -19,7 +21,7 @@ export function WhoWeAre({ numbers }: WhoWeAreProps) {
 
   const stats = [
     // A year reads without digit grouping ("2017", not "2,017").
-    { key: 'founded', value: String(numbers.founded) },
+    { key: 'founded', value: String(numbers.founded), from: numbers.founded - 30 },
     { key: 'homesListed', value: formatNumber(numbers.homesListed, locale) },
     { key: 'viewingDays', value: formatNumber(numbers.viewingDaysPerWeek, locale) },
     { key: 'languages', value: formatNumber(numbers.languages, locale) },
@@ -39,7 +41,9 @@ export function WhoWeAre({ numbers }: WhoWeAreProps) {
             {stats.map((stat) => (
               <div key={stat.key} className={styles.whoWeAreStat}>
                 <dt className={styles.whoWeAreStatLabel}>{t(stat.key)}</dt>
-                <dd className={styles.whoWeAreStatValue}>{stat.value}</dd>
+                <dd className={styles.whoWeAreStatValue}>
+                  <CountUp from={'from' in stat ? stat.from : 0}>{stat.value}</CountUp>
+                </dd>
               </div>
             ))}
           </dl>
@@ -53,6 +57,7 @@ export function WhoWeAre({ numbers }: WhoWeAreProps) {
           <ImagePlaceholder
             ratio="fill"
             label={t('photoLabel')}
+            photo={pagePhotos.whoWeAre}
             caption={t('photoCaption')}
             className={styles.whoWeArePhoto}
           />

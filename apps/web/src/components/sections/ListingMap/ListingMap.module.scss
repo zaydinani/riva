@@ -240,9 +240,15 @@
 }
 
 .listingMapThumb {
+  position: relative;
   display: block;
   block-size: rem(64px);
+  overflow: hidden;
   background: color(placeholder);
+
+  img {
+    object-fit: cover;
+  }
 }
 
 .listingMapRowText {
