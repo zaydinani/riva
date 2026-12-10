@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { emphasis } from '@/components/ui/Heading';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
+import { reviewPhotos } from '@/config/photos';
 import { SectionIntro } from '../SectionIntro';
 import styles from './Testimonials.module.scss';
 
@@ -46,7 +47,12 @@ export function Testimonials() {
                   <figcaption className={styles.testimonialsAuthor}>
                     {/* Fixed box: the placeholder alone would take the full width. */}
                     <span className={styles.testimonialsPortrait}>
-                      <ImagePlaceholder ratio="1:1" label={t('portrait', { name })} />
+                      <ImagePlaceholder
+                        ratio="1:1"
+                        label={t('portrait', { name })}
+                        photo={reviewPhotos[review]}
+                        sizes="48px"
+                      />
                     </span>
                     <span className={styles.testimonialsWho}>
                       <span className={styles.testimonialsName}>{name}</span>

@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'live.staticflickr.com' },
       { protocol: 'https', hostname: 'images.rawpixel.com' },
       { protocol: 'https', hostname: 'pd.w.org' },
+      { protocol: 'https', hostname: 'cdn.stocksnap.io' },
     ],
   },
   // Lets every module write `@use 'abstracts' as *;` wherever it lives.

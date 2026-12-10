@@ -12,6 +12,8 @@ export type Photo = {
   credit: string;
   /** Page where the photo and its licence are published. */
   source: string;
+  /** Which part stays in view when the photo is cropped (`object-position`), e.g. a face. */
+  focus?: string;
 };
 
 /** Photos by what they show (listing galleries). */
@@ -409,6 +411,69 @@ export const pagePhotos = {
   },
 };
 
+/**
+ * Demo portraits (CC0 stock photos of models from StockSnap) for the invented advisors, by first
+ * name, and the invented reviews, by key. Replace with the agency's team and real clients.
+ */
+export const advisorPhotos: Record<string, Photo> = {
+  Yasmine: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/KSXH58AKBR.jpg',
+    credit: 'Woman Portrait — Candace McDaniel, CC0',
+    source: 'https://stocksnap.io/photo/woman-portrait-KSXH58AKBR',
+    focus: '80% 30%',
+  },
+  Omar: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/7BQNRHB6EX.jpg',
+    credit: 'Business Man — Direct Media, CC0',
+    source: 'https://stocksnap.io/photo/business-man-7BQNRHB6EX',
+  },
+  Salma: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/ZEXCRGH1GV.jpg',
+    credit: 'Woman Portrait — Joseph L. Etchingham, CC0',
+    source: 'https://stocksnap.io/photo/woman-portrait-ZEXCRGH1GV',
+  },
+  Karim: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/IVZBYWKEFM.jpg',
+    credit: 'Business Man — Direct Media, CC0',
+    source: 'https://stocksnap.io/photo/business-man-IVZBYWKEFM',
+  },
+};
+
+export const reviewPhotos: Record<string, Photo> = {
+  nadia: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/VDJ2M0I91U.jpg',
+    credit: 'Smiling Woman — Matt Moloney, CC0',
+    source: 'https://stocksnap.io/photo/smiling-woman-VDJ2M0I91U',
+  },
+  mehdi: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/RK2MKDNDJQ.jpg',
+    credit: 'Smiling Man — Matt Moloney, CC0',
+    source: 'https://stocksnap.io/photo/smiling-man-RK2MKDNDJQ',
+  },
+  khadija: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/IDO6DVW9KN.jpg',
+    credit: 'Smiling Woman — Matt Moloney, CC0',
+    source: 'https://stocksnap.io/photo/smiling-woman-IDO6DVW9KN',
+  },
+  youssef: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/A92FDFKT0F.jpg',
+    credit: 'Business Man — Direct Media, CC0',
+    source: 'https://stocksnap.io/photo/business-man-A92FDFKT0F',
+    focus: '50% 25%',
+  },
+  imane: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/J2PTEFNZTE.jpg',
+    credit: 'Woman Portrait — Matt Moloney, CC0',
+    source: 'https://stocksnap.io/photo/woman-portrait-J2PTEFNZTE',
+    focus: '50% 20%',
+  },
+  hamza: {
+    src: 'https://cdn.stocksnap.io/img-thumbs/960w/3LMPSCJQGQ.jpg',
+    credit: 'Smiling Man — Matt Moloney, CC0',
+    source: 'https://stocksnap.io/photo/smiling-man-3LMPSCJQGQ',
+  },
+};
+
 /** Every photo once, for the credits page. */
 export const allPhotos: Photo[] = [
   ...new Map(
@@ -418,6 +483,8 @@ export const allPhotos: Photo[] = [
       ...Object.values(cityPhotos).flat(),
       ...officePhotos,
       ...streetPhotos,
+      ...Object.values(advisorPhotos),
+      ...Object.values(reviewPhotos),
     ].map((photo) => [photo.src, photo]),
   ).values(),
 ];
