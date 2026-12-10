@@ -36,18 +36,26 @@
   vertical-align: 0.02em;
   border-start-start-radius: 999em;
   border-start-end-radius: 999em;
-  // Sky, the glow and the setting sun, then the sea below the horizon line.
+  // Sky, the glow and the setting sun down to the horizon line.
   background: linear-gradient(
     to bottom,
     color(horizon-sky) 0%,
     color(horizon-glow) 45%,
-    color(horizon-sun) 72%,
-    color(horizon-sea) 72%,
-    color(horizon-sea) 100%
+    color(horizon-sun) 72%
   );
 
-  // The sun, half sunk behind the horizon.
+  // The sea, drawn after (over) the sun so its bottom half sinks behind the horizon.
   &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 28%;
+    background: color(horizon-sea);
+  }
+
+  // The sun, centred on the horizon line.
+  &::before {
     content: '';
     position: absolute;
     inset-block-end: 28%;
@@ -60,7 +68,7 @@
   }
 
   @include motion-safe {
-    &::after {
+    &::before {
       animation: newsletterSun 6s ease-in-out infinite;
     }
   }
@@ -68,7 +76,7 @@
 
 @keyframes newsletterSun {
   50% {
-    translate: -50% 20%;
+    translate: -50% 75%;
   }
 }
 
