@@ -28,7 +28,7 @@ type ImagePlaceholderProps = {
   /** `top` when buttons sit over the bottom of the block (galleries). */
   captionPosition?: 'bottom' | 'top';
   /** A demo photo to show in the block (the caption is then hidden). */
-  photo?: Pick<Photo, 'src'>;
+  photo?: Pick<Photo, 'src' | 'focus'>;
   /** `sizes` for the photo: how wide it is shown, so the browser picks the right file. */
   sizes?: string;
   /** Load the photo first (the largest image at the top of a page). */
@@ -72,6 +72,7 @@ export function ImagePlaceholder({
           sizes={sizes}
           priority={priority}
           className={styles.imagePlaceholderPhoto}
+          style={photo.focus ? { objectPosition: photo.focus } : undefined}
         />
       )}
       {caption && !photo && (

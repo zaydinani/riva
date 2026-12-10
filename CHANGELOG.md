@@ -2,13 +2,19 @@
 
 All notable changes, one entry per finished step. Format based on Keep a Changelog.
 
+## [0.14.1] — 2026-12-10 — Portraits
+
+### Added
+
+- Portraits for the four demo advisors (About team cards) and the six home page reviews: CC0 stock photos of models from StockSnap, credited in `docs/PHOTO-CREDITS.md`. A photo can now say which part stays in view when cropped (`focus`).
+
 ## [0.14.0] — 2026-12-10 — Photos, counters and polish
 
 `npm run check` and all 333 unit tests pass; e2e and Lighthouse were not run.
 
 ### Added
 
-- Demo photos in every photo spot (listing cards and pages, room gallery, map cards, home hero card, three ways, city heroes, About, Who we are, Why Riva, offices, owners, newsletter): 57 openly licensed photos (CC0, public domain, CC BY, CC BY-SA) linked from Wikimedia Commons, Flickr, rawpixel and the WordPress photo directory, picked to match each spot (`config/photos.ts`); credits in `docs/PHOTO-CREDITS.md`. Team and testimonial portraits stay placeholders.
+- Demo photos in every photo spot (listing cards and pages, room gallery, map cards, home hero card, three ways, city heroes, About, Who we are, Why Riva, offices, owners, newsletter): 57 openly licensed photos (CC0, public domain, CC BY, CC BY-SA) linked from Wikimedia Commons, Flickr, rawpixel and the WordPress photo directory, picked to match each spot (`config/photos.ts`); credits in `docs/PHOTO-CREDITS.md`. Team and testimonial portraits stayed placeholders (added in 0.14.1).
 - Numbers count up when they scroll into view (`CountUp`): home hero, owners hero, About hero, Who we are, city "homes listed". Prices and money figures don't. Screen readers get the final number only.
 - Newsletter title: a small arch between the words, in evening colours over the Strait (sky, glow, setting sun, sea), with the sun slowly rising and sinking. Four new brand colours (`horizonSky`, `horizonGlow`, `horizonSun`, `horizonSea`).
 - About, "We always / We never": an icon for each line in a square that fills white and lifts its icon on hover; a tick or cross by each group title.

@@ -59,3 +59,16 @@ Demo photos used by the template (`apps/web/src/config/photos.ts`), found throug
 - Colors of Tangier's medina — qcom, CC BY-SA 2.0 — https://www.flickr.com/photos/11253414@N00/9489328497
 - Tangier Medina — Travel4Brews, CC BY 2.0 — https://www.flickr.com/photos/137952227@N05/39929538915
 - Tangier Medina — Travel4Brews, CC BY 2.0 — https://www.flickr.com/photos/137952227@N05/39929539205
+
+Portraits of the demo advisors and reviewers: CC0 stock photos of models from StockSnap. The names, roles and reviews are invented; these people are not the agency's staff or clients.
+
+- Woman Portrait (Yasmine) — Candace McDaniel, CC0 — https://stocksnap.io/photo/woman-portrait-KSXH58AKBR
+- Business Man (Omar) — Direct Media, CC0 — https://stocksnap.io/photo/business-man-7BQNRHB6EX
+- Woman Portrait (Salma) — Joseph L. Etchingham, CC0 — https://stocksnap.io/photo/woman-portrait-ZEXCRGH1GV
+- Business Man (Karim) — Direct Media, CC0 — https://stocksnap.io/photo/business-man-IVZBYWKEFM
+- Smiling Woman (review: Nadia) — Matt Moloney, CC0 — https://stocksnap.io/photo/smiling-woman-VDJ2M0I91U
+- Smiling Man (review: Mehdi) — Matt Moloney, CC0 — https://stocksnap.io/photo/smiling-man-RK2MKDNDJQ
+- Smiling Woman (review: Khadija) — Matt Moloney, CC0 — https://stocksnap.io/photo/smiling-woman-IDO6DVW9KN
+- Business Man (review: Youssef) — Direct Media, CC0 — https://stocksnap.io/photo/business-man-A92FDFKT0F
+- Woman Portrait (review: Imane) — Matt Moloney, CC0 — https://stocksnap.io/photo/woman-portrait-J2PTEFNZTE
+- Smiling Man (review: Hamza) — Matt Moloney, CC0 — https://stocksnap.io/photo/smiling-man-3LMPSCJQGQ

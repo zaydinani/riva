@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
+import { advisorPhotos } from '@/config/photos';
 import type { Locale } from '@/i18n/routing';
 import type { Advisor } from '@/lib/data/schemas';
 import { formatList, intlLocale } from '@/lib/format';
@@ -33,6 +34,8 @@ export function TeamCard({ advisor, whatsappHref }: TeamCardProps) {
           ratio="1:1"
           label={t('photoLabel', { name: advisor.fullName })}
           caption={t('photoCaption')}
+          photo={advisorPhotos[advisor.name]}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
       <div className={styles.teamCardText}>
