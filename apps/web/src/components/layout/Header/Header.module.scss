@@ -37,11 +37,28 @@
 
 .headerInner {
   @include container;
-  display: flex;
+  // Three columns: the two sides share the leftover space equally, so the nav sits in the
+  // true centre of the page whatever the logo and buttons measure.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: space(8);
   block-size: var(--header-height);
+}
+
+.headerLogo {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.headerNav {
+  grid-column: 2;
+}
+
+.headerActions,
+.headerCompact {
+  grid-column: 3;
+  justify-self: end;
 }
 
 .headerLogo {

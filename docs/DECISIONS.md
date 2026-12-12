@@ -4,9 +4,10 @@ Every decision with what, why and when. Newest first within each date. Earlier p
 
 ## 2026-12-12
 
-| What                                                                | Why                                                  | Who               |
-| ------------------------------------------------------------------- | ---------------------------------------------------- | ----------------- |
-| No Contact link in the header and mobile menu; the footer keeps it. | "Talk to an advisor" already opens the contact page. | owner, 2026-12-12 |
+| What                                                                                                                                                      | Why                                                       | Who               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------- |
+| Desktop header: nav centred on the page with a three-column grid (logo · nav · buttons); no language links in it, only in the mobile menu and the footer. | Owner asked for a centred nav and fewer items in the bar. | owner, 2026-12-12 |
+| No Contact link in the header and mobile menu; the footer keeps it.                                                                                       | "Talk to an advisor" already opens the contact page.      | owner, 2026-12-12 |
 
 ## 2026-12-10
 
