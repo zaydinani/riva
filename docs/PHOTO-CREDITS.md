@@ -75,4 +75,8 @@ Portraits of the demo advisors and reviewers: CC0 stock photos of models from St
 
 Home page "Just listed" banner:
 
+- Riad Papillon patio at night — Marrakechriads, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Riad_Papillon_patio_at_night.jpg
+
+Home page, last photo (under the newsletter):
+
 - Dalia beach, we can see Gibraltar — Abdelkarim chaara, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dalia_beach_we_can_see_gibraltar.jpg

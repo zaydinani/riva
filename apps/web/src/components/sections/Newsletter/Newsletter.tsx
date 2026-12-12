@@ -3,7 +3,7 @@ import { NewsletterForm } from '@/components/forms/NewsletterForm';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading, emphasis } from '@/components/ui/Heading';
 import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder';
-import { roomPhotos } from '@/config/photos';
+import { pagePhotos } from '@/config/photos';
 import styles from './Newsletter.module.scss';
 
 /** "Find your home in Morocco": the weekly email of new homes, then a wide photo. */
@@ -29,7 +29,7 @@ export function Newsletter() {
           ratio="fill"
           label={t('photoLabel')}
           caption={t('photoCaption')}
-          photo={roomPhotos.view[0]}
+          photo={pagePhotos.newsletter}
           sizes="100vw"
           className={styles.newsletterPhoto}
         />

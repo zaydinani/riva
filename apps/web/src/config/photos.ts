@@ -396,8 +396,15 @@ export const offerPhotos: Record<Mode, Photo> = {
   stay: typePhotos.riad[0] as Photo,
 };
 
-/** "Just listed" banner on the home page: a sharp, summery view of the Strait (4096 px wide). */
+/** "Just listed" banner on the home page (the newest home is a restored riad): 5120 px wide. */
 const justListedPhoto: Photo = {
+  src: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Riad_Papillon_patio_at_night.jpg',
+  credit: 'Riad Papillon patio at night — Marrakechriads, CC BY-SA 3.0',
+  source: 'https://commons.wikimedia.org/wiki/File:Riad_Papillon_patio_at_night.jpg',
+};
+
+/** Last photo of the home page, under the newsletter: summer on the Strait (4096 px wide). */
+const summerBeachPhoto: Photo = {
   src: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Dalia_beach_we_can_see_gibraltar.jpg',
   credit: 'Dalia beach, we can see Gibraltar — Abdelkarim chaara, CC BY-SA 4.0',
   source: 'https://commons.wikimedia.org/wiki/File:Dalia_beach_we_can_see_gibraltar.jpg',
@@ -407,6 +414,7 @@ const justListedPhoto: Photo = {
 /** Photos of the agency's pages. */
 export const pagePhotos = {
   justListed: justListedPhoto,
+  newsletter: summerBeachPhoto,
   aboutHero: streetPhotos[0] as Photo,
   aboutStory: officePhotos[0] as Photo,
   whoWeAre: streetPhotos[1] as Photo,
@@ -493,6 +501,7 @@ export const allPhotos: Photo[] = [
       ...officePhotos,
       ...streetPhotos,
       justListedPhoto,
+      summerBeachPhoto,
       ...Object.values(advisorPhotos),
       ...Object.values(reviewPhotos),
     ].map((photo) => [photo.src, photo]),
