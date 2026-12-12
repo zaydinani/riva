@@ -17,7 +17,7 @@ describe('Header', () => {
     const names = within(nav)
       .getAllByRole('link')
       .map((link) => link.textContent);
-    expect(names).toEqual(['Buy', 'Rent', 'Short stays', 'About', 'Contact']);
+    expect(names).toEqual(['Buy', 'Rent', 'Short stays', 'About']);
     expect(within(nav).getByRole('link', { name: 'Buy' })).toHaveAttribute(
       'href',
       '/en/properties?mode=buy',
@@ -31,7 +31,7 @@ describe('Header', () => {
       'aria-current',
       'page',
     );
-    expect(within(nav).getByRole('link', { name: 'Contact' })).not.toHaveAttribute('aria-current');
+    expect(within(nav).getByRole('link', { name: 'Buy' })).not.toHaveAttribute('aria-current');
   });
 
   it('has the two calls to action, WhatsApp and the menu button', () => {

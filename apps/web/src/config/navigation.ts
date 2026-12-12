@@ -11,13 +11,15 @@ export type NavLink = {
   href: string;
 };
 
-/** Header and mobile menu, in this order. */
+/**
+ * Header and mobile menu, in this order. No Contact link: "Talk to an advisor" opens the same
+ * page (owner, 2026-12-12); the footer still lists Contact.
+ */
 export const mainNav = [
   { key: 'buy', href: '/properties?mode=buy' },
   { key: 'rent', href: '/properties?mode=rent' },
   { key: 'stays', href: '/properties?mode=stay' },
   { key: 'about', href: '/about' },
-  { key: 'contact', href: '/contact' },
 ] as const satisfies readonly NavLink[];
 
 /** "List your property" (header, menu) and "Talk to an advisor" (header button, menu). */

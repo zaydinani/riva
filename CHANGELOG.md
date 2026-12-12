@@ -6,6 +6,9 @@ All notable changes, one entry per finished step. Format based on Keep a Changel
 
 ### Changed
 
+- Just listed banner: a sharp summer photo of Dalia beach with Gibraltar across the Strait (4096 px), loaded at full width; it was a 1024 px riad photo requested at a third of the screen, so it looked blurry.
+- Header and mobile menu: Contact removed; "Talk to an advisor" opens the same page. The footer still lists Contact.
+- Hero video: "Tangier, Morocco 4K Drone Tour" (`efeXhjo4nbQ`), muted and looping.
 - Newsletter arch: the sea now covers the bottom half of the sun, which dips a little and comes back to the horizon.
 
 ## [0.14.1] — 2026-12-10 — Portraits

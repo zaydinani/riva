@@ -29,7 +29,7 @@ describe('MobileMenu', () => {
   it('holds the main links, the calls to action and the languages', () => {
     renderWithIntl(<MobileMenu />);
     openMenu();
-    for (const name of ['Buy', 'Rent', 'Short stays', 'About', 'Contact', 'List your property'])
+    for (const name of ['Buy', 'Rent', 'Short stays', 'About', 'List your property'])
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Talk to an advisor' })).toHaveAttribute(
       'href',

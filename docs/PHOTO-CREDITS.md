@@ -72,3 +72,7 @@ Portraits of the demo advisors and reviewers: CC0 stock photos of models from St
 - Business Man (review: Youssef) — Direct Media, CC0 — https://stocksnap.io/photo/business-man-A92FDFKT0F
 - Woman Portrait (review: Imane) — Matt Moloney, CC0 — https://stocksnap.io/photo/woman-portrait-J2PTEFNZTE
 - Smiling Man (review: Hamza) — Matt Moloney, CC0 — https://stocksnap.io/photo/smiling-man-3LMPSCJQGQ
+
+Home page "Just listed" banner:
+
+- Dalia beach, we can see Gibraltar — Abdelkarim chaara, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dalia_beach_we_can_see_gibraltar.jpg
