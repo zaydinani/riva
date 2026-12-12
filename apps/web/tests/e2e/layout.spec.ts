@@ -32,9 +32,6 @@ test.describe('site frame', () => {
       'Rent',
       'Short stays',
       'About',
-      'EN English',
-      'FR Français',
-      'ع العربية',
       'List your property',
       'Talk to an advisor',
     ];
@@ -51,14 +48,15 @@ test.describe('site frame', () => {
   test('the language switch keeps the page', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/en/kit');
+    // Desktop: the language links are in the footer (not in the header).
     await page
-      .getByRole('banner')
+      .getByRole('contentinfo')
       .getByRole('link', { name: /Français/ })
       .click();
     await expect(page).toHaveURL(/\/fr\/kit$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await page
-      .getByRole('banner')
+      .getByRole('contentinfo')
       .getByRole('link', { name: /العربية/ })
       .click();
     await expect(page).toHaveURL(/\/ar\/kit$/);

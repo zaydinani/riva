@@ -5,7 +5,6 @@ import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { advisorHref, listPropertyHref, mainNav } from '@/config/navigation';
 import { Link } from '@/i18n/navigation';
-import { LanguageSwitcher } from '../LanguageSwitcher';
 import { MobileMenu } from '../MobileMenu';
 import { WhatsAppButton } from '../WhatsAppButton';
 import { HeaderNavLink } from './HeaderNavLink';
@@ -21,8 +20,9 @@ type HeaderProps = {
 };
 
 /**
- * Site header. From 1280px: logo · Buy · Rent · Short stays · About · Contact · EN · FR · ع ·
- * List your property · Talk to an advisor. Below: logo · WhatsApp · menu.
+ * Site header. From 1280px: logo on the start side, Buy · Rent · Short stays · About centred on
+ * the page, List your property · Talk to an advisor on the end side. Below: logo · WhatsApp ·
+ * menu. The language links live in the mobile menu and the footer (owner, 2026-12-12).
  * It slides away when the visitor starts scrolling, then comes back and stays on top
  * (`HeaderScroll`).
  */
@@ -51,7 +51,6 @@ export function Header({ variant = 'default' }: HeaderProps) {
         </nav>
 
         <div className={styles.headerActions}>
-          <LanguageSwitcher tone={tone} />
           <Link href={listPropertyHref} className={styles.headerListLink}>
             {t('listProperty')}
           </Link>
