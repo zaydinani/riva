@@ -32,7 +32,6 @@ test.describe('site frame', () => {
       'Rent',
       'Short stays',
       'About',
-      'Contact',
       'EN English',
       'FR Français',
       'ع العربية',

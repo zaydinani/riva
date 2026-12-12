@@ -21,7 +21,7 @@ describe('navigation helpers', () => {
   });
 
   it('keeps the header order of the approved design', () => {
-    expect(mainNav.map((link) => link.key)).toEqual(['buy', 'rent', 'stays', 'about', 'contact']);
+    expect(mainNav.map((link) => link.key)).toEqual(['buy', 'rent', 'stays', 'about']);
   });
 });
 

@@ -396,8 +396,17 @@ export const offerPhotos: Record<Mode, Photo> = {
   stay: typePhotos.riad[0] as Photo,
 };
 
+/** "Just listed" banner on the home page: a sharp, summery view of the Strait (4096 px wide). */
+const justListedPhoto: Photo = {
+  src: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Dalia_beach_we_can_see_gibraltar.jpg',
+  credit: 'Dalia beach, we can see Gibraltar — Abdelkarim chaara, CC BY-SA 4.0',
+  source: 'https://commons.wikimedia.org/wiki/File:Dalia_beach_we_can_see_gibraltar.jpg',
+  focus: '50% 80%',
+};
+
 /** Photos of the agency's pages. */
 export const pagePhotos = {
+  justListed: justListedPhoto,
   aboutHero: streetPhotos[0] as Photo,
   aboutStory: officePhotos[0] as Photo,
   whoWeAre: streetPhotos[1] as Photo,
@@ -483,6 +492,7 @@ export const allPhotos: Photo[] = [
       ...Object.values(cityPhotos).flat(),
       ...officePhotos,
       ...streetPhotos,
+      justListedPhoto,
       ...Object.values(advisorPhotos),
       ...Object.values(reviewPhotos),
     ].map((photo) => [photo.src, photo]),
