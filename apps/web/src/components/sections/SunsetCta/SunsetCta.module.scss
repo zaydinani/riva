@@ -1,5 +1,8 @@
 @use 'abstracts' as *;
 
+// One sunrise or sunset (the sun, the sky light and the sea share it).
+$sun-cycle: 13.3s;
+
 .sunsetCta {
   @include container;
   padding-block: space(16) space(4);
@@ -34,6 +37,38 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+
+  // Sunset light over the whole sky: warm while the sun is low, gone once it has risen (the
+  // cool day sky of the scene shows again). Same timing as the sun, so they move together.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      color(horizon-glow, 0.85) 0%,
+      color(horizon-sun, 0.55) 55%,
+      color(horizon-sun, 0.9) 80%
+    );
+    opacity: 0;
+  }
+
+  @include motion-safe {
+    &::before {
+      animation: sunsetCtaDusk #{$sun-cycle} ease-in-out infinite alternate;
+    }
+  }
+}
+
+// Sun low = sunset light; sun high = clear day.
+@keyframes sunsetCtaDusk {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 // Low and to the end side, away from the text.
@@ -59,7 +94,7 @@
   }
 
   @include motion-safe {
-    animation: sunsetCtaSun 14s ease-in-out infinite alternate;
+    animation: sunsetCtaSun #{$sun-cycle} ease-in-out infinite alternate;
   }
 }
 
@@ -85,6 +120,21 @@
   inset-block-end: 0;
   block-size: 20%;
   background: color(horizon-sea);
+
+  // The water darkens as the sun sets and brightens as it rises, with the sky.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color(accent, 0.35);
+    opacity: 0;
+  }
+
+  @include motion-safe {
+    &::before {
+      animation: sunsetCtaDusk #{$sun-cycle} ease-in-out infinite alternate;
+    }
+  }
 }
 
 // Light on the water, under the sun.

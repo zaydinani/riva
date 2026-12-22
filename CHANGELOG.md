@@ -6,6 +6,7 @@ All notable changes, one entry per finished step. Format based on Keep a Changel
 
 ### Added
 
+- Sunset band at the end of the home page: the sky warms to sunset colours as the sun sinks and turns back to a clear day sky as it rises, and the sea darkens and brightens with it (two tint layers that fade in step with the sun). The sun moves 5 % faster (13.3 s each way).
 - Tests for the step 5 pages: component tests for the Contact, FAQ, Legal, Thank you and 404 sections and both forms, unit tests for the contact and data request rules, legal documents, FAQ groups and thank-you forms, and e2e specs for the five pages (forms, anchors, JSON-LD, noindex, 404 status, axe, no sideways scroll). After the review fixes: 403 unit tests and 200 e2e tests pass (2 skipped while Arabic is off).
 
 - Owner review fixes (2026-12-22):
