@@ -179,7 +179,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
       {details.stay && (
         <HouseRules stay={details.stay} guests={listing.guests ?? 1} advisor={advisor.name} />
       )}
-      <ListingFloorPlans plans={listing.floorPlans} />
+      <ListingFloorPlans listing={listing} />
       <ListingLocation mode={listing.mode} location={listing.location} nearby={details.nearby} />
       {details.stay && <CancellationPolicy deposit={details.stay.deposit} />}
     </div>

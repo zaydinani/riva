@@ -1,11 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { locales, servesArabic } from './locales';
 
 const pages = [
   { locale: 'en', dir: 'ltr', heading: 'Homes across Morocco' },
   { locale: 'fr', dir: 'ltr', heading: 'Des logements partout au Maroc' },
   { locale: 'ar', dir: 'rtl', heading: 'منازل في كل أنحاء المغرب' },
 ] as const;
+const servedPages = pages.filter(({ locale }) => (locales as readonly string[]).includes(locale));
 
 test.describe('languages', () => {
   test('/ redirects to /en for an English browser', async ({ browser }) => {
@@ -24,7 +26,7 @@ test.describe('languages', () => {
     await context.close();
   });
 
-  for (const { locale, dir, heading } of pages) {
+  for (const { locale, dir, heading } of servedPages) {
     test(`/${locale}: language, direction, one heading, no serious axe issue`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const html = page.locator('html');
@@ -61,7 +63,14 @@ test.describe('brand', () => {
     expect(styles.emphasisColor).toBe('rgb(28, 43, 58)');
   });
 
+  test('/ar answers 404 while Arabic is switched off', async ({ page }) => {
+    test.skip(servesArabic, 'Arabic is served');
+    const response = await page.goto('/ar');
+    expect(response?.status()).toBe(404);
+  });
+
   test('Arabic fonts are used on /ar only, and never downloaded elsewhere', async ({ page }) => {
+    test.skip(!servesArabic, 'Arabic is switched off');
     const fontFiles: string[] = [];
     page.on('request', (request) => {
       if (request.resourceType() === 'font') fontFiles.push(request.url());

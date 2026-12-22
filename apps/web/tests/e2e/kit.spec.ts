@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales, servesArabic } from './locales';
 const widths = [360, 768, 1440] as const;
 
 test.describe('component kit', () => {
@@ -58,6 +58,7 @@ test.describe('component kit', () => {
   });
 
   test('tabs follow the reading direction with the arrow keys', async ({ page }) => {
+    test.skip(!servesArabic, 'Arabic is switched off');
     await page.goto('/ar/kit');
     const tabs = page.getByRole('tab');
     await tabs.first().focus();

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales, servesArabic } from './locales';
 const widths = [360, 768, 1440] as const;
 
 test.describe('home', () => {
@@ -20,16 +20,37 @@ test.describe('home', () => {
       "Not found it yet? We'll search for you.",
       'Selling or renting your home?',
       'Find your home in Morocco',
+      'Your next evening by the sea starts here',
     ]);
+  });
+
+  test('loads the hero film even with reduced motion (owner choice)', async ({ page }) => {
+    await page.goto('/en');
+    await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/"]')).toHaveCount(1);
+  });
+
+  test('ends on the sunset band with two ways to start', async ({ page }) => {
+    await page.goto('/en');
+    const band = page.locator('section[aria-labelledby="sunset-title"]');
+    await expect(band.getByRole('link', { name: 'Talk to an advisor' })).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\//,
+    );
+    await band.getByRole('link', { name: 'Browse homes' }).click();
+    await expect(page).toHaveURL(/\/en\/properties$/);
   });
 
   test('is indexable, with canonical, hreflang and JSON-LD', async ({ page }) => {
     await page.goto('/fr');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr$/);
-    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveAttribute(
+    await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute(
       'href',
-      /\/ar$/,
+      /\/fr$/,
+    );
+    // Only the languages the site serves are announced.
+    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(
+      servesArabic ? 1 : 0,
     );
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
       'href',

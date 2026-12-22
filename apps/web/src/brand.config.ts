@@ -137,28 +137,28 @@ export const brand = {
     focusRing: { width: 2, offset: 2 },
   },
 
-  /** Placeholders until the owner provides the real details (see docs/PROJECT.md §9). */
+  /** Demo details (invented, shown to clients as an example): replace with the agency's own. */
   contact: {
     placeholder: true,
-    phone: '+212 5 39 00 00 00',
+    phone: '+212 5 39 94 27 15',
     /** Digits only, country code first (used in wa.me links). */
-    whatsapp: '212600000000',
+    whatsapp: '212661482730',
     /** The same number as people read it. */
-    whatsappDisplay: '+212 6 00 00 00 00',
-    email: 'hello@riva.example',
+    whatsappDisplay: '+212 6 61 48 27 30',
+    email: 'contact@riva-immobilier.ma',
     offices: [
-      { city: 'tangier', street: '00 Boulevard Pasteur', postalCode: '90000' },
-      { city: 'marrakech', street: '00 Avenue Mohammed VI', postalCode: '40000' },
-      { city: 'casablanca', street: '00 Boulevard d’Anfa', postalCode: '20000' },
+      { city: 'tangier', street: '12 Boulevard Pasteur', postalCode: '90000' },
+      { city: 'marrakech', street: '45 Avenue Mohammed VI', postalCode: '40000' },
+      { city: 'casablanca', street: '118 Boulevard d’Anfa', postalCode: '20000' },
     ],
     hours: [
       { days: 'mon-fri', opens: '09:30', closes: '19:00' },
       { days: 'sat', opens: '10:00', closes: '14:00' },
     ],
     social: {
-      instagram: 'https://www.instagram.com/',
-      facebook: 'https://www.facebook.com/',
-      linkedin: 'https://www.linkedin.com/',
+      instagram: 'https://www.instagram.com/riva.immobilier',
+      facebook: 'https://www.facebook.com/riva.immobilier',
+      linkedin: 'https://www.linkedin.com/company/riva-immobilier',
     },
   },
 

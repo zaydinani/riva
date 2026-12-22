@@ -43,7 +43,14 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const messages = pickClientMessages(await getMessages());
 
   return (
-    <html lang={locale} dir={localeDirection(locale)} className={fontClassNames(locale)}>
+    // data-scroll-behavior: Next turns the page's smooth scrolling off while it changes page,
+    // so a new page starts at its very top instead of one header height lower.
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      className={fontClassNames(locale)}
+      data-scroll-behavior="smooth"
+    >
       <head>
         <style dangerouslySetInnerHTML={{ __html: brandCssVariables() }} />
       </head>

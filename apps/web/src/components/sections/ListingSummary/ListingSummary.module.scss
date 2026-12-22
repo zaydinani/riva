@@ -132,10 +132,18 @@
 
 .listingSummaryFactValue {
   @include numbers;
+  display: flex;
+  align-items: center;
+  gap: space(2);
   margin: 0;
   font-size: rem(22px);
   font-weight: 600;
   line-height: 1.1;
+}
+
+.listingSummaryFactIcon {
+  flex: none;
+  color: color(accent);
 }
 
 .listingSummaryFactLabel {

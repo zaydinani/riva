@@ -1,0 +1,183 @@
+@use 'abstracts' as *;
+
+.sunsetCta {
+  @include container;
+  padding-block: space(16) space(4);
+}
+
+// The scene: sky on top, sea along the bottom, the sun between them.
+.sunsetCtaScene {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-block-size: rem(640px);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    to bottom,
+    color(horizon-sky) 0%,
+    color(horizon-sky) 30%,
+    color(horizon-glow) 62%,
+    color(horizon-sun) 78%
+  );
+
+  @include mq(md) {
+    min-block-size: rem(660px);
+  }
+
+  @include mq(lg) {
+    min-block-size: rem(700px);
+  }
+}
+
+.sunsetCtaArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+// Low and to the end side, away from the text.
+.sunsetCtaSun {
+  position: absolute;
+  inset-block-end: 20%;
+  inset-inline-start: 76%;
+  inline-size: clamp(#{rem(96px)}, 15vw, #{rem(200px)});
+  aspect-ratio: 1;
+  border-radius: 50%;
+  // A clear disc with a short warm halo.
+  background: radial-gradient(
+    circle,
+    color(page) 0%,
+    color(page, 0.95) 56%,
+    color(horizon-glow, 0.5) 64%,
+    color(horizon-glow, 0) 72%
+  );
+  translate: -50% 45%;
+
+  @include mq(lg) {
+    inset-inline-start: 72%;
+  }
+
+  @include motion-safe {
+    animation: sunsetCtaSun 14s ease-in-out infinite alternate;
+  }
+}
+
+:global([dir='rtl']) .sunsetCtaSun {
+  translate: 50% 45%;
+}
+
+// Rises a little above the horizon, then sinks half behind the sea.
+@keyframes sunsetCtaSun {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-55%);
+  }
+}
+
+// The sea is drawn after the sun, so the sun sinks behind it.
+.sunsetCtaSea {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 20%;
+  background: color(horizon-sea);
+}
+
+// Light on the water, under the sun.
+.sunsetCtaGlint {
+  position: absolute;
+  inset-inline-start: 76%;
+  block-size: rem(3px);
+  border-radius: 999em;
+  background: color(page, 0.7);
+  translate: -50% 0;
+
+  @include mq(lg) {
+    inset-inline-start: 72%;
+  }
+
+  &:nth-child(1) {
+    inset-block-start: 14%;
+    inline-size: clamp(#{rem(90px)}, 16vw, #{rem(220px)});
+  }
+
+  &:nth-child(2) {
+    inset-block-start: 34%;
+    inline-size: clamp(#{rem(64px)}, 11vw, #{rem(150px)});
+  }
+
+  &:nth-child(3) {
+    inset-block-start: 54%;
+    inline-size: clamp(#{rem(40px)}, 7vw, #{rem(96px)});
+  }
+
+  &:nth-child(4) {
+    inset-block-start: 74%;
+    inline-size: clamp(#{rem(20px)}, 4vw, #{rem(52px)});
+  }
+
+  @include motion-safe {
+    animation: sunsetCtaGlint 3.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 1.8s;
+    }
+  }
+}
+
+:global([dir='rtl']) .sunsetCtaGlint {
+  translate: 50% 0;
+}
+
+@keyframes sunsetCtaGlint {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.sunsetCtaCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(5);
+  max-inline-size: rem(560px);
+  padding: space(8) space(6);
+
+  @include mq(md) {
+    padding: space(12);
+  }
+
+  @include mq(lg) {
+    padding: space(16);
+  }
+}
+
+.sunsetCtaTitle {
+  margin: 0;
+}
+
+.sunsetCtaText {
+  margin: 0;
+  color: color(text);
+  font-size: text-size(lg);
+  line-height: 1.6;
+}
+
+.sunsetCtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  margin-block-start: space(2);
+}

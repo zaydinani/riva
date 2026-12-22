@@ -7,6 +7,8 @@ import type { Locale } from '@/i18n/routing';
 import { localize } from '@/lib/data/listingText';
 import type { Advisor, Listing, ListingDetails } from '@/lib/data/schemas';
 import { formatArea, formatDate, formatMoney, formatNumber } from '@/lib/format';
+import { summaryFactIcons, type SummaryFact } from '@/config/listingIcons';
+import { Icon } from '@/components/ui/Icon';
 import styles from './ListingSummary.module.scss';
 
 type ListingSummaryProps = {
@@ -15,7 +17,7 @@ type ListingSummaryProps = {
   advisor: Advisor;
 };
 
-type Fact = { value: string; label: string };
+type Fact = { icon: SummaryFact; value: string; label: string };
 
 /**
  * The top of a home's page: city, status and reference, the title (the page's H1), the price
@@ -32,19 +34,27 @@ export function ListingSummary({ listing, details, advisor }: ListingSummaryProp
   const months = (count: number) => t('months', { count });
 
   const facts: Fact[] = [];
-  const add = (value: string | undefined, label: string) => {
-    if (value !== undefined) facts.push({ value, label });
+  const add = (icon: SummaryFact, value: string | undefined, label: string) => {
+    if (value !== undefined) facts.push({ icon, value, label });
   };
   let note: string | undefined;
 
   if (listing.mode === 'buy') {
-    add(formatArea(listing.area, locale), t('facts.area'));
-    add(listing.plot ? formatArea(listing.plot, locale) : undefined, t('facts.plot'));
-    add(number(listing.bedrooms), t('facts.bedrooms'));
-    add(number(listing.bathrooms), t('facts.bathrooms'));
-    add(details.sale?.floors ? number(details.sale.floors) : undefined, t('facts.floors'));
+    add('area', formatArea(listing.area, locale), t('facts.area'));
+    add('plot', listing.plot ? formatArea(listing.plot, locale) : undefined, t('facts.plot'));
+    add('bedrooms', number(listing.bedrooms), t('facts.bedrooms'));
+    add('bathrooms', number(listing.bathrooms), t('facts.bathrooms'));
+    add(
+      'floors',
+      details.sale?.floors ? number(details.sale.floors) : undefined,
+      t('facts.floors'),
+    );
     // A year, never grouped ("2015", not "2,015").
-    add(details.sale?.yearBuilt ? String(details.sale.yearBuilt) : undefined, t('facts.built'));
+    add(
+      'built',
+      details.sale?.yearBuilt ? String(details.sale.yearBuilt) : undefined,
+      t('facts.built'),
+    );
     if (listing.price !== null) {
       note = t('summary.perM2', {
         price: formatMoney(Math.round(listing.price / listing.area), locale),
@@ -53,12 +63,20 @@ export function ListingSummary({ listing, details, advisor }: ListingSummaryProp
     }
   } else if (listing.mode === 'rent' && details.rent) {
     const { rent } = details;
-    add(formatArea(listing.area, locale), t('facts.area'));
-    add(number(listing.bedrooms), t('facts.bedrooms'));
-    add(months(rent.depositMonths), t('facts.deposit'));
-    add(rent.charges ? formatMoney(rent.charges, locale) : t('facts.included'), t('facts.charges'));
-    add(months(rent.minLeaseMonths), t('facts.minLease'));
-    add(formatDate(rent.availableFrom, locale, 'medium'), t('facts.availableFrom'));
+    add('area', formatArea(listing.area, locale), t('facts.area'));
+    add('bedrooms', number(listing.bedrooms), t('facts.bedrooms'));
+    add('deposit', months(rent.depositMonths), t('facts.deposit'));
+    add(
+      'charges',
+      rent.charges ? formatMoney(rent.charges, locale) : t('facts.included'),
+      t('facts.charges'),
+    );
+    add('minLease', months(rent.minLeaseMonths), t('facts.minLease'));
+    add(
+      'availableFrom',
+      formatDate(rent.availableFrom, locale, 'medium'),
+      t('facts.availableFrom'),
+    );
     note = rent.charges
       ? t('summary.rentCharges', {
           charges: formatMoney(rent.charges, locale),
@@ -67,17 +85,18 @@ export function ListingSummary({ listing, details, advisor }: ListingSummaryProp
       : t('summary.rentIncluded', { months: months(rent.depositMonths) });
   } else if (listing.mode === 'stay' && details.stay) {
     const pool = details.amenities.find((amenity) => amenity.id === 'pool');
-    add(number(listing.guests ?? 0), t('facts.guests'));
-    add(number(listing.bedrooms), t('facts.bedrooms'));
-    add(number(listing.bathrooms), t('facts.bathrooms'));
-    add(formatArea(listing.area, locale), t('facts.inside'));
+    add('guests', number(listing.guests ?? 0), t('facts.guests'));
+    add('bedrooms', number(listing.bedrooms), t('facts.bedrooms'));
+    add('bathrooms', number(listing.bathrooms), t('facts.bathrooms'));
+    add('inside', formatArea(listing.area, locale), t('facts.inside'));
     if (pool && details.stay.pool) {
       add(
+        'pool',
         t(`facts.${details.stay.pool}`),
         pool.note ? `${t('facts.pool')}, ${localize(pool.note, locale)}` : t('facts.pool'),
       );
     }
-    add(tUnits('nights', { count: details.stay.minNights }), t('facts.minStay'));
+    add('minStay', tUnits('nights', { count: details.stay.minNights }), t('facts.minStay'));
     note = t('summary.stayFor', { count: listing.guests ?? 0 });
   }
 
@@ -121,7 +140,14 @@ export function ListingSummary({ listing, details, advisor }: ListingSummaryProp
         {facts.map((fact) => (
           <div key={fact.label} className={styles.listingSummaryFact}>
             <dt className={styles.listingSummaryFactLabel}>{fact.label}</dt>
-            <dd className={styles.listingSummaryFactValue}>{fact.value}</dd>
+            <dd className={styles.listingSummaryFactValue}>
+              <Icon
+                icon={summaryFactIcons[fact.icon]}
+                size="md"
+                className={styles.listingSummaryFactIcon}
+              />
+              {fact.value}
+            </dd>
           </div>
         ))}
       </dl>

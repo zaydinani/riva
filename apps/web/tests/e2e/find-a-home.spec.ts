@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales } from './locales';
 const widths = [360, 768, 1440] as const;
 
 /** The form treats a request sent within 2 s of the page showing as a bot. */
@@ -42,7 +42,7 @@ test.describe('find me a home', () => {
       'href',
       /\/en\/find-a-home$/,
     );
-    await expect(page.locator('link[hreflang="ar"]')).toHaveAttribute('href', /\/ar\/find-a-home$/);
+    await expect(page.locator('link[hreflang="fr"]')).toHaveAttribute('href', /\/fr\/find-a-home$/);
     await expect(page.getByText('Step 1 of 4 · What')).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Your name' })).toBeHidden();
   });

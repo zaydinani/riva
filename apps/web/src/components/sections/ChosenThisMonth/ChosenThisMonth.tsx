@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { FloorPlan } from '@/components/ui/FloorPlan';
+import { floorPlanFor } from '@/lib/floorPlan/layout';
 import { emphasis } from '@/components/ui/Heading';
 import { Icon } from '@/components/ui/Icon';
 import { Price } from '@/components/ui/Price';
@@ -119,10 +120,13 @@ export function ChosenThisMonth({ listings }: ChosenThisMonthProps) {
           </div>
           {home.floorPlans.length > 0 && (
             <ul className={styles.chosenPlans}>
-              {home.floorPlans.map((plan) => (
+              {home.floorPlans.map((plan, index) => (
                 <li key={plan.level} className={styles.chosenPlan}>
                   <div className={styles.chosenPlanFrame}>
-                    <FloorPlan label={t('plan', { name: tLevels(plan.level) })} />
+                    <FloorPlan
+                      label={t('plan', { name: tLevels(plan.level) })}
+                      plan={floorPlanFor(home, index)}
+                    />
                   </div>
                   <span className={styles.chosenPlanName} aria-hidden="true">
                     {tLevels(plan.level)}

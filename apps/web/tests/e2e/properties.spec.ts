@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales, servesArabic } from './locales';
 const widths = [360, 768, 1440] as const;
 
 test.describe('properties', () => {
@@ -66,9 +66,11 @@ test.describe('properties', () => {
   test('pages read from the URL keep their language, and a bare path gets one', async ({
     page,
   }) => {
-    await page.goto('/ar/properties?mode=buy');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/Homes/);
+    if (servesArabic) {
+      await page.goto('/ar/properties?mode=buy');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+      await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(/Homes/);
+    }
     await page.goto('/fr/properties?beds=2');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Biens au Maroc');
     const response = await page.request.get('/properties?mode=rent', { maxRedirects: 0 });

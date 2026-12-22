@@ -3,9 +3,10 @@
 // Site-wide motion: the first screen's entrance and the scroll-in of everything below it.
 // Only transform-family properties and opacity move. Reduced motion: nothing here applies.
 
-@keyframes riva-rise {
+// Rise without the fade, for the first screen: text or a photo at opacity 0 does not count as
+// painted, so a fade would push back the page's largest paint (Lighthouse LCP).
+@keyframes riva-slide {
   from {
-    opacity: 0;
     translate: 0 var(--reveal-distance);
   }
 }
@@ -29,7 +30,8 @@
     animation: riva-drop var(--duration-slow) var(--ease-out) both;
   }
 
-  // First section of every page: its parts rise one after the other on load (CSS only, so it
+  // First section of every page: its parts rise one after the other on load, visible from the
+  // first frame (no fade, see riva-slide; CSS only, so it
   // also works before the page's JavaScript has run). When the section wraps everything in one
   // container, that container's children move instead. Decorative layers (aria-hidden) stay
   // put; a section with its own entrance says so with `data-entrance`.
@@ -37,7 +39,7 @@
 
   #{$first} > :not(:only-child):not([aria-hidden='true']),
   #{$first} > :only-child > :not([aria-hidden='true']) {
-    animation: riva-rise var(--duration-reveal) var(--ease-out) both;
+    animation: riva-slide var(--duration-reveal) var(--ease-out) both;
   }
 
   @for $i from 2 through 6 {

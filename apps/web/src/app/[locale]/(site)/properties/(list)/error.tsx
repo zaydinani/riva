@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { emphasis } from '@/components/ui/Heading';
-import styles from './loading.module.scss';
+import styles from './error.module.scss';
 
 type PropertiesErrorProps = { error: Error & { digest?: string }; reset: () => void };
 
@@ -12,7 +12,7 @@ type PropertiesErrorProps = { error: Error & { digest?: string }; reset: () => v
 export default function PropertiesError({ reset }: PropertiesErrorProps) {
   const t = useTranslations('properties.error');
   return (
-    <div className={styles.propertiesLoading}>
+    <div className={styles.propertiesError}>
       <EmptyState
         headingLevel="h2"
         title={t.rich('title', { em: emphasis })}

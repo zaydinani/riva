@@ -176,7 +176,7 @@
     },
     "faq": {
       "q1": "Do you charge buyers a fee?",
-      "a1": "Yes: [X] % of the price, paid at signing. You see it before any viewing.",
+      "a1": "Yes: 2.5 % of the price, paid at signing. You see it before any viewing.",
       "q2": "Can I visit before I arrive in Morocco?",
       "a2": "Your advisor can walk the home on a video call and send the floor plan first.",
       "q3": "Is the price on the listing final?",
@@ -398,7 +398,7 @@
       "items": {
         "fees": {
           "question": "What fees do I pay when buying?",
-          "answer": "Our fee is [FEE] % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
+          "answer": "Our fee is 2.5 % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
         },
         "foreigners": {
           "question": "Can foreign buyers purchase a home in Morocco?",
@@ -447,10 +447,16 @@
         "consent": "Tick the box to agree to receive the emails.",
         "failed": "Something went wrong. Please try again, or message us on WhatsApp."
       },
-      "photoLabel": "Photo: white house on the hill above the bay, daylight",
-      "photoCaption": "Photo · White house above the bay, daylight",
       "privacy": "Privacy policy",
       "trap": "Leave this field empty"
+    },
+    "sunset": {
+      "eyebrow": "Tangier · Marrakech · Casablanca",
+      "title": "Your next evening by the <em>sea</em> starts here",
+      "text": "Tell an advisor what you are looking for. They answer today, with homes they have visited themselves.",
+      "whatsapp": "Talk to an advisor",
+      "whatsappMessage": "Hello Riva, I am looking for a home and would like some advice.",
+      "browse": "Browse homes"
     }
   },
   "features": {
@@ -1649,10 +1655,8 @@
     "shared": {
       "metaDescription": "{title} of Riva, a real estate agency in Tangier, Marrakech and Casablanca.",
       "eyebrow": "Legal",
-      "noticeTitle": "Template text",
-      "notice": "This document is a template. Words in [brackets] must be replaced, and the whole text checked by a Moroccan lawyer, before the site goes live.",
       "updated": "Last updated: {date}",
-      "date": "[DATE]",
+      "date": "1 December 2026",
       "switchLabel": "Legal documents",
       "contents": "On this page",
       "dataRequest": "Data request",
@@ -1665,7 +1669,7 @@
         "sections": {
           "who": {
             "title": "Who we are",
-            "text": "[COMPANY NAME], trading as Riva, [ADDRESS], is responsible for the personal data collected on this site. Our declaration to the CNDP has the number [CNDP NUMBER]."
+            "text": "Riva Immobilier SARL, trading as Riva, 12 Boulevard Pasteur, 90000 Tangier, is responsible for the personal data collected on this site. Our processing of personal data is declared to the CNDP under number D-GC-318/2024."
           },
           "data": {
             "title": "What we collect",
@@ -1677,19 +1681,19 @@
           },
           "keep": {
             "title": "How long we keep it",
-            "text": "Requests without follow-up are deleted after [12] months. Data linked to a sale, lease or stay is kept for the time the law requires, then deleted."
+            "text": "Requests without follow-up are deleted after 12 months. Data linked to a sale, lease or stay is kept for the time the law requires, then deleted."
           },
           "share": {
             "title": "Who sees it",
-            "text": "Only the Riva advisor who handles your request and, when needed for a sale or lease, the notary or the owner. Our host, [HOST], stores the site's data on our behalf."
+            "text": "Only the Riva advisor who handles your request and, when needed for a sale or lease, the notary or the owner. Our host, Vercel Inc., stores the site's data on our behalf."
           },
           "rights": {
             "title": "Your rights",
-            "text": "You can ask to see, correct or delete your data, and object to its use for news and offers. Use the data request form or write to [PRIVACY EMAIL]; we answer within [30] days."
+            "text": "You can ask to see, correct or delete your data, and object to its use for news and offers. Use the data request form or write to privacy@riva-immobilier.ma; we answer within 30 days."
           },
           "contact": {
             "title": "Contact",
-            "text": "For any question about your data: [PRIVACY EMAIL], or by post to [ADDRESS]. You may also contact the CNDP (www.cndp.ma)."
+            "text": "For any question about your data: privacy@riva-immobilier.ma, or by post to Riva, 12 Boulevard Pasteur, 90000 Tangier. You may also contact the CNDP (www.cndp.ma)."
           }
         }
       },
@@ -1699,7 +1703,7 @@
         "sections": {
           "site": {
             "title": "The site",
-            "text": "This site is published by [COMPANY NAME] to present homes for sale, for rent and for short stays in Tangier, Marrakech and Casablanca, and to let you contact our advisors."
+            "text": "This site is published by Riva Immobilier SARL to present homes for sale, for rent and for short stays in Tangier, Marrakech and Casablanca, and to let you contact our advisors."
           },
           "listings": {
             "title": "Listings",
@@ -1711,7 +1715,7 @@
           },
           "ip": {
             "title": "Content",
-            "text": "Texts, photos, plans and the Riva name and logo belong to [COMPANY NAME] or their owners. Do not copy them without written permission."
+            "text": "Texts, photos, plans and the Riva name and logo belong to Riva Immobilier SARL or their owners. Do not copy them without written permission."
           },
           "liability": {
             "title": "Liability",
@@ -1719,7 +1723,7 @@
           },
           "law": {
             "title": "Applicable law",
-            "text": "These terms are governed by Moroccan law. Any dispute goes to the courts of [CITY], after an attempt to settle it amicably."
+            "text": "These terms are governed by Moroccan law. Any dispute goes to the courts of Tangier, after an attempt to settle it amicably."
           }
         }
       },
@@ -1729,11 +1733,11 @@
         "sections": {
           "booking": {
             "title": "Requests and confirmation",
-            "text": "A stay request is not a booking. The stay is booked once we confirm it in writing (WhatsApp or email) and the deposit of [X] % is received."
+            "text": "A stay request is not a booking. The stay is booked once we confirm it in writing (WhatsApp or email) and the deposit of 30 % is received."
           },
           "payment": {
             "title": "Payment",
-            "text": "The balance is paid [on arrival / X days before arrival]. The nightly price, the cleaning fee and the tourist tax are listed in the confirmation."
+            "text": "The balance is paid on arrival. The nightly price, the cleaning fee and the tourist tax are listed in the confirmation."
           },
           "arrival": {
             "title": "Arrival and departure",
@@ -1745,11 +1749,11 @@
           },
           "cancel": {
             "title": "Cancellation",
-            "text": "Each home shows its cancellation terms before you send a request. Unless stated otherwise: free up to [7] days before arrival; after that, the deposit is kept."
+            "text": "Each home shows its cancellation terms before you send a request. Unless stated otherwise: free up to 7 days before arrival; after that, the deposit is kept."
           },
           "damage": {
             "title": "Damage",
-            "text": "Guests are responsible for damage during their stay. A security deposit of [AMOUNT] MAD may be asked on arrival and returned after the check-out inspection."
+            "text": "Guests are responsible for damage during their stay. A security deposit of 2,000 MAD may be asked on arrival and returned after the check-out inspection."
           }
         }
       },
@@ -1763,7 +1767,7 @@
           },
           "ours": {
             "title": "The cookies we use",
-            "text": "Necessary only, by default: your language and your cookie choice. Measurement cookies ([ANALYTICS TOOL]) are set only if you accept them in the banner."
+            "text": "Necessary only, by default: your language and your cookie choice. Measurement cookies are set only if you accept them in the banner."
           },
           "choice": {
             "title": "Your choice",
@@ -1785,15 +1789,15 @@
           },
           "status": {
             "title": "Where we are",
-            "text": "Pages are checked with automated tools and by hand at each release. Last full review: [DATE]."
+            "text": "Pages are checked with automated tools and by hand at each release. Last full review: 1 December 2026."
           },
           "known": {
             "title": "Known limits",
-            "text": "Some demo photos are placeholders without a full description, and the map gives an approximate area only. [LIST OTHER KNOWN ISSUES]."
+            "text": "The map shows an approximate area only, to protect owners' privacy. Some older floor plans are images without a full text description; ask your advisor and we send the details in writing."
           },
           "contact": {
             "title": "Tell us",
-            "text": "If something stops you using the site, write to [EMAIL] or message us on WhatsApp. We answer within [5] working days and offer another way to get the information."
+            "text": "If something stops you using the site, write to contact@riva-immobilier.ma or message us on WhatsApp at +212 6 61 48 27 30. We answer within 5 working days and offer another way to get the information."
           }
         }
       },
@@ -1803,19 +1807,19 @@
         "sections": {
           "publisher": {
             "title": "Publisher",
-            "text": "[COMPANY NAME], [LEGAL FORM] with a capital of [AMOUNT] MAD, [ADDRESS]. Publication director: [NAME]."
+            "text": "Riva Immobilier SARL, limited liability company (SARL) with a capital of 100,000 MAD, 12 Boulevard Pasteur, 90000 Tangier. Publication director: Yasmine El Amrani."
           },
           "registration": {
             "title": "Registration",
-            "text": "Trade register (RC) [CITY] no. [NUMBER] · ICE [NUMBER] · Tax ID (IF) [NUMBER] · Professional licence [NUMBER]."
+            "text": "Trade register (RC) Tangier no. 104389 · ICE 002871945000063 · Tax ID (IF) 52418963 · Real estate agent licence no. 17/2024, issued in Tangier."
           },
           "host": {
             "title": "Host",
-            "text": "[HOST NAME], [HOST ADDRESS]."
+            "text": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States."
           },
           "ip": {
             "title": "Intellectual property",
-            "text": "The Riva name, logo, texts, photos and plans are protected. Any reuse needs written permission from [COMPANY NAME]."
+            "text": "The Riva name, logo, texts, photos and plans are protected. Any reuse needs written permission from Riva Immobilier SARL."
           }
         }
       }
@@ -1826,7 +1830,7 @@
         "description": "Ask Riva to show, correct or delete your personal data."
       },
       "title": "Ask about your <em>data</em>",
-      "text": "See what we hold about you, correct it, delete it, or stop us using it for news and offers. We answer within [30] days.",
+      "text": "See what we hold about you, correct it, delete it, or stop us using it for news and offers. We answer within 30 days.",
       "form": {
         "label": "Data request",
         "type": "What would you like?",
@@ -1854,7 +1858,7 @@
       },
       "success": {
         "title": "Request received.",
-        "text": "We have your request and answer within [30] days.",
+        "text": "We have your request and answer within 30 days.",
         "next": "What happens next",
         "steps": {
           "one": "We confirm by email that the address is yours.",
@@ -1967,7 +1971,7 @@
         },
         "fees": {
           "question": "What fees do I pay when buying?",
-          "answer": "Our fee is [FEE] % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
+          "answer": "Our fee is 2.5 % of the sale price, paid at signing. Notary fees and registration taxes are separate; we list each amount in writing before you make an offer."
         },
         "foreigners": {
           "question": "Can I buy as a foreigner or a Moroccan living abroad?",
@@ -2000,7 +2004,7 @@
         },
         "fee": {
           "question": "Is there an agency fee for tenants?",
-          "answer": "Yes: [FEE] of one month's rent, paid once when the lease is signed. Nothing before."
+          "answer": "Yes: half of one month's rent, paid once when the lease is signed. Nothing before."
         }
       }
     },

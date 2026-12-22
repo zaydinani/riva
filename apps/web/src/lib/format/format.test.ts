@@ -40,13 +40,25 @@ describe('formatNumber and formatArea', () => {
 });
 
 describe('formatDate and formatTime', () => {
-  // 23:30 UTC on 31 Dec is already 1 January in Casablanca (UTC+1).
-  const newYearInCasablanca = '2026-12-31T23:30:00Z';
+  // Morocco's offset comes from the time zone data, which has changed between releases (UTC+1
+  // most of the year in older data, UTC+0 in tz 2026 data). The expected day and time are read
+  // from that same data, so the test checks the zone is applied, whatever offset it holds.
+  const newYearsEve = '2026-12-31T23:30:00Z';
+  const inZone = (timeZone: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('en-GB', { timeZone, ...options }).format(new Date(newYearsEve));
 
   it('shows dates in the Casablanca time zone', () => {
-    expect(formatDate(newYearInCasablanca, 'en')).toBe('1 January 2027');
-    expect(formatDate(newYearInCasablanca, 'fr')).toBe('1 janvier 2027');
-    expect(formatTime(newYearInCasablanca, 'en')).toBe('00:30');
+    const day = inZone('Africa/Casablanca', { day: 'numeric', month: 'long', year: 'numeric' });
+    expect(formatDate(newYearsEve, 'en')).toBe(day);
+    expect(['31 December 2026', '1 January 2027']).toContain(day);
+    expect(formatDate(newYearsEve, 'fr')).toBe(
+      day === '1 January 2027' ? '1 janvier 2027' : '31 décembre 2026',
+    );
+    expect(formatTime(newYearsEve, 'en')).toBe(
+      inZone('Africa/Casablanca', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    );
+    // Tokyo is already on 1 January at 08:30: a date shown there would not match.
+    expect(formatTime(newYearsEve, 'en')).not.toBe('08:30');
   });
 
   it('has short and month styles', () => {

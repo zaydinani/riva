@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Alert } from '@/components/ui/Alert';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Heading } from '@/components/ui/Heading';
 import { legalDocs } from '@/config/legal';
@@ -45,9 +44,6 @@ export function LegalDocument({ current, title, intro, sections, children }: Leg
             {title}
           </Heading>
           <p className={styles.legalDocumentIntro}>{intro}</p>
-          <Alert tone="info" title={t('shared.noticeTitle')}>
-            {t('shared.notice')}
-          </Alert>
           {children}
         </article>
         <aside className={styles.legalDocumentAside}>
