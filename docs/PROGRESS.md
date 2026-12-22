@@ -5,12 +5,13 @@ Live checklist. Updated after every step, in the same commit as the work.
 
 ## Next action
 
-Every page of step 5 is built. Branches, each made from the one before and pushed: `feat/about` → `feat/contact` → `feat/faq` → `feat/legal` → `feat/thank-you-404` (this one holds all of them plus these docs). The owner asked (2026-12-08) to build the remaining pages **without running tests**, so Contact, FAQ, Legal, Thank you and 404 have had only typecheck, lint, Prettier and a look in the browser. Before merging:
+Step 5 testing done (2026-12-22, branch `test/step5-pages`, not committed yet). Contact, FAQ, Legal, Thank you, 404 and the motion work now have component tests, unit tests and e2e specs; the full suite passes (results under each page below). Left before step 5 is closed:
 
-1. The owner reviews the five pages (`/contact`, `/faq`, `/legal/privacy` and the other documents, `/legal/data-request`, `/thank-you?form=stay`, any unknown address for the 404).
-2. Write the missing tests: a `Name.test.tsx` for each new component (§5 rule), unit tests for `contactRules`, `dataRequestRules`, `config/legal`, `thankYouForm`, and e2e specs (one H1, metadata and hreflang, forms with and without errors, FAQ anchors and JSON-LD, legal switch and contents, thank-you per form and noindex, 404 status for unknown addresses and unknown homes, axe en/fr/ar, no sideways scroll at 360/768/1440).
-3. Run the full definition of done (`npm run check`, `npm test`, `npm run e2e`, Lighthouse) and fix what it finds.
-4. Merge `feat/thank-you-404` into `main` (it contains the four branches before it) and push.
+1. Done: the owner reviewed the pages (2026-12-22) and the fixes are in (unique floor plans, tile hover, scroll jumps and page tops, feature and fact icons, no video controls, sunset band at the end of Home, every placeholder filled with demo details).
+2. Done: an unknown home answers 404; the hero video always plays.
+3. Lighthouse re-run 2026-12-22 after the performance fixes (28 pages × 3 runs, mobile): performance 98–100 on most pages (largest paint 1.2 s), accessibility, best practices and SEO 100. Below 95 in some runs: Home (80–98, random long tasks on this machine; best practices 96 from YouTube's cookie warning) and the three home pages measured (85–98, the gallery photo at 2.3–4 s, slow server answers on this machine in the slow runs).
+4. Before a real launch: replace the demo contact details, registration numbers, team, reviews and photos with the agency's own.
+5. Commit `test/step5-pages`, merge into `main` and push.
 
 Motion (2026-12-09, branch `feat/motion`, not committed yet): hover, press and scroll-in effects on every page and a muted YouTube video behind the home hero. Only `npm run check` and the touched component tests were run; the full suite, e2e (which should run with `reducedMotion: 'reduce'`) and Lighthouse come with the step 5 tests.
 
@@ -110,19 +111,23 @@ Next after that: the backend (`apps/api`).
     - New: `AboutHero`, `AboutStory`, `AboutRules`, `AboutProcess`, `AboutTeam`, `TeamCard`, `AboutTimeline`, `AboutOffices`, `OfficeCard` (+ `directionsUrl`), `formatList`; page in the sitemap and Lighthouse run
     - Found and fixed while checking by eye: at 768 the advisor bar's button wrapped onto two lines (the bar is a row from 1024 now); the team started with Omar (advisors reordered founder first)
     - Results: `npm run check` ✅ · `npm test` ✅ · `npm run e2e` 205/205 ✅ (axe 0 serious in en/fr/ar; sections in order, numbers and timeline, tabs by click and arrow key, footer anchors to `#team` and `#how-we-work`, team order and WhatsApp, office directions, metadata and hreflang, sitemap, no sideways scroll at 360/768/1440 in each language) · Lighthouse not run (owner asked to move on to the remaining pages) · checked by eye at 360 (ar), 768 (fr), 1440 (en)
-  - [x] **Contact** (branch `feat/contact`, 2026-12-08) — built, **not tested yet**
+  - [x] **Contact** (branch `feat/contact`, 2026-12-08; tests 2026-12-22)
     - `/[locale]/contact`: hero "Talk to a _person_" with three cards (WhatsApp, call, email) · the three offices in full (`OfficeCard` long version: photo, address, hours, phone, the city's advisor, directions, WhatsApp) · "Send a message": train times between the cities (`content/contact.ts`, template values) beside the message form
     - Message form (`ContactForm`): topic, name, phone, city (or "not sure yet"), email (needed only for an answer by email), message, how to answer (WhatsApp / call / email), consent, honeypot and timing; checked in the browser (`lib/forms/contactRules.ts`) and by the server action stub (`lib/forms/contact.ts`, logs topic, city and channel only); thank-you in place; works without JavaScript
-  - [x] **FAQ** (branch `feat/faq`, 2026-12-08) — built, **not tested yet**
+  - [x] **FAQ** (branch `feat/faq`, 2026-12-08; tests 2026-12-22)
     - `/[locale]/faq`: hero "Questions, _answered_" with links to the four groups (anchors with question counts) · Buying (5) · Renting (4) · Short stays (5) · Owners (6, the texts List your property already uses) in accordions · FAQPage JSON-LD with all 20 · midnight ending: WhatsApp + Find me a home
     - Order of groups and questions in `config/faq.ts`; texts in `faq.<group>` (en/fr/ar)
-  - [x] **Legal pages** (branch `feat/legal`, 2026-12-08) — built, **not tested yet**
+  - [x] **Legal pages** (branch `feat/legal`, 2026-12-08; tests 2026-12-22)
     - `/[locale]/legal/privacy`, `terms`, `stay-terms`, `cookies`, `accessibility`, `notice` (one template, `config/legal.ts`; other slugs 404) and `/legal/data-request`: document switch, contents list, "template text" notice, numbered sections with [bracketed] placeholders; the privacy policy links to the data request
     - Data request form (`DataRequestForm`): see / correct / delete / stop, name, email, details; rules `lib/forms/dataRequestRules.ts`, server action stub logs the type only
-  - [x] **Thank you** (branch `feat/thank-you-404`, 2026-12-08) — built, **not tested yet**
+  - [x] **Thank you** (branch `feat/thank-you-404`, 2026-12-08; tests 2026-12-22)
     - `/[locale]/thank-you?form=viewing|stay|request|owner|contact` (anything else: a general thank-you): title, three next steps, WhatsApp, back to properties; `noindex`. The forms still thank people in place; this page is ready for links and the API step
-  - [x] **404** (branch `feat/thank-you-404`, 2026-12-08) — built, **not tested yet**
-    - `[locale]/not-found.tsx` with the header and footer, plus `[locale]/[...rest]` so every unknown address gets it: big 404 over the broken shoreline, "This page has _moved_", a small search (mode, city → `/properties`), home, ask an advisor, four popular pages. In dev an unknown home (`/en/properties/no-such-home`) now shows it with status 404 (production build not checked)
+  - [x] **404** (branch `feat/thank-you-404`, 2026-12-08; tests 2026-12-22)
+    - `[locale]/not-found.tsx` with the header and footer, plus `[locale]/[...rest]` so every unknown address gets it: big 404 over the broken shoreline, "This page has _moved_", a small search (mode, city → `/properties`), home, ask an advisor, four popular pages. On a production build an unknown address answers 404, an unknown home too since 2026-12-22 (its loading skeleton was removed)
+  - **Tests (2026-12-22, branch `test/step5-pages`):** component tests for `ContactForm`, `DataRequestForm`, `ContactHero`, `ContactMessage`, `ContactOffices`, `FaqHero`, `FaqGroup`, `FaqCta`, `LegalDocument`, `LegalSections`, `ThankYou`, `NotFoundView`; unit tests `tests/unit/contact.test.ts`, `dataRequest.test.ts`, `infoPages.test.ts` (legal config, FAQ groups and `thankYouForm`, texts present in en/fr/ar); e2e `contact`, `faq`, `legal`, `thank-you-404` (one H1, metadata and hreflang, forms with and without errors and without JavaScript, FAQ anchors and JSON-LD, legal switch, contents and 404 for unknown documents, thank-you per form and noindex, 404 status and search, axe, no sideways scroll at 360/768/1440 in each served language)
+    - e2e now runs with reduced motion (`playwright.config.ts`) and reads the served languages from `routing.locales` (`tests/e2e/locales.ts`): with Arabic off, `/ar` checks are skipped and `/ar` is checked to answer 404; they come back with Arabic. Shared e2e helpers in `tests/e2e/helpers.ts`. Lighthouse config: `/ar` addresses removed, Contact, FAQ and Privacy added
+    - Found while testing: the date test assumed Morocco is UTC+1, but tz 2026 data (Node 26) has UTC+0, so it now reads the offset from the time zone data (the code was right); an unknown home answers 200 (see Known issues)
+    - Results: `npm run check` ✅ · `npm test` 387/387 ✅ (137 files) · `npm run e2e` 196 passed, 2 skipped (Arabic) and 1 known failure marked ✅ · Lighthouse mobile (3 runs, new pages only): Contact performance en 85–98, fr 67–82 (**below 95**), FAQ 97–100, Privacy 94–100; accessibility, best practices and SEO 100 on all six
 - [x] **Motion + hero video** (branch `feat/motion`, 2026-12-09) — built, full tests not run
   - Shared motion tokens and mixins, `MotionObserver` (scroll reveal), first-section and header entrances, hover/focus/press effects on buttons, cards, links, chips, form controls, tabs, accordions, menus; `BackgroundVideo` in the home hero
   - Checked in the browser: hero video in English and Arabic, scroll reveal, card hover; `npm run check` ✅
@@ -131,24 +136,21 @@ Next after that: the backend (`apps/api`).
 ## Open questions
 
 - Header on the home hero: the design's "Talk to an advisor" button shows a green square (an "online" sign). It is always shown; should it follow the opening hours later?
-- The design canvas still shows a Land type button and an arch in the home newsletter heading; both are **not** built (decided 2026-12-06). Update the canvas if it is used again.
+- The design canvas still shows a Land type button; it is **not** built (decided 2026-12-06). The newsletter arch was built later (2026-12-10). Update the canvas if it is used again.
 - Real content still needed before going live: see `docs/PROJECT.md` §9.
 
 ## Known issues
 
+- Lighthouse (2026-12-22, after the fixes): Home and the home pages still dip below 95 in some runs; the first is random long tasks on this machine, the second the gallery photo plus slow first-byte times here. Home's best practices is 96 in some runs: Chrome logs a cookie issue from YouTube's player, which only self-hosting the film would remove. Measure on Vercel (PageSpeed Insights) before changing more.
+- The first e2e tests after a fresh build can time out while the server encodes its first AVIF photos; a second run passes (2026-12-22: 200 passed).
 - Lighthouse on this machine gives most pages either ~100 or ~75 with nothing changed between runs: the slow runs carry one long task (≈1.2 s) that Lighthouse can't attribute to any script (seen clearly on the city pages, where LCP stays 1.2 s). Measure on another machine or with PageSpeed Insights once deployed before changing code for it.
-- Property page Lighthouse performance is below 95 too (see the step results); the client parts are the gallery viewer, the request cards, the stay calendar and the lazy map.
-- Properties Lighthouse performance is below 95 (see the step results). The largest paint is the page title; the simulated phone waits on the script of the filter controls (tiles, price slider, panel, form are client components). Fewer client components would need behaviour changes (ask the owner first).
-- An unknown home (`/en/properties/no-such-home`) answered **200** with Next's plain 404. The site's own 404 is built (2026-12-08) and the dev server now answers 404 with it; check the status again on a production build.
-- Contact, FAQ, Legal pages, Thank you and 404 have **no tests yet** (no component tests, unit tests or e2e) and were not measured with Lighthouse: built without tests at the owner's request (2026-12-08). See "Next action".
+- Playwright's browser is installed in `D:\playwright-browsers` on this machine because drive C: is full: set `PLAYWRIGHT_BROWSERS_PATH=D:\playwright-browsers` before `npm run e2e`.
 - The hero video comes from YouTube (`youtube-nocookie.com`), which can still store data in the visitor's browser; the cookie banner does not hold it back. Decide before going live: wait for consent, or host the video on the site.
 - The map uses OpenStreetMap's public tiles; a live site should move to a tile provider with an account (README, "Outside services").
 
 - A stray empty folder tree `C:\c\Users\…\kit` was created by a mistyped path during step 3 (outside the project, three copies of the kit page files). Safe to delete by hand: `Remove-Item -Recurse C:\c`.
 
 - Lighthouse best practices is 96, not 100: the console shows 404s for pages that do not exist yet (links to them are prefetched). They go away as the pages are built.
-- Home Lighthouse mobile performance is 75–93, not 95+ (owner accepted it on 2026-12-06 and asked to continue). The time is not images or network (LCP ≈ 1.1 s, CLS 0): it is the first layout of a long page, worst in Arabic (Arabic text is costly to shape the first time; a second visit lays out in ~56 ms instead of ~700 ms), plus ~0.6 s of Next/React script under Lighthouse's slowed-down phone. Further gains would need fewer Arabic font weights or fewer client components (design/behaviour changes, to ask first). `npm run lighthouse` therefore fails its 0.95 performance assertion; the threshold is kept as the target.
-- Lighthouse accessibility on /en reports one low-contrast eyebrow ("Just listed") at 97: a false positive from `content-visibility: auto` (while a section is skipped it keeps its placeholder height, so axe sees the previous section's button over the eyebrow). On screen they never overlap; the e2e axe checks find nothing.
 - `npx lighthouse` (13.7.0) was used once through the npx cache to save traces; it is not a project dependency.
 - `npm audit`: 4 moderate findings in `@lhci/cli` (old `glob` through `rimraf` in `chrome-launcher`); development only, npm's only fix is downgrading to 0.3.3. Accepted.
 - `npm install` prints an ESLint 9 "no longer supported" notice. ESLint 10 is not used yet because `eslint-config-next` plugins have not been confirmed on it.

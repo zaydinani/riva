@@ -39,6 +39,8 @@ import { VisuallyHidden } from '@/components/ui/VisuallyHidden';
 import type { Locale } from '@/i18n/routing';
 import { KitChoices } from './KitChoices';
 import styles from './page.module.scss';
+import { brand } from '@/brand.config';
+import { whatsappUrl } from '@/lib/contact/whatsapp';
 
 type KitPageProps = { params: Promise<{ locale: Locale }> };
 
@@ -88,7 +90,7 @@ export default async function KitPage({ params }: KitPageProps) {
           </Button>
           <Button
             variant="outline"
-            href="https://wa.me/212600000000"
+            href={whatsappUrl(brand.contact.whatsapp)}
             iconStart={<Icon icon={MessageCircle} size="sm" />}
           >
             {t('button.whatsapp')}

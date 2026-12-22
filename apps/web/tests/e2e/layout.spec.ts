@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales, servesArabic } from './locales';
 const widths = [360, 768, 1440] as const;
 
 async function seriousAxeIssues(page: Page) {
@@ -55,10 +55,12 @@ test.describe('site frame', () => {
       .click();
     await expect(page).toHaveURL(/\/fr\/kit$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-    await page
-      .getByRole('contentinfo')
-      .getByRole('link', { name: /العربية/ })
-      .click();
+    const arabic = page.getByRole('contentinfo').getByRole('link', { name: /العربية/ });
+    if (!servesArabic) {
+      await expect(arabic).toHaveCount(0);
+      return;
+    }
+    await arabic.click();
     await expect(page).toHaveURL(/\/ar\/kit$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });
@@ -110,10 +112,11 @@ test.describe('site frame', () => {
 
   test('the WhatsApp button sits on the end side in both directions', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 900 });
-    for (const [locale, side] of [
+    const sides = [
       ['en', 'right'],
       ['ar', 'left'],
-    ] as const) {
+    ] as const;
+    for (const [locale, side] of sides.filter(([locale]) => locale !== 'ar' || servesArabic)) {
       await page.goto(`/${locale}`);
       const box = await page
         .getByRole('link', {
@@ -165,5 +168,25 @@ test.describe('cookie notice', () => {
     await page.reload();
     await expect(page.locator('main')).toBeVisible();
     await expect(page.getByRole('region', { name: 'Cookies' })).toBeHidden();
+  });
+});
+
+test.describe('page changes with smooth scrolling', () => {
+  // Smooth scrolling is only on without reduced motion: the case visitors see.
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('a link clicked at the bottom of a page opens the next page at its very top', async ({
+    page,
+  }) => {
+    await page.goto('/en/about');
+    for (const path of ['/en/faq', '/en/cities/tangier', '/en/legal/privacy', '/en/about']) {
+      await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight }));
+      await page.locator(`footer a[href="${path}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.locator('h1')).toBeVisible();
+      // Let any scroll finish, then the page must be at 0, not one header height lower.
+      await page.waitForTimeout(1500);
+      expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+    }
   });
 });

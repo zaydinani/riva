@@ -15,6 +15,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
+    // Scroll reveals and entrances would otherwise race the checks; visitors who ask for less
+    // motion get the same finished page.
+    contextOptions: { reducedMotion: 'reduce' },
     // Visitors who already answered the cookie notice, so it never covers what a test clicks.
     // The cookie notice tests start from an empty storage instead (tests/e2e/layout.spec.ts).
     storageState: {

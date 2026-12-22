@@ -2,6 +2,20 @@
 
 Every decision with what, why and when. Newest first within each date. Earlier planning decisions are also logged at the end of each file in `roadmap/`.
 
+## 2026-12-22
+
+| What                                                                                                                                 | Why                                                                                                                                                      | When              |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `data-scroll-behavior="smooth"` on `<html>`, so Next turns smooth scrolling off while it changes page.                               | Pages opened one header height low, the header hiding the title (owner report).                                                                          | owner, 2026-12-22 |
+| No `content-visibility: auto` on page sections or the footer.                                                                        | Its guessed section heights made the page jump while scrolling and land short of the top (owner report). Re-measure Home on Lighthouse.                  | owner, 2026-12-22 |
+| Floor plans are drawn from each home's data with a seeded layout (`lib/floorPlan/layout.ts`), not one fixed drawing.                 | Owner: every home showed the same blueprint.                                                                                                             | owner, 2026-12-22 |
+| Hero video shows only while YouTube reports it playing; no controls are ever visible.                                                | Owner asked to remove the play / pause button.                                                                                                           | owner, 2026-12-22 |
+| The home page ends on a drawn sunset band with a call to action instead of a photo.                                                  | Owner asked for the newsletter's rising and sinking sun, with text and a call to action.                                                                 | owner, 2026-12-22 |
+| Demo content is complete, with invented contact details and registration numbers (Riva Immobilier SARL, Tangier, host Vercel).       | Owner: "fill everything, even if fake", to show the site to clients. Replace with the agency's own before a real launch.                                 | owner, 2026-12-22 |
+| The hero video plays for every visitor, reduced motion and saved data included.                                                      | Owner: the video should always be working.                                                                                                               | owner, 2026-12-22 |
+| No loading skeletons on the homes list or a home's page; the list's page and error page sit in `properties/(list)/`.                 | A skeleton above a page makes an unknown home answer 200 instead of 404, and streaming the list's skeleton first delayed its largest paint by about 2 s. | owner, 2026-12-22 |
+| The first screen's entrance rises without fading; count-ups on the first screen don't count; the hero video mounts 1.5 s after load. | Lighthouse: a fade or a changing number on the first screen delays the largest paint (2.5–5 s → 1.2 s). Scroll-in below the first screen still fades.    | owner, 2026-12-22 |
+
 ## 2026-12-12
 
 | What                                                                                                                                                      | Why                                                       | Who               |

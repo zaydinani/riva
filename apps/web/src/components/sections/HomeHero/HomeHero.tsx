@@ -79,6 +79,8 @@ export function HomeHero({ numbers, featured }: HomeHeroProps) {
                 label={localize(featured.photo.alt, locale)}
                 photo={listingCoverPhoto(featured)}
                 sizes="(min-width: 1024px) 20vw, 40vw"
+                // On the first screen: loaded first, not lazily (largest paint of the page).
+                priority
                 tone="dark"
                 className={styles.homeHeroFeaturedPhoto}
               />

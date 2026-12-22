@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales } from './locales';
 const widths = [360, 768, 1440] as const;
 
 /** One home of each offer. */
@@ -95,9 +95,9 @@ test.describe('property page', () => {
   });
 
   test('an unknown home shows the not-found page, kept out of search', async ({ page }) => {
-    // Status 200 until the site has its own 404 page (known issue, see docs/PROGRESS.md).
+    // The status is checked in thank-you-404.spec.ts (known issue, see docs/PROGRESS.md).
     await page.goto('/en/properties/no-such-home');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('404');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page has moved');
     expect(await page.content()).toMatch(/<meta name="robots" content="noindex"/);
   });
 

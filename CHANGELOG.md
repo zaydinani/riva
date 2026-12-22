@@ -4,10 +4,37 @@ All notable changes, one entry per finished step. Format based on Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- Tests for the step 5 pages: component tests for the Contact, FAQ, Legal, Thank you and 404 sections and both forms, unit tests for the contact and data request rules, legal documents, FAQ groups and thank-you forms, and e2e specs for the five pages (forms, anchors, JSON-LD, noindex, 404 status, axe, no sideways scroll). After the review fixes: 403 unit tests and 200 e2e tests pass (2 skipped while Arabic is off).
+
+- Owner review fixes (2026-12-22):
+  - A drawn floor plan per home and per floor (`lib/floorPlan/layout.ts`): rooms, walls, doors and furniture laid out from the home's slug, type, bedrooms and bathrooms, so no two homes share a plan and a home always gets the same one. Every home now lists its floors.
+  - Features on a home's page: one icon per amenity (32), in place of the same tick for all.
+  - Key facts at the top of a home's page (living space, plot, bedrooms, bathrooms, floors, year built, deposit, charges, guests…): an icon for each.
+  - Last band of the home page: an evening over the Strait drawn in CSS with the horizon colours (the sun slowly rises and sinks behind the sea, light shimmers on the water), with a line, "Talk to an advisor" on WhatsApp and "Browse homes". It replaces the beach photo under the newsletter.
+  - A unit test that fails if any message still holds a `[PLACEHOLDER]`.
+
+### Fixed
+
+- An unknown home (`/en/properties/no-such-home`) now answers **404**, not 200. The home page's loading skeleton (`properties/[slug]/loading.tsx`) made Next stream the page before `notFound()` ran, so it is removed (home pages are prerendered and open at once). The homes list's page and error page moved into a route group (`properties/(list)/`); its skeleton was removed too (see Lighthouse below). The e2e test is no longer marked as failing.
+
+- Lighthouse performance (2026-12-22): the first screen of every page now rises into place without fading (`riva-slide`, and the home hero's `heroSlide`): text or a photo at opacity 0 does not count as painted, so the fade pushed the largest paint to 2.5–5 s on the simulated phone and let later photos download first. Also: count-up numbers already on screen when a page opens keep their value (counting repainted the first screen), the home hero's featured photo loads with priority, the homes list no longer streams a skeleton before its content, and the hero video mounts 1.5 s after the page's load event so its video never competes with the page, and photos are served as AVIF (WebP fallback) and cached 30 days. Largest paint is now about 1.2 s on the pages measured.
+
 ### Changed
 
+- Demo contact details everywhere instead of dummies (invented, owner's request): phone +212 5 39 94 27 15, WhatsApp +212 6 61 48 27 30, contact@riva-immobilier.ma, Instagram / Facebook / LinkedIn profile links; the legal pages give the privacy email (privacy@riva-immobilier.ma) and the registration numbers (RC, ICE, IF, agent licence, CNDP). The kit page's WhatsApp button uses the brand number.
+- Hero video always plays (owner's request): it now loads with reduced motion and saved data too, asks the player to play when ready, again every few seconds while it is not playing and when the tab comes back, and restarts the loop if it ends. It still shows only while YouTube reports it playing.
+- Owner review fixes (2026-12-22):
+  - Choice tiles (Buy / Rent / Book a short stay, property types, cities…): a picked tile keeps its dark face and white text on hover, a shade darker; before, hover turned it pale and its label almost disappeared.
+  - Pages no longer jump while scrolling or land short of the top: the `content-visibility: auto` on sections and the footer is removed (its guessed heights shifted the page as sections were drawn).
+  - A link clicked low on a page now opens the next page at its very top. Before, it landed one header height lower (65–90 px) and the sticky header hid the title: the page's smooth scrolling (`html:focus-within`) made Next scroll to the page content instead of the top. `data-scroll-behavior="smooth"` on `<html>` tells Next to turn smooth scrolling off during page changes; an e2e test with motion on covers it.
+  - Hero video: no YouTube play / pause button, title or spinner. The film fades in only while the player reports that it is playing (IFrame API messages from `youtube-nocookie.com` only) and fades out if it stops, buffers or autoplay is blocked; it is also scaled up so the player's corners fall outside the hero.
+  - Client-ready texts in EN, FR and AR: the legal pages lose the "Template text" banner and every `[BRACKET]` (company Riva Immobilier SARL, 12 Boulevard Pasteur, Tangier; host Vercel; dates, delays, deposit and fees filled in); fees 2.5 % on sales and half a month's rent for tenants; office street numbers filled in.
+- e2e runs with reduced motion and follows the served languages (`routing.locales`): Arabic checks are skipped while Arabic is off, and `/ar` is checked to answer 404.
+- Lighthouse checks Contact, FAQ and Privacy, no longer the switched-off `/ar` pages.
+- The Casablanca date test reads Morocco's offset from the time zone data, which moved to UTC+0 in tz 2026.
 - Just listed banner: a sharp photo of a riad courtyard (5120 px) for the restored riad, loaded at full width; it was a 1024 px photo requested at a third of the screen, so it looked blurry.
-- Last photo of the home page (under the newsletter): summer at Dalia beach with Gibraltar across the Strait (4096 px), instead of the misty lighthouse.
 - Desktop header: the nav is centred on the page (three-column layout: logo · nav · buttons); EN / FR left the bar and stay in the mobile menu and the footer.
 - Header and mobile menu: Contact removed; "Talk to an advisor" opens the same page. The footer still lists Contact.
 - Hero video: "Tangier, Morocco 4K Drone Tour" (`efeXhjo4nbQ`), muted and looping.

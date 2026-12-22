@@ -38,7 +38,9 @@ export function formatCount(parsed: Parsed, value: number): string {
 /**
  * A number that counts up when it scrolls into view. The page is rendered with the real value
  * (no JavaScript, search engines and screen readers always get it); only the visible copy moves.
- * Nothing moves for visitors who ask for less motion.
+ * A number already on screen when the page opens keeps its value: counting it would repaint
+ * the first screen and delay its largest paint (Lighthouse LCP). Nothing moves for visitors
+ * who ask for less motion.
  */
 export function CountUp({ children, from = 0, duration = 1600 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -55,6 +57,9 @@ export function CountUp({ children, from = 0, duration = 1600 }: CountUpProps) {
     ) {
       return;
     }
+
+    // On the first screen at load: shown as it is, no count.
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
 
     const start = Math.min(from, parsed.value);
     let frame = 0;

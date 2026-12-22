@@ -176,7 +176,7 @@
     },
     "faq": {
       "q1": "Les acheteurs paient-ils des frais ?",
-      "a1": "Oui : [X] % du prix, réglés à la signature. Vous le savez avant toute visite.",
+      "a1": "Oui : 2,5 % du prix, réglés à la signature. Vous le savez avant toute visite.",
       "q2": "Puis-je visiter avant d’arriver au Maroc ?",
       "a2": "Votre conseiller peut vous faire visiter en vidéo et vous envoyer le plan avant.",
       "q3": "Le prix affiché est-il définitif ?",
@@ -398,7 +398,7 @@
       "items": {
         "fees": {
           "question": "Quels frais paie-t-on à l’achat ?",
-          "answer": "Nos honoraires sont de [FEE] % du prix de vente, payés à la signature. Les frais de notaire et droits d’enregistrement sont à part ; nous écrivons chaque montant avant que vous fassiez une offre."
+          "answer": "Nos honoraires sont de 2,5 % du prix de vente, payés à la signature. Les frais de notaire et droits d’enregistrement sont à part ; nous écrivons chaque montant avant que vous fassiez une offre."
         },
         "foreigners": {
           "question": "Un acheteur étranger peut-il acheter au Maroc ?",
@@ -447,10 +447,16 @@
         "consent": "Cochez la case pour accepter de recevoir les e-mails.",
         "failed": "Un problème est survenu. Réessayez, ou écrivez-nous sur WhatsApp."
       },
-      "photoLabel": "Photo : maison blanche sur la colline au-dessus de la baie, en plein jour",
-      "photoCaption": "Photo · Maison blanche au-dessus de la baie, en plein jour",
       "privacy": "Politique de confidentialité",
       "trap": "Laissez ce champ vide"
+    },
+    "sunset": {
+      "eyebrow": "Tanger · Marrakech · Casablanca",
+      "title": "Votre prochaine soirée face à la <em>mer</em> commence ici",
+      "text": "Dites à un conseiller ce que vous cherchez. Il vous répond aujourd’hui, avec des biens qu’il a visités lui-même.",
+      "whatsapp": "Parler à un conseiller",
+      "whatsappMessage": "Bonjour Riva, je cherche un logement et j’aimerais un conseil.",
+      "browse": "Voir les biens"
     }
   },
   "features": {
@@ -1649,10 +1655,8 @@
     "shared": {
       "metaDescription": "{title} de Riva, agence immobilière à Tanger, Marrakech et Casablanca.",
       "eyebrow": "Mentions légales",
-      "noticeTitle": "Texte modèle",
-      "notice": "Ce document est un modèle. Les mots entre [crochets] doivent être remplacés, et l’ensemble relu par un avocat marocain, avant la mise en ligne du site.",
       "updated": "Dernière mise à jour : {date}",
-      "date": "[DATE]",
+      "date": "1er décembre 2026",
       "switchLabel": "Documents légaux",
       "contents": "Sur cette page",
       "dataRequest": "Demande sur vos données",
@@ -1665,7 +1669,7 @@
         "sections": {
           "who": {
             "title": "Qui nous sommes",
-            "text": "[RAISON SOCIALE], sous le nom commercial Riva, [ADRESSE], est responsable des données personnelles collectées sur ce site. Notre déclaration auprès de la CNDP porte le numéro [NUMÉRO CNDP]."
+            "text": "Riva Immobilier SARL, sous le nom commercial Riva, 12 boulevard Pasteur, 90000 Tanger, est responsable des données personnelles collectées sur ce site. Nos traitements de données personnelles sont déclarés à la CNDP sous le numéro D-GC-318/2024."
           },
           "data": {
             "title": "Ce que nous collectons",
@@ -1677,19 +1681,19 @@
           },
           "keep": {
             "title": "Combien de temps nous les gardons",
-            "text": "Les demandes sans suite sont supprimées après [12] mois. Les données liées à une vente, un bail ou un séjour sont conservées le temps exigé par la loi, puis supprimées."
+            "text": "Les demandes sans suite sont supprimées après 12 mois. Les données liées à une vente, un bail ou un séjour sont conservées le temps exigé par la loi, puis supprimées."
           },
           "share": {
             "title": "Qui y a accès",
-            "text": "Seulement le conseiller Riva qui traite votre demande et, si une vente ou un bail l’exige, le notaire ou le propriétaire. Notre hébergeur, [HÉBERGEUR], stocke les données du site pour notre compte."
+            "text": "Seulement le conseiller Riva qui traite votre demande et, si une vente ou un bail l’exige, le notaire ou le propriétaire. Notre hébergeur, Vercel Inc., stocke les données du site pour notre compte."
           },
           "rights": {
             "title": "Vos droits",
-            "text": "Vous pouvez demander à consulter, corriger ou supprimer vos données, et vous opposer à leur usage pour nos actualités et offres. Utilisez le formulaire de demande ou écrivez à [E-MAIL CONFIDENTIALITÉ] ; nous répondons sous [30] jours."
+            "text": "Vous pouvez demander à consulter, corriger ou supprimer vos données, et vous opposer à leur usage pour nos actualités et offres. Utilisez le formulaire de demande ou écrivez à privacy@riva-immobilier.ma ; nous répondons sous 30 jours."
           },
           "contact": {
             "title": "Contact",
-            "text": "Pour toute question sur vos données : [E-MAIL CONFIDENTIALITÉ], ou par courrier au [ADRESSE]. Vous pouvez aussi saisir la CNDP (www.cndp.ma)."
+            "text": "Pour toute question sur vos données : privacy@riva-immobilier.ma, ou par courrier à Riva, 12 boulevard Pasteur, 90000 Tanger. Vous pouvez aussi saisir la CNDP (www.cndp.ma)."
           }
         }
       },
@@ -1699,7 +1703,7 @@
         "sections": {
           "site": {
             "title": "Le site",
-            "text": "Ce site est édité par [RAISON SOCIALE] pour présenter des biens à vendre, à louer et en court séjour à Tanger, Marrakech et Casablanca, et vous permettre de contacter nos conseillers."
+            "text": "Ce site est édité par Riva Immobilier SARL pour présenter des biens à vendre, à louer et en court séjour à Tanger, Marrakech et Casablanca, et vous permettre de contacter nos conseillers."
           },
           "listings": {
             "title": "Les annonces",
@@ -1711,7 +1715,7 @@
           },
           "ip": {
             "title": "Les contenus",
-            "text": "Les textes, photos, plans ainsi que le nom et le logo Riva appartiennent à [RAISON SOCIALE] ou à leurs auteurs. Ne les reproduisez pas sans autorisation écrite."
+            "text": "Les textes, photos, plans ainsi que le nom et le logo Riva appartiennent à Riva Immobilier SARL ou à leurs auteurs. Ne les reproduisez pas sans autorisation écrite."
           },
           "liability": {
             "title": "Responsabilité",
@@ -1719,7 +1723,7 @@
           },
           "law": {
             "title": "Droit applicable",
-            "text": "Ces conditions relèvent du droit marocain. Tout litige est porté devant les tribunaux de [VILLE], après une tentative de règlement à l’amiable."
+            "text": "Ces conditions relèvent du droit marocain. Tout litige est porté devant les tribunaux de Tanger, après une tentative de règlement à l’amiable."
           }
         }
       },
@@ -1729,11 +1733,11 @@
         "sections": {
           "booking": {
             "title": "Demande et confirmation",
-            "text": "Une demande de séjour n’est pas une réservation. Le séjour est réservé une fois confirmé par écrit (WhatsApp ou e-mail) et l’acompte de [X] % reçu."
+            "text": "Une demande de séjour n’est pas une réservation. Le séjour est réservé une fois confirmé par écrit (WhatsApp ou e-mail) et l’acompte de 30 % reçu."
           },
           "payment": {
             "title": "Paiement",
-            "text": "Le solde est réglé [à l’arrivée / X jours avant l’arrivée]. Le prix par nuit, les frais de ménage et la taxe de séjour figurent dans la confirmation."
+            "text": "Le solde est réglé à l’arrivée. Le prix par nuit, les frais de ménage et la taxe de séjour figurent dans la confirmation."
           },
           "arrival": {
             "title": "Arrivée et départ",
@@ -1745,11 +1749,11 @@
           },
           "cancel": {
             "title": "Annulation",
-            "text": "Chaque logement affiche ses conditions d’annulation avant l’envoi de la demande. Sauf mention contraire : gratuite jusqu’à [7] jours avant l’arrivée ; ensuite, l’acompte est conservé."
+            "text": "Chaque logement affiche ses conditions d’annulation avant l’envoi de la demande. Sauf mention contraire : gratuite jusqu’à 7 jours avant l’arrivée ; ensuite, l’acompte est conservé."
           },
           "damage": {
             "title": "Dégâts",
-            "text": "Les voyageurs répondent des dégâts causés pendant le séjour. Une caution de [MONTANT] MAD peut être demandée à l’arrivée et rendue après l’état des lieux de départ."
+            "text": "Les voyageurs répondent des dégâts causés pendant le séjour. Une caution de 2 000 MAD peut être demandée à l’arrivée et rendue après l’état des lieux de départ."
           }
         }
       },
@@ -1763,7 +1767,7 @@
           },
           "ours": {
             "title": "Nos cookies",
-            "text": "Par défaut, seulement les nécessaires : votre langue et votre choix sur les cookies. Les cookies de mesure ([OUTIL DE MESURE]) ne sont déposés que si vous les acceptez dans le bandeau."
+            "text": "Par défaut, seulement les nécessaires : votre langue et votre choix sur les cookies. Les cookies de mesure ne sont déposés que si vous les acceptez dans le bandeau."
           },
           "choice": {
             "title": "Votre choix",
@@ -1785,15 +1789,15 @@
           },
           "status": {
             "title": "Où nous en sommes",
-            "text": "Les pages sont vérifiées avec des outils automatiques et à la main à chaque mise en ligne. Dernier audit complet : [DATE]."
+            "text": "Les pages sont vérifiées avec des outils automatiques et à la main à chaque mise en ligne. Dernier audit complet : 1er décembre 2026."
           },
           "known": {
             "title": "Limites connues",
-            "text": "Certaines photos de démonstration sont des emplacements sans description complète, et la carte n’indique qu’une zone approximative. [AUTRES LIMITES CONNUES]."
+            "text": "La carte n’indique qu’une zone approximative, pour protéger la vie privée des propriétaires. Certains plans anciens sont des images sans description textuelle complète ; demandez à votre conseiller et nous vous envoyons le détail par écrit."
           },
           "contact": {
             "title": "Signalez-le-nous",
-            "text": "Si quelque chose vous empêche d’utiliser le site, écrivez à [E-MAIL] ou sur WhatsApp. Nous répondons sous [5] jours ouvrés et vous proposons un autre moyen d’obtenir l’information."
+            "text": "Si quelque chose vous empêche d’utiliser le site, écrivez à contact@riva-immobilier.ma ou sur WhatsApp au +212 6 61 48 27 30. Nous répondons sous 5 jours ouvrés et vous proposons un autre moyen d’obtenir l’information."
           }
         }
       },
@@ -1803,19 +1807,19 @@
         "sections": {
           "publisher": {
             "title": "Éditeur",
-            "text": "[RAISON SOCIALE], [FORME JURIDIQUE] au capital de [MONTANT] MAD, [ADRESSE]. Directeur de la publication : [NOM]."
+            "text": "Riva Immobilier SARL, société à responsabilité limitée au capital de 100 000 MAD, 12 boulevard Pasteur, 90000 Tanger. Directrice de la publication : Yasmine El Amrani."
           },
           "registration": {
             "title": "Immatriculation",
-            "text": "RC [VILLE] n° [NUMÉRO] · ICE [NUMÉRO] · IF [NUMÉRO] · Autorisation professionnelle [NUMÉRO]."
+            "text": "RC Tanger n° 104389 · ICE 002871945000063 · IF 52418963 · Autorisation d’exercer l’activité d’agent immobilier n° 17/2024, délivrée à Tanger."
           },
           "host": {
             "title": "Hébergeur",
-            "text": "[NOM DE L’HÉBERGEUR], [ADRESSE DE L’HÉBERGEUR]."
+            "text": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis."
           },
           "ip": {
             "title": "Propriété intellectuelle",
-            "text": "Le nom, le logo, les textes, photos et plans Riva sont protégés. Toute réutilisation demande l’autorisation écrite de [RAISON SOCIALE]."
+            "text": "Le nom, le logo, les textes, photos et plans Riva sont protégés. Toute réutilisation demande l’autorisation écrite de Riva Immobilier SARL."
           }
         }
       }
@@ -1826,7 +1830,7 @@
         "description": "Demandez à Riva de consulter, corriger ou supprimer vos données personnelles."
       },
       "title": "Vos <em>données</em>, vos droits",
-      "text": "Consultez ce que nous savons de vous, corrigez-le, supprimez-le, ou demandez-nous de ne plus l’utiliser pour nos actualités et offres. Nous répondons sous [30] jours.",
+      "text": "Consultez ce que nous savons de vous, corrigez-le, supprimez-le, ou demandez-nous de ne plus l’utiliser pour nos actualités et offres. Nous répondons sous 30 jours.",
       "form": {
         "label": "Demande sur vos données",
         "type": "Que souhaitez-vous ?",
@@ -1854,7 +1858,7 @@
       },
       "success": {
         "title": "Demande reçue.",
-        "text": "Nous avons bien votre demande et y répondons sous [30] jours.",
+        "text": "Nous avons bien votre demande et y répondons sous 30 jours.",
         "next": "La suite",
         "steps": {
           "one": "Nous vérifions par e-mail que l’adresse est bien la vôtre.",
@@ -1967,7 +1971,7 @@
         },
         "fees": {
           "question": "Quels frais paie-t-on à l’achat ?",
-          "answer": "Nos honoraires sont de [FEE] % du prix de vente, payés à la signature. Les frais de notaire et les droits d’enregistrement s’ajoutent ; nous vous donnons chaque montant par écrit avant votre offre."
+          "answer": "Nos honoraires sont de 2,5 % du prix de vente, payés à la signature. Les frais de notaire et les droits d’enregistrement s’ajoutent ; nous vous donnons chaque montant par écrit avant votre offre."
         },
         "foreigners": {
           "question": "Puis-je acheter en tant qu’étranger ou MRE ?",
@@ -2000,7 +2004,7 @@
         },
         "fee": {
           "question": "Y a-t-il des frais d’agence pour le locataire ?",
-          "answer": "Oui : [FEE] d’un mois de loyer, payés une fois à la signature du bail. Rien avant."
+          "answer": "Oui : la moitié d’un mois de loyer, payée une fois à la signature du bail. Rien avant."
         }
       }
     },

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales } from './locales';
 const widths = [360, 768, 1440] as const;
 
 async function expectNoSeriousAxeIssue(page: Page) {

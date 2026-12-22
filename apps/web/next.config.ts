@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   // Demo photos are hot-linked from these hosts (src/config/photos.ts).
   images: {
+    // AVIF first (about a third smaller than WebP), WebP for browsers without it.
+    formats: ['image/avif', 'image/webp'],
+    // Optimised photos stay cached for 30 days, so visitors rarely wait for the photo hosts.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: 'https', hostname: 'upload.wikimedia.org' },
       { protocol: 'https', hostname: 'live.staticflickr.com' },

@@ -87,17 +87,3 @@
   font-size: text-size(lg);
   line-height: 1.65;
 }
-
-.newsletterMedia {
-  @include container;
-  margin-block-start: space(16);
-}
-
-// 16:6 as in the design; too thin on phones, so taller there.
-.newsletterPhoto {
-  aspect-ratio: 4 / 3;
-
-  @include mq(md) {
-    aspect-ratio: 16 / 6;
-  }
-}

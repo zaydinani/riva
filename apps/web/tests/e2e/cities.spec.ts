@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const locales = ['en', 'fr', 'ar'] as const;
+import { locales } from './locales';
 const cities = ['tangier', 'marrakech', 'casablanca'] as const;
 const widths = [360, 768, 1440] as const;
 
@@ -22,9 +22,9 @@ test.describe('city pages', () => {
       'href',
       /\/en\/cities\/tangier$/,
     );
-    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveAttribute(
+    await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute(
       'href',
-      /\/ar\/cities\/tangier$/,
+      /\/fr\/cities\/tangier$/,
     );
     const titles = await page
       .getByRole('main')

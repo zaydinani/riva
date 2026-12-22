@@ -12,3 +12,9 @@
 .floorPlanDetail {
   stroke-width: 1;
 }
+
+// Terraces and patios: open to the sky.
+.floorPlanOpen {
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}

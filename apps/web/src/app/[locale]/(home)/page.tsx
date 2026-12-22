@@ -6,6 +6,7 @@ import { HomeFaq } from '@/components/sections/HomeFaq';
 import { HomeHero } from '@/components/sections/HomeHero';
 import { JustListed } from '@/components/sections/JustListed';
 import { Newsletter } from '@/components/sections/Newsletter';
+import { SunsetCta } from '@/components/sections/SunsetCta';
 import { OfferShowcase } from '@/components/sections/OfferShowcase';
 import { StaysByCity } from '@/components/sections/StaysByCity';
 import { Testimonials } from '@/components/sections/Testimonials';
@@ -80,6 +81,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <HomeFaq />
       <TwoDoors />
       <Newsletter />
+      <SunsetCta />
     </>
   );
 }
